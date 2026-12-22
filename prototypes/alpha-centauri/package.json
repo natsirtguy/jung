@@ -1,3 +1,3 @@
 {"name": "alpha-centauri", "private": true, "type": "module",
- "scripts": {"walkthrough": "node tools/walkthrough.mjs", "look": "node tools/look.mjs"},
+ "scripts": {"room": "node tools/room.mjs", "look": "node tools/look.mjs"},
  "devDependencies": {"playwright": "*", "three": "0.180.0"}}

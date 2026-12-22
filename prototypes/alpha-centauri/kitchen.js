@@ -16,7 +16,7 @@ export const VESSELS = ['teacup', 'jug', 'egg cup', 'goblet', 'bowl'], ANSWER = 
 const PLACES = [[-.4, -.04], [.4, -.04], [0, .37]];
 
 export default function kitchen(game) {
-  const S = game.state('kitchen', {set: [...FIRST], open: false}), {tone, hiss} = game.sound;
+  const S = game.state('kitchen', {set: [...FIRST], open: false, looked: false}), {tone, hiss} = game.sound;
   const scene = new THREE.Scene(), hot = {}, add = adder(scene), {brass, iron, leather, wood} = materials();
   lightbox(scene, game.renderer, 0x2a2018, [[0xffdca8, 9, 4, 3, 0, 1.5, -7], [0xffb870, 2, 8, 2, 0, 7, 0], [0x8fb0a8, 1, 5, 5, -8, 2, 0], [0xffd9a8, 2.2, 5, 4, 8, 2.5, 1], [0x6a4a30, .6, 9, 9, 0, -6, 0]], .5);
   const std = (color, roughness = .6, o = {}) => new THREE.MeshStandardMaterial({color, roughness, ...o});
@@ -94,8 +94,8 @@ export default function kitchen(game) {
     [[0xb8452a, .2], [0xd9a441, .16], [0x7c8a4a, .24], [0x6b2f4a, .14]].forEach(([c, h], i) => { const x = 1.86 + i * .15; turned([[0, 0], [.055, 0], [.058, h - .03], [.045, h], [.045, h + .01], [0, h + .01]], new THREE.MeshPhysicalMaterial({color: c, roughness: .12, clearcoat: 1}), x, .925, -Z + .16, scene); turned([[0, 0], [.05, 0], [.05, .025], [0, .03]], brass, x, .935 + h, -Z + .16); }); }
 
   // ----- range, kettle, copper
-  const RX = -X + .36, RZ = -.55, kettle = group(RX + .05, .95, RZ + .2); hot.kettle = kettle;
-  { const g = group(RX, 0, RZ); blob(add, 1.1, 1.6, RX + .12, .006, RZ); soft(.66, .82, 1.12, .035, cream, 0, .49, 0, g); box(.7, .035, 1.18, iron, 0, .915, 0, g); box(.62, .09, 1.06, iron, 0, .045, 0, g);
+  const RX = -X + .36, RZ = -.55, kettle = group(RX + .05, .95, RZ + .2);
+  { const g = hot.range = group(RX, 0, RZ); blob(add, 1.1, 1.6, RX + .12, .006, RZ); soft(.66, .82, 1.12, .035, cream, 0, .49, 0, g); box(.7, .035, 1.18, iron, 0, .915, 0, g); box(.62, .09, 1.06, iron, 0, .045, 0, g);
     for (const [y, h, z, w] of [[.36, .34, -.27, .46], [.36, .34, .27, .46], [.7, .17, -.27, .46], [.7, .17, .27, .46]]) { soft(.03, h, w, .014, std(0xd8c696, .2), .335, y, z, g); const b = add(new THREE.CylinderGeometry(.008, .008, w * .55, 10), brass, .372, y + h / 2 - .035, z, g); b.rotation.x = Math.PI / 2; }
     const rail = add(new THREE.CylinderGeometry(.013, .013, 1.12, 14), brass, .4, .85, 0, g); rail.rotation.x = Math.PI / 2; const towel = add(new THREE.PlaneGeometry(.26, .42, 20, 1), std(0xdfe3da, 1, {side: 2}), .418, .64, -.32, g); towel.rotation.y = Math.PI / 2; for (const y of [.5, .53, .56]) box(.004, .012, .26, std(0x2f5f7c, 1), .421, y, -.32, g);
     for (const z of [-.25, .2]) { const t = add(new THREE.TorusGeometry(.13, .012, 8, 50), std(0x1a0a05, .6, z > 0 ? {emissive: 0xff4a12, emissiveIntensity: 3} : {}), .05, .937, z, g); t.rotation.x = Math.PI / 2; }
@@ -124,7 +124,7 @@ export default function kitchen(game) {
     for (const [w, l, z] of [[.011, .085, .034], [.007, .125, .037], [.003, .135, .04]]) { const h = group(0, 0, z, g); box(w, l, .002, iron, 0, l / 2 - .015, 0, h); hands.push(h); } }
 
   // ----- table, cloth, two chairs
-  const TABLE = V(0, 0, -.1), table = group(TABLE.x, 0, TABLE.z); blob(add, 2, 2, TABLE.x, .006, TABLE.z, .8);
+  const TABLE = V(0, 0, -.1), table = hot.table = group(TABLE.x, 0, TABLE.z); blob(add, 2, 2, TABLE.x, .006, TABLE.z, .8);
   { turned([[0, 0], [.3, .02], [.3, .05], [.1, .1], [.06, .2], [.085, .4], [.05, .6], [.12, .72], [0, .72]], dark, 0, 0, 0, table); add(new THREE.CylinderGeometry(.655, .655, .03, 70), oak, 0, .728, 0, table);
     const art = srgb(canvas(1024, 1024, (g, w) => { g.fillStyle = '#e9e0c8'; g.fillRect(0, 0, w, w); g.translate(w / 2, w / 2); const band = (r, l, c) => { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke(); }; band(395, 7, '#3d6f7d'); band(378, 2.5, '#3d6f7d'); band(486, 16, '#3d6f7d');
       for (let i = 0; i < 24; i++) { g.save(); g.rotate(i / 24 * TAU); g.fillStyle = '#a23c2b'; for (const [x, y, r] of [[432, 0, 11], [448, 15, 7], [418, 16, 4]]) { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); } g.fillStyle = '#6c8560'; g.beginPath(); g.ellipse(432, -24, 6, 15, .5, 0, TAU); g.fill(); g.restore(); } }, (u, v) => .86 + .16 * noise(u * 260, v * 260) + .1 * fbm(u * 6, v * 6)));
@@ -153,7 +153,8 @@ export default function kitchen(game) {
   const lay = set => places.forEach((p, i) => p.sets.forEach((v, k) => v.visible = k === set[i]));
 
   // ----- back door, on its hinges, with weather behind it
-  const door = group(X + .04, 0, DOOR.z - DOOR.w / 2); hot.door = door;
+  const door = group(X + .04, 0, DOOR.z - DOOR.w / 2);
+  { const m = hot.doorway = box(.02, DOOR.h, DOOR.w, new THREE.MeshBasicMaterial(), X, DOOR.h / 2, DOOR.z); m.visible = false; } // the opening, whether or not the door is in it
   { const paint = std(0x2f5560, .42), w = DOOR.w; box(.05, DOOR.h, w, paint, 0, DOOR.h / 2, w / 2, door); for (const [y, h] of [[.5, .66], [1.4, .84]]) for (const z of [.25, .61]) { box(.012, h, .27, std(0x274852, .45), -.028, y, z, door); box(.012, h - .07, .2, paint, -.034, y, z, door); }
     add(new THREE.SphereGeometry(.032, 24, 16), brass, -.075, 1.0, w - .075, door); const k = add(new THREE.CylinderGeometry(.012, .012, .05, 14), brass, -.045, 1.0, w - .075, door); k.rotation.z = Math.PI / 2;
     for (const [a, b, y, z] of [[.1, DOOR.h + .1, DOOR.h / 2, DOOR.z - w / 2 - .05], [.1, DOOR.h + .1, DOOR.h / 2, DOOR.z + w / 2 + .05], [w + .2, .1, DOOR.h + .05, DOOR.z]]) box(.05, b, a, white, X - .02, y, z); box(.3, .02, w, oak, X + .06, .005, DOOR.z); }
@@ -185,21 +186,35 @@ export default function kitchen(game) {
   const hush = () => { simmer?.fade(0, .8); whistle?.fade(0, .5); wet?.fade(.16, 5); };
   const tryDoor = () => { if (S.open) return; tone(120, .2, .2, 'triangle', 80); hiss(.3, .07, 900); game.say('Latched. The kettle seems to disapprove.'); };
 
+  // Hints that sound the same from anywhere in the room.
+  const shutter = toward => ({line: `A camera shutter clicks, off to your ${toward}.`, toward});
+  const rattling = toward => ({line: 'China rattles faintly on the table.', toward});
+  const rainy = toward => ({line: `You hear rain, off to your ${toward}.`, toward});
+
   return {scene, hot, places, exposure: .82,
     shafts: {open: OPEN, start: -Z, end: Z, lights: [{dir: DIRS[0], tint: [.3, .22, .13]}, {dir: DIRS[1], tint: [.14, .06, .03]}]},
+    names: {beyond: 'hatch', doorway: 'back door', photo: 'photograph', place0: 'left place', place1: 'right place', place2: 'near place'},
+    // Turning left goes entry, range, behind, wall and back to entry.
     views: {
-      entry: {at: [-.62, 1.55, 2.3], look: [.12, 1.17, -2.8], fov: 74, line: () => S.open ? 'It is very quiet without the kettle.' : 'A kitchen. The table is laid for three, but there are only two chairs.', to: [['Turn around', 'behind'], ['Go to the table', 'table'], ['Look right', 'wall'], ['Look left', 'range']], tap: {place0: 'table', place1: 'table', place2: 'table', kettle: 'range', photo: 'photo'}},
-      table: {at: [0, 1.62, 1.12], look: [0, .72, -.12], tall: 52, wide: 56, line: 'You are standing in the gap where the third chair should be.', to: [['Step back', 'entry'], ['Look right', 'wall']], tap: {place0: () => serve(0), place1: () => serve(1), place2: () => serve(2)}},
-      wall:  {at: [-1.15, 1.5, .5], look: [2.6, 1.22, .32], fov: 74, line: () => S.open ? 'The back door stands open a little. It is raining out there.' : 'A dresser, a photograph, and a back door on the latch.', to: () => [['Turn away', 'entry'], ['Look at the photograph', 'photo'], ...S.open ? [['Go to the door', 'rain']] : []], tap: {photo: 'photo', door: () => S.open ? game.go('rain') : tryDoor()}},
-      photo: {at: [1.72, 1.6, .22], look: [2.6, 1.58, .22], tall: 38, wide: 42, sway: .03, line: 'The same kitchen, long ago. Whoever took it was standing with their back to the window.', to: [['Step back', 'wall'], ['Go to the table', 'table']]},
-      range: {at: [-.75, 1.5, .55], look: [-2.6, 1.12, -.62], fov: 62, line: () => S.open ? 'The kettle is still. It is still warm, too.' : 'The kettle has been boiling for a very long time.', to: [['Turn away', 'entry']]},
+      entry: {at: [-.62, 1.55, 2.3], look: [.12, 1.17, -2.8], fov: 74, line: () => S.open ? 'It is very quiet without the kettle.' : 'A kitchen. The table is laid for three, but there are only two chairs.', edges: {left: 'range', right: 'wall'}, tap: {table: 'table', range: 'range'},
+        hint: () => S.open ? rainy('right') : S.looked ? rattling('table') : shutter('right')},
+      table: {at: [0, 1.62, 1.12], look: [0, .72, -.12], tall: 52, wide: 56, line: 'You are standing in the gap where the third chair should be.', edges: {left: 'range', right: 'wall', up: 'entry', down: 'entry'}, tap: {place0: () => serve(0), place1: () => serve(1), place2: () => serve(2)},
+        hint: n => S.open ? rainy('right') : !S.looked ? shutter('right') : n ? {line: 'Something on the table rings, as if struck. It does not belong there.', toward: 'place' + S.set.findIndex((v, i) => v !== ANSWER[i])} : {line: 'Whoever held the camera stood across the table from you. Their left was your right.'}},
+      wall:  {at: [-1.15, 1.5, .5], look: [2.6, 1.22, .32], fov: 74, line: () => S.open ? 'The back door stands open a little. It is raining out there.' : 'A dresser, a photograph, and a back door on the latch.', edges: {left: 'entry', right: 'behind'}, tap: {photo: 'photo', table: 'table', doorway: () => S.open ? game.go('rain') : tryDoor()},
+        hint: () => S.open ? {line: 'The rain is louder through the gap.', toward: 'doorway'} : S.looked ? rattling('table') : {line: 'A shutter clicks, inside the picture frame.', toward: 'photo'}},
+      photo: {at: [1.72, 1.6, .22], look: [2.6, 1.58, .22], tall: 38, wide: 42, sway: .03, line: 'The same kitchen, long ago. Whoever took it was standing with their back to the window.', edges: {left: 'wall', right: 'wall', down: 'wall'},
+        hint: n => S.open ? {line: 'Rain, close by.', toward: 'down'} : n ? {line: 'China rattles behind you.', toward: 'down'} : {line: 'Three places, laid for three different people. Someone has muddled them since.'}},
+      range: {at: [-.75, 1.5, .55], look: [-2.6, 1.12, -.62], fov: 62, line: () => S.open ? 'The kettle is still. It is still warm, too.' : 'The kettle has been boiling for a very long time.', edges: {left: 'behind', right: 'entry'},
+        hint: () => S.open ? rainy('right') : S.looked ? rattling('right') : {line: 'The kettle only knows one word. Behind you, a shutter clicks.', toward: 'right'}},
       // Stand where the photographer stood. The hatch is behind the table now.
-      behind: {at: FROM.at, look: [0, 1.0, 1.4], fov: 74, line: 'The hatch you came through. The wallpaper has grown right up to it.', to: [['Turn around', 'entry'], ['Go back through', 'back']], tap: {beyond: 'back', place0: 'table', place1: 'table', place2: 'table'}},
+      behind: {at: FROM.at, look: [0, 1.0, 1.4], fov: 74, line: 'The hatch you came through. The wallpaper has grown right up to it.', edges: {left: 'wall', right: 'range'}, tap: {beyond: 'back', table: 'table'},
+        hint: () => S.open ? rainy('left') : S.looked ? rattling('table') : shutter('left')},
       // Loose end: what is out there belongs to whoever takes turn 4.
-      rain:  {at: [1.05, 1.5, 1.0], look: [2.75, 1.28, 1.62], fov: 58, line: 'Rain, on a station with no weather. What is out there belongs to the next dreamer.', to: [['Step back', 'wall']]},
+      rain:  {at: [1.05, 1.5, 1.0], look: [2.75, 1.28, 1.62], fov: 58, line: 'Rain, on a station with no weather. What is out there belongs to the next dreamer.', edges: {left: 'wall', right: 'wall', down: 'wall'}, hint: {line: 'Nobody has dreamed past the rain yet. The kitchen is warm behind you.', toward: 'down'}},
     },
     peeks: [{mesh: beyond, to: 'back', gain: .8}],
     update(dt, t, view) {
+      if (view === 'photo') S.looked = true;
       const b = STARS.map((_, i) => beat(i, t)); b.forEach(([v], i) => pulse.value[i] = v * .7); suns.forEach((l, i) => l.intensity = l.userData.base * (.95 + .12 * b[i][0])); this.shafts.gain = [.95 + .15 * b[0][0], .95 + .15 * b[1][0]];
       places.forEach((p, i) => { p.pop = Math.max(0, p.pop - dt * 4); const v = p.sets[S.set[i]]; v.scale.setScalar(1.12 * (1 - .25 * p.pop * p.pop)); v.position.y = .013 + .03 * Math.sin(p.pop * Math.PI); });
       if (S.open && swing < 1) swing = Math.min(1, swing + dt / 4.5); const e = Math.max(0, swing * 1.35 - .35), s = e * e * (3 - 2 * e); door.rotation.y = s * .95; cold.intensity = 6 * s; rain.uniforms.k.value = s;

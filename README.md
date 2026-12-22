@@ -13,6 +13,10 @@ It ends at an open door with rain behind it, for whoever goes next.
 
 Everything you see and hear is made by code in the browser (Three.js and Web Audio): no image files, image model or game engine. Both rooms were written by an AI agent that looked at screenshots of its work and corrected it. That was enough to get the look we want.
 
+## Building on it
+
+The basic mechanics every Dream shares are in the [`build-dream` skill](.claude/skills/build-dream/SKILL.md): click things and screen edges to move, a hint button everywhere, a shared style agreed up front, and tests for one room at a time.
+
 ## What we like so far
 
 These are directions the project's owner has responded well to, not rules. Try things.

@@ -1,10 +1,12 @@
 // This Dream: which rooms exist, and what each loose end turned out to lead to.
 import {play} from './player.js';
+import {theme} from './theme.js';
 import deck from './deck.js';
 import kitchen from './kitchen.js';
 
 window.dream = play({
-  start: 'deck/entry',
+  theme,
+  start: 'deck/entry', // add ?at=kitchen/entry to the address to begin somewhere else
   rooms: {deck, kitchen},
   links: {
     'deck/dark': 'kitchen/entry',

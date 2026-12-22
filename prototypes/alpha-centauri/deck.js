@@ -139,14 +139,20 @@ export default function deck(game) {
 
   return {scene, hot, dials, exposure: .8,
     shafts: {open: OPEN, end: 6, lights: [{dir: DIRS[0], tint: [.2, .156, .1]}, {dir: DIRS[1], tint: [.14, .063, .028]}]},
+    names: {plate: 'dials in the armrest', beyond: 'open hatch', dial0: 'dial with the large mark', dial1: 'dial with the medium mark', dial2: 'dial with the tiny mark'},
     views: {
-      entry: {at: [-1.15, 1.6, 4.3], look: [.12, 2.35, -8], fov: 62, line: 'An observation deck, long abandoned. Someone has left a chair facing the suns.', to: [['Turn around', 'hatch']], tap: {chair: 'chair'}},
-      chair: {at: [-1.0, 1.38, -4.95], look: [.62, .93, -1.6], fov: 58, line: 'Dust on everything except the chair. The leather is still warm.', to: [['Step back', 'entry'], ['Sit down', 'seat']], tap: {plate: 'seat', chair: 'seat', hatch: 'hatch'}},
-      seat:  {at: [.55, 1.32, -2.75], look: [.42, 2.75, -8], fov: 82, line: 'From here you can see all three stars. They are not steady.', to: [['Stand up', 'entry'], ['Look down at the armrest', 'dials']]},
-      dials: {at: [.945, 1.4, -2.58], look: [.945, .864, -2.6], tall: 43, wide: 26, sway: .015, line: 'Three dials, set where a hand would rest.', to: [['Look up', 'seat']], tap: {dial0: () => turn(0), dial1: () => turn(1), dial2: () => turn(2)}},
-      hatch: {at: [-.55, 1.6, .9], look: [.1, 1.62, 6], fov: 66, line: () => S.open ? 'The hatch has rolled aside.' : 'A round hatch. The wheel will not turn.', to: () => [['Turn around', 'entry'], ...S.open ? [['Go through', 'dark']] : []], tap: {hatch: rattle, beyond: 'dark'}},
+      entry: {at: [-1.15, 1.6, 4.3], look: [.12, 2.35, -8], fov: 62, line: 'An observation deck, long abandoned. Someone has left a chair facing the suns.', edges: {left: 'hatch', right: 'hatch'}, tap: {chair: 'chair'},
+        hint: () => S.open ? {line: 'Cold air moves on the back of your neck.', toward: 'right'} : {line: 'Leather creaks, as if someone in the chair had shifted their weight.', toward: 'chair'}},
+      chair: {at: [-1.0, 1.38, -4.95], look: [.62, .93, -1.6], fov: 58, line: 'Dust on everything except the chair. The leather is still warm.', edges: {left: 'entry', right: 'entry', down: 'entry'}, tap: {plate: 'seat', chair: 'seat', hatch: 'hatch'},
+        hint: () => S.open ? {line: 'Air stirs from the far end of the deck.', toward: 'hatch'} : {line: 'The dent in the seat is about your size.', toward: 'chair'}},
+      seat:  {at: [.55, 1.32, -2.75], look: [.42, 2.75, -8], fov: 82, line: 'From here you can see all three stars. They are not steady.', edges: {left: 'hatch', right: 'hatch', down: 'dials'},
+        hint: n => S.open ? {line: 'Behind you, the rolling has stopped.', toward: 'right'} : n ? {line: 'You hear a small clicking below your right hand.', toward: 'down'} : {line: 'Each star chimes to its own count, rests, and begins again.'}},
+      dials: {at: [.945, 1.4, -2.58], look: [.945, .864, -2.6], tall: 43, wide: 26, sway: .015, line: 'Three dials, set where a hand would rest.', edges: {up: 'seat'}, tap: {dial0: () => turn(0), dial1: () => turn(1), dial2: () => turn(2)},
+        hint: n => S.open ? {line: 'The dials have gone still. Air moves above you.', toward: 'up'} : n ? {line: 'One of the dials trembles, not yet content.', toward: 'dial' + STARS.findIndex((s, i) => S.dial[i] + 1 !== s.count)} : {line: 'Large, medium, tiny. Something above you is chiming in the same three sizes.', toward: 'up'}},
+      hatch: {at: [-.55, 1.6, .9], look: [.1, 1.62, 6], fov: 66, line: () => S.open ? 'The hatch has rolled aside.' : 'A round hatch. The wheel will not turn.', edges: {left: 'entry', right: 'entry'}, tap: () => S.open ? {beyond: 'dark'} : {hatch: rattle},
+        hint: () => S.open ? {line: 'Something is breathing out of the dark. It smells of home.', toward: 'beyond'} : {line: 'The hatch is listening for something. Behind you, leather creaks.', toward: 'left'}},
       // A loose end. dream.js decides where it leads; unlinked, the next dreamer still has it to use.
-      dark:  {at: [0, 1.55, 3.7], look: [0, 1.52, 9], fov: 62, line: 'It opens onto the dark. What is in there belongs to the next dreamer.', to: [['Step back', 'hatch']]},
+      dark:  {at: [0, 1.55, 3.7], look: [0, 1.52, 9], fov: 62, line: 'It opens onto the dark. What is in there belongs to the next dreamer.', edges: {down: 'hatch'}, hint: {line: 'Nothing in there yet. The deck hums behind you.', toward: 'down'}},
     },
     peeks: [{mesh: beyond, to: 'dark', when: () => S.open}],
     update(dt, t, view) {
