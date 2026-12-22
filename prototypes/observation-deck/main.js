@@ -15,7 +15,7 @@ const VIEWS = {
   entry:  {at: [-1.15, 1.6, 4.3], look: [.12, 2.35, -8], fov: 62, line: 'An observation deck, long abandoned. Someone has left a chair facing the suns.', to: [['Turn around', 'hatch']], tap: {chair: 'chair', hatch: 'hatch'}},
   chair:  {at: [-1.0, 1.38, -4.95], look: [.62, .93, -1.6], fov: 58, line: 'Dust on everything except the chair. The leather is still warm.', to: [['Step back', 'entry'], ['Sit down', 'seat']], tap: {plate: 'seat', chair: 'seat', hatch: 'hatch'}},
   seat:   {at: [.55, 1.32, -2.75], look: [.42, 2.75, -8], fov: 82, line: 'From here you can see all three stars. They are not steady.', to: [['Stand up', 'entry'], ['Look down at the armrest', 'dials']], tap: {}},
-  dials:  {at: [.945, 1.4, -2.68], look: [.945, .864, -2.6], fov: 0, line: 'Three dials, set where a hand would rest.', to: [['Look up', 'seat']], tap: {}},
+  dials:  {at: [.945, 1.4, -2.58], look: [.945, .864, -2.6], fov: 0, line: 'Three dials, set where a hand would rest.', to: [['Look up', 'seat']], tap: {}},
   hatch:  {at: [-.55, 1.6, .9], look: [.1, 1.62, 6], fov: 66, line: 'A round hatch. The wheel will not turn.', to: [['Turn around', 'entry']], tap: {hatch: 'hatch'}},
   dark:   {at: [0, 1.55, 3.7], look: [0, 1.52, 9], fov: 62, line: 'It opens onto the dark. What is in there belongs to the next dreamer.', to: [['Step back', 'hatch']], tap: {}},
 };

@@ -30,6 +30,7 @@ async function play(width, height) {
     for (let f = 0; f < 60 * 25; f++) { dream.tick(1 / 60); const p = dream.pulses(); p.forEach((v, i) => { if (v > .5 && !up[i]) { up[i] = 1; if (idle[i] > 1.6) runs[i].push(0); if (runs[i].length) runs[i][runs[i].length - 1]++; idle[i] = 0; } else if (v < .1) { up[i] = 0; } idle[i] += 1 / 60; }); }
     return runs.map(r => r[0]); });
   await press('Look down at the armrest');
+  const ys = await page.evaluate(() => dream.W.dials.map(d => d.getWorldPosition(dream.cam.position.clone()).project(dream.cam).y)); assert(ys[0] > ys[1] && ys[1] > ys[2], 'the dial plate must be the right way up');
   for (let i = 0; i < 3; i++) for (let k = 1; k < seen[i]; k++) s = await tap(`dream.W.dials[${i}]`);
   assert.deepEqual(s.dial.map(d => d + 1), seen); assert(s.open, 'counting the stars must open the hatch');
   await page.evaluate(() => { for (let i = 0; i < 60; i++) dream.S.roll = 1; });
