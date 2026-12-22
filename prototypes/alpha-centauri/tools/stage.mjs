@@ -1,0 +1,16 @@
+// Serves the Dream and opens it in a headless browser. Frames are drawn by hand, because software GL is slow.
+import {createRequire} from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = path.join(import.meta.dirname, '..'), lib = process.env.THREE_DIR || path.join(root, 'node_modules/three');
+const {chromium} = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
+const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css'};
+export async function open(width, height) {
+  const server = http.createServer((q, r) => { const f = path.join(root, q.url === '/' ? 'index.html' : q.url); if (!fs.existsSync(f)) return r.writeHead(404).end(); r.writeHead(200, {'content-type': types[path.extname(f)] ?? 'text/plain'}).end(fs.readFileSync(f)); }).listen(0);
+  const browser = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']}), page = await browser.newPage({viewport: {width, height}}), errors = [];
+  page.on('pageerror', e => errors.push(e.stack)); page.on('console', m => m.type() === 'error' && !/ERR_FAILED/.test(m.text()) && errors.push(m.text().slice(0, 900)));
+  await page.route('https://cdn.jsdelivr.net/npm/three@0.180.0/**', r => r.fulfill({contentType: 'text/javascript', path: lib + new URL(r.request().url()).pathname.split('three@0.180.0')[1]}));
+  await page.route('https://fonts.googleapis.com/**', r => r.abort());
+  await page.addInitScript(() => { window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 1e9); });
+  await page.goto(`http://localhost:${server.address().port}/`);
+  try { await page.waitForFunction(() => window.dream, null, {polling: 100, timeout: 60000}); } catch { throw new Error('The Dream did not start:\n' + errors.join('\n')); }
+  return {page, errors, close: async () => { await browser.close(); server.close(); }};
+}
