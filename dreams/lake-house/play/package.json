@@ -1,0 +1,3 @@
+{"name": "lake-house", "private": true, "type": "module",
+ "scripts": {"room": "node tools/room.mjs", "look": "node tools/look.mjs"},
+ "devDependencies": {"playwright": "*", "three": "0.180.0"}}

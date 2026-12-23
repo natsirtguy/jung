@@ -1,0 +1,3 @@
+// Screenshots one viewpoint with its caption, arrows and corner buttons showing: node tools/ui.mjs OUT.png 390x844 kitchen/entry [hint]
+import {open} from './stage.mjs'; const [out, size, id] = process.argv.slice(2), [w, h] = size.split('x').map(Number), {page, close} = await open(w, h, id);
+await page.locator('#enter').click(); await page.evaluate(() => dream.paint(1)); await page.addStyleTag({content: '#ghost,#title{display:none}#edges button{opacity:.9!important}'}); if (process.argv[5] === 'hint') await page.locator('#hint').click(); await page.waitForTimeout(1900); await page.screenshot({path: out}); await close();

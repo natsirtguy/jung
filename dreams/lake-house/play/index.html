@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dream: Rain on the Lake</title>
+<meta name="claude:search" content="A short first-person, Myst-like puzzle game. A rainy Christmas in a lakeside house full of books: the player moves between still viewpoints by tapping, with stockings on the mantelpiece, a fire in the hearth and a door that will not open yet. Dreamlike point-and-click adventure, escape room.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="The scene. Tap things to approach or use them, and the sides to turn."></canvas>
+<canvas id="ghost" aria-hidden="true"></canvas>
+<p id="line" role="status" aria-live="polite"></p>
+<i id="glimmer" aria-hidden="true"></i>
+<nav id="edges" aria-label="Turn or look"></nav>
+<nav id="things" aria-label="Things you can touch"></nav>
+<button id="hint" class="corner" aria-label="Hint" title="Hint" hidden>?</button>
+<button id="sound" class="corner" aria-label="Sound" title="Sound" aria-pressed="true" hidden>♪</button>
+<section id="title">
+  <h1>Rain on the Lake</h1>
+  <p>Everyone has gone off somewhere to read.</p>
+  <button id="enter" disabled>Falling asleep…</button>
+</section>
+<script type="module" src="dream.js"></script>
+</body>
+</html>
