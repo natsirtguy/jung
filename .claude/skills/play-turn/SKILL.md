@@ -5,7 +5,7 @@ description: Run one player's turn in a Dream - collect their scene, puzzle, pub
 
 # Playing a turn
 
-Players take turns, one at a time. A person acts as **game master (GM)**: they collect a player's answers, give them to you, and pass the result back. The GM can see everything, secrets included.
+Players take turns, one at a time. A person acts as **game master (GM)**: they collect a player's answers, give them to you, and pass the result back. The GM can see everything, secrets included. The repository is public, and players are on their honour not to look.
 
 ## What a player gives
 
@@ -22,17 +22,18 @@ Each Dream is its own world. Work only in its folder, and don't open or borrow f
 
 ```
 dreams/<name>/
-  dream.md   the record: turns, facts, secrets, loose ends. Never published.
-  play/      the game itself. This is the only part that gets published.
+  dream.md   the record: turns, facts, secrets, loose ends. Full of spoilers.
+  play/      the game itself
 ```
 
 ## Taking the turn
 
 1. Read `dream.md`, then whichever rooms this turn touches. For a new Dream, make the folder and settle the shared style first.
-2. Build it, following the `build-dream` skill.
-3. Add the turn to `dream.md`: who played, their four answers in their own words, what you built, how the secret shows, and any loose ends.
+2. Build it, following the `build-dream` skill. The page should open where the previous turn ended; [engine.md](../build-dream/engine.md) shows how.
+3. Add the turn to `dream.md`: who played (a first name or nickname, since this is public), their four answers in their own words, what you built, how the secret shows, and any loose ends.
 4. Test it and commit directly, without a pull request. Push to `main`, unless the session has been told to use another branch.
-5. Give the GM a short spoiler-free note to pass on: whose turn it was, the public fact, and where to go to find the new piece. Put anything about the solution or the secret separately, marked as for the GM only.
+5. Pushing to `main` publishes the Dream at `https://natsirtguy.github.io/jung/dreams/<name>/play/` within a few minutes. Check that the "pages build and deployment" run for your commit succeeded.
+6. Give the GM a short spoiler-free note to send out: the link, whose turn it was, and the public fact. Put anything about the solution or the secret separately, marked as for the GM only.
 
 If the player wants changes after seeing it, revise the same turn.
 

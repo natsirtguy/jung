@@ -22,9 +22,9 @@ Players go one at a time. Each gives four things, in as much or as little detail
 3. **A public fact** about the dream, which everyone sees
 4. **A secret** about the dream, which shows only through small details
 
-A person acts as game master. They collect the answers, run Claude from their own account, and share the result, so nobody else needs an account. For now the game master can see the secrets. The [`play-turn` skill](.claude/skills/play-turn/SKILL.md) has the details.
+A person acts as game master. They collect the answers, run Claude from their own account, and share the result, so nobody else needs an account. The game master can see the secrets, and since this repository is public, everyone else is on their honour not to look. The [`play-turn` skill](.claude/skills/play-turn/SKILL.md) has the details.
 
-Dreams live in this repository, one folder each under `dreams/`, and turns are committed directly. Agents work on one Dream without looking at the others.
+Dreams live in this repository, one folder each under `dreams/`, and turns are committed directly to `main`. GitHub Pages then publishes them at `https://natsirtguy.github.io/jung/dreams/<name>/play/`, and the game master sends out the link. The page opens where the previous turn ended. Agents work on one Dream without looking at the others.
 
 ## Building on it
 
@@ -51,6 +51,5 @@ After that, in no particular order:
 - **Endings:** how a Dream ends, and whether its secrets are revealed. One idea is a final puzzle built from whatever recurred most.
 - **Turn order:** what happens when someone is stuck or away.
 - **Secrets from the game master:** only needed if they want to play without knowing them.
-- **Hosting:** where players open a Dream. Publish only its `play/` folder, because `dream.md` holds the secrets.
 - **Real devices:** the prototype has only been run on a slow software renderer. Check speed on actual phones, and listen to the sound.
 - **Children:** assume adult players for now.

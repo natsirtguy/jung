@@ -27,6 +27,14 @@ window.dream = play({theme, start: 'attic/entry', rooms: {attic, pier},
   links: {'attic/hatch': 'pier/entry'}}); // where each loose end turned out to lead
 ```
 
+After the first turn, the page opens where the previous turn ended, so players go straight to the new piece. Set `start` to that viewpoint, and `state` to how a player would have left the earlier rooms:
+
+```js
+start: 'attic/hatch', state: {attic: {open: true}},
+```
+
+If that viewpoint is a loose end that now links to a new room, play begins in the new room. Adding `?at=attic/entry` to the address ignores `state` and starts there with everything untouched. That is how to play a Dream from the beginning, and how the room tests run.
+
 ## A room
 
 A room is a function that receives `game` (`renderer`, `sound`, `say`, `go`, `snapshot`, `state`) and returns:
@@ -53,7 +61,7 @@ node tools/ui.mjs shot.png 390x844 attic/entry              # with caption and a
 node tools/room.mjs attic                                   # tests one room and its connections, phone and wide
 ```
 
-`THREE_DIR` and `PLAYWRIGHT` can point to copies installed elsewhere. To play it, run `python3 -m http.server` and open the page; add `?at=attic/entry` to the address to start in a particular place.
+`THREE_DIR` and `PLAYWRIGHT` can point to copies installed elsewhere. To play it, run `python3 -m http.server` and open the page.
 
 `room.mjs` checks that every way leads somewhere and can be clicked, that every viewpoint has a hint, and that a player who only follows hints gets from the room's `start` to its `goal`. To use it, add `tests/attic.mjs`:
 

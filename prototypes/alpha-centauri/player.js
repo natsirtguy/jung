@@ -9,9 +9,10 @@ const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced
 const val = x => typeof x === 'function' ? x() : x;
 const EDGES = {left: 'Turn left', right: 'Turn right', up: 'Look up', down: 'Look down or step back'};
 
-export function play({rooms, start, theme, links = {}}) {
+/** `state` is how things stand at `start`, by room. With ?at= in the address, everything is untouched instead. */
+export function play({rooms, start, theme, links = {}, state = {}}) {
   for (const k of ['font', 'ink', 'night']) document.documentElement.style.setProperty('--' + k, theme[k]);
-  const at = new URLSearchParams(location.search).get('at'); if (rooms[at?.split('/')[0]]) start = at;
+  const at = new URLSearchParams(location.search).get('at'); if (rooms[at?.split('/')[0]]) { start = at; state = {}; }
   const renderer = new THREE.WebGLRenderer({canvas: $('view'), powerPreference: 'high-performance', preserveDrawingBuffer: true});
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.NoToneMapping;
   const cam = new THREE.PerspectiveCamera(50, 1, .02, 200), built = {}, saved = {}, asked = {};
@@ -46,7 +47,7 @@ export function play({rooms, start, theme, links = {}}) {
   /** Photograph a scene from a viewpoint {at, look, fov}. The result can be used as a texture anywhere. */
   function snapshot(scene, v, w, h) { const c = new THREE.PerspectiveCamera(v.fov, w / h, .02, 200), t = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType, samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 8});
     c.position.set(...v.at); c.lookAt(...v.look); c.updateMatrixWorld(); const was = renderer.getRenderTarget(); renderer.setRenderTarget(t); renderer.render(scene, c); renderer.setRenderTarget(was); return t.texture; }
-  const game = {renderer, sound, say, snapshot, state: (k, first) => saved[k] ??= first, go: to => go(to)};
+  const game = {renderer, sound, say, snapshot, state: (k, first) => saved[k] ??= {...first, ...state[k]}, go: to => go(to)};
   const room = name => built[name] ??= rooms[name](game);
   /** Names are 'view' within the current room or 'room/view'. dream.js may link either to somewhere else. */
   const where = (to, from) => { const id = to.includes('/') ? to : from + '/' + to; return links[id] ?? id; };
