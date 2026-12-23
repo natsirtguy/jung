@@ -24,6 +24,8 @@ In their words:
 
 **Built:** one room, `lakeroom`. Window (north), hearth (east), door between bookshelves (south), tree and armchair (west).
 
+**Revision:** "fix the tree." Rebuilt as a proper fir in `play/tree.js`: trunk, tiered boughs, needles, a star that sits on the top, and boughs that hold the ornaments. Same clues in the same places.
+
 **Puzzle:** five Narnia books on the mantelpiece, a named stocking under each. Tap one stocking, then another, to swap them. Left to right: Shasta (The Horse and His Boy), Jill (The Silver Chair), Lucy (The Lion, the Witch and the Wardrobe), Digory (The Magician's Nephew), Caspian (Prince Caspian). The cold fire then lights and the door opens. `FIRE_WHEN_SOLVED` in `lakeroom.js` reverses the fire.
 
 **Clues:** birch slices on the tree pair each name with a picture, and the same picture is on that character's book. The notebook on the window seat says a little about each character. Nobody needs to know the books.
