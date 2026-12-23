@@ -1,0 +1,69 @@
+# The engine
+
+A small Three.js player that runs any set of rooms. It is what we have, not a requirement: change your Dream's copy if a room needs something else.
+
+## Starting a Dream
+
+Each Dream has its own copy, so changing one never affects another. From the repository root:
+
+```sh
+mkdir -p dreams/NAME/play/tests && cd prototypes/alpha-centauri &&
+cp -r index.html package.json player.js kit.js style.css tools ../../dreams/NAME/play/
+```
+
+Those files are the only ones to take from there. The others are another Dream's rooms; leave them unread. In your copy of `index.html`, replace the title, opening line, description and font; in `package.json`, the name. Then write:
+
+- `theme.js`, exporting `theme`: `font`, `ink` (text colour), `night` (background colour), `exposure` (about .8), and anything else rooms should share
+- one file per room
+- `dream.js`, which lists the rooms and joins them:
+
+```js
+import {play} from './player.js';
+import {theme} from './theme.js';
+import attic from './attic.js';
+import pier from './pier.js';
+
+window.dream = play({theme, start: 'attic/entry', rooms: {attic, pier},
+  links: {'attic/hatch': 'pier/entry'}}); // where each loose end turned out to lead
+```
+
+## A room
+
+A room is a function that receives `game` (`renderer`, `sound`, `say`, `go`, `snapshot`, `state`) and returns:
+
+- `scene`: a Three.js scene
+- `update(dt, time, view)`: called every frame. It may do nothing.
+- `views`: named viewpoints. Each has `at`, `look`, a `fov` (or `tall` and `wide` for close-ups), a `line` of text, and:
+  - `edges`: where the `left`, `right`, `up` and `down` sides of the screen lead
+  - `tap`: what clicking each object does, either a viewpoint to go to or a function
+  - `hint`: `{line, toward}`, or a function returning that. `toward` names the edge or object to click next, and the hint sounds and glimmers from there. The function receives how many times the player has already asked here, so later hints can say more.
+- `hot`: the objects that `tap` refers to
+- optionally `names` (object names for screen readers), `ambience`, `shafts`, `exposure` and `peeks` (doorways that show the next room)
+
+Keep anything the player changes in `game.state('room', {...})`, using the room's own name; saving and testing rely on it. `line`, `edges` and `tap` can also be functions, for things that change. `player.js` shows how the optional parts work, and `kit.js` has helpers for textures, upholstery, dust and sunlight.
+
+## Seeing and testing your work
+
+Run these in the folder that holds `player.js`:
+
+```sh
+npm install && npx playwright install chromium   # once, if you don't already have them
+node tools/look.mjs shots 1280x720 attic/entry attic/desk   # screenshots of viewpoints
+node tools/ui.mjs shot.png 390x844 attic/entry              # with caption and arrows; add `hint` to press the hint button
+node tools/room.mjs attic                                   # tests one room and its connections, phone and wide
+```
+
+`THREE_DIR` and `PLAYWRIGHT` can point to copies installed elsewhere. To play it, run `python3 -m http.server` and open the page; add `?at=attic/entry` to the address to start in a particular place.
+
+`room.mjs` checks that every way leads somewhere and can be clicked, that every viewpoint has a hint, and that a player who only follows hints gets from the room's `start` to its `goal`. To use it, add `tests/attic.mjs`:
+
+```js
+export const start = 'entry', goal = 'hatch'; // viewpoints
+export async function check({page, state, click, assert, go}) {} // optional: things only this room knows
+```
+
+## What has helped
+
+- **Look at the pictures.** Serious flaws were obvious in a screenshot and invisible in the code.
+- **Make the clue from the answer.** If the clue is generated from the same data that checks the solution, they can't disagree.
+- **The room test shows a puzzle can be finished, not that it's fair.** Judge that by eye.

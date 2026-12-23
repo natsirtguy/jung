@@ -5,7 +5,11 @@ description: Basic game mechanics for Dreams in this repo - how players move, ho
 
 # Building a Dream
 
-A few mechanics are the same everywhere, so a player who has learned one room can play them all. Everything else (setting, look, puzzle, story, tools) is yours to invent. `prototypes/alpha-centauri` is a worked example of these mechanics, not a template you must copy.
+A few mechanics are the same everywhere, so a player who has learned one room can play them all. Everything else (setting, look, puzzle, story, tools) is yours to invent.
+
+[engine.md](engine.md) covers starting a new Dream, writing a room for the player we have, and the testing tools. The `play-turn` skill covers what players provide each turn.
+
+**Keep Dreams separate.** Don't look at other Dreams, including `prototypes/`, for ideas, style or code. Each should be its own world.
 
 ## Moving and acting: touch the world
 

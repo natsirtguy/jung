@@ -1,0 +1,52 @@
+---
+name: play-turn
+description: Run one player's turn in a Dream - collect their scene, puzzle, public fact and secret, build it, and commit it. Use when the game master starts a new Dream, or brings a player's turn or a change to one.
+---
+
+# Playing a turn
+
+Players take turns, one at a time. A person acts as **game master (GM)**: they collect a player's answers, give them to you, and pass the result back. The GM can see everything, secrets included.
+
+## What a player gives
+
+1. **Scene:** a new room, or a change to an existing one.
+2. **Puzzle:** a new puzzle that goes there.
+3. **Public fact:** a sentence about the dream that everyone can see.
+4. **Secret:** a sentence about the dream that only you and the GM know.
+
+Each can be a few words or a detailed design. Fill in what they leave open, and keep what they were specific about. If one of the four is missing altogether, ask the GM.
+
+## Only this Dream
+
+Each Dream is its own world. Work only in its folder, and don't open or borrow from other Dreams, `prototypes/` included. Shared mechanics come from the `build-dream` skill, which also lists the few engine files a new Dream copies.
+
+```
+dreams/<name>/
+  dream.md   the record: turns, facts, secrets, loose ends. Never published.
+  play/      the game itself. This is the only part that gets published.
+```
+
+## Taking the turn
+
+1. Read `dream.md`, then whichever rooms this turn touches. For a new Dream, make the folder and settle the shared style first.
+2. Build it, following the `build-dream` skill.
+3. Add the turn to `dream.md`: who played, their four answers in their own words, what you built, how the secret shows, and any loose ends.
+4. Test it and commit directly, without a pull request. Push to `main`, unless the session has been told to use another branch.
+5. Give the GM a short spoiler-free note to pass on: whose turn it was, the public fact, and where to go to find the new piece. Put anything about the solution or the secret separately, marked as for the GM only.
+
+If the player wants changes after seeing it, revise the same turn.
+
+## Facts and secrets
+
+Both are true of the dream, and both shape it from then on, not just in this room.
+
+- **Public facts** can be used openly.
+- **Secrets** come through in small details: an object, a sound, something slightly wrong, a turn of phrase. How literally to take one is up to you. A player might come to suspect it, but nothing should state it.
+- Older secrets can keep surfacing in later rooms.
+- Keep secrets out of `play/` (including code comments and file names), commit messages and the note for players. Don't make a puzzle depend on knowing one.
+
+When things contradict each other, use dream logic: find a reading where both hold. If it's a secret that clashes, don't let on to the players.
+
+## Changing an existing room
+
+Rooms can transform, including ones other players made. Build on what the earlier player made rather than erasing it, and make sure the way through the Dream still works.

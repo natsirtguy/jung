@@ -1,5 +1,5 @@
 // The player. Runs any set of rooms: viewpoints, dissolves, input, picture finishing and sound.
-// See README.md for what a room returns.
+// See .claude/skills/build-dream/engine.md for what a room returns.
 import * as THREE from 'three';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js';
