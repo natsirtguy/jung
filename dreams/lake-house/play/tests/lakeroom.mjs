@@ -10,5 +10,5 @@ export async function check({page, state, click, assert, go}) {
   // solve by hand, from the covers
   const want = ['shasta', 'jill', 'lucy', 'digory', 'caspian']; for (let i = 0; i < 5; i++) { const now = (await state()).state.lakeroom.order; if (now[i] !== want[i]) { assert(!(await state()).state.lakeroom.open); await click(now[i]); await click(want[i]); } }
   s = await state(); assert(s.state.lakeroom.open); await click('lucy'); assert.deepEqual((await state()).state.lakeroom.order, want);
-  await go('door'); s = await click('passage'); assert.equal(s.at, 'lakeroom/beyond');
+  await go('door'); s = await click('passage'); assert.equal(s.at, 'dock/entry');
 }

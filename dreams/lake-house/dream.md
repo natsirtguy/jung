@@ -6,12 +6,15 @@
 
 - `play/theme.js`: font (IM Fell English), colours, exposure, the house's oak, paint, plaster and brass. Captions are present tense, plain and a little dry.
 - `play/readers.js`: the five books, names and emblems. `play/lake.js`: the lake, jetty and rain.
+- `play/shelves.js`: walls of books, used by both rooms.
 - Don't set `scene.background`: its colour leaks into the player's light-shaft pass and hazes the picture.
 
 ## Facts and secrets so far
 
 - Public: the owners of the dream house are big readers.
 - Secret: time moves back and forth.
+- Public: we are in space, and we are trying to find our house.
+- Secret: this is the Star Trek universe. Klingons threaten from a distance; Vulcans may help, with their superior logic.
 
 ## Turn 1: Tristan
 
@@ -34,6 +37,31 @@ In their words:
 
 **Loose ends:**
 
-- The open door (`lakeroom/beyond`): a passage of bookshelves going into the dark, where someone turns a page.
-- Two of the seven books are missing from the mantelpiece. *The Voyage of the Dawn Treader* is face down on the armchair; *The Last Battle* is not in the room.
+- ~~The open door (`lakeroom/beyond`)~~: leads to turn 2, which also explains the page turning.
+- Two of the seven books are missing from the mantelpiece. *The Voyage of the Dawn Treader* is face down on the armchair; *The Last Battle* turns up in turn 2.
 - The house across the water, much like this one, with one lamp lit.
+
+## Turn 2: Arpana
+
+In their words:
+
+- **Scene:** "We’re in a space station, and we are fixing our rocket (it should look something like the starship enterprise). We need to fix it to go to the next dream."
+- **Puzzle:** "There is a series of gears that need to be moved to make the rocket move. The gears need to be positioned in the appropriate positions for it to work properly. The appropriate positions and directions of movement of the gear should correspond with the position of the gear on the spaceship."
+- **Public fact:** "we are in space and we are trying to find our house."
+- **Secret:** "We are in the Star Trek universe and there is a threat of Klingons in the distance. Vulcans may be able to help us with their superior logical skills"
+
+**Built:** one room, `dock`, at the end of the passage of books. Window over the ship (north), board of wheels (east), way back (south), hatch (west), and the ship's cabin (`aboard`). The ship, *Homeward*, is in `play/ship.js`: saucer, neck, long hull, two engines. The way back leads to `lakeroom/window`.
+
+**Puzzle:** five wheels on a board that is the ship in plan, bow up. Tap one wheel then another to swap them; tap the same wheel twice to turn it over, which reverses its arrow. Then pull the red handle. Saucer: lamp, clockwise. Neck: window, anticlockwise. Long hull: key, clockwise. Left engine: cup, anticlockwise. Right engine: book, anticlockwise. The ship then wakes and leaves its clamps, and the hatch opens.
+
+**Clues:** each part of the ship has a round plate with a picture and an arrow. Tap a part to see it close. The view and the board both have the bow at the top, so nothing needs mirroring. A note on the board says that wheels that touch cannot agree on a direction, which checks the arrows. A wrong pull either jams (two touching wheels agree) or runs with no effect. Markings, board and solution all come from the list in `play/gears.js`.
+
+**How the secret shows:** through the porthole a few stars go out and come back, and at times there is a faint winged shape with a green light. The frost on the hatch has a handprint, fingers two and two. The note on the board is in perfectly level handwriting and says "This is not an opinion."
+
+**The older secret:** the vent turns a page of *The Last Battle* and turns it back. The spanner adrift outside reverses now and then, and the chart's years are out of order.
+
+**Loose ends:**
+
+- `dock/aboard`: under way, with one lit window far ahead among the stars. Whatever the ship reaches is the next dream.
+- The chart, "Our house, where last seen": four places crossed out, and a question mark.
+- Whatever is passing in front of the stars, and whoever left the note.

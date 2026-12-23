@@ -5,6 +5,7 @@ import {theme, house} from './theme.js';
 import {five, byKey, cover, slice, tag, cuff, page} from './readers.js';
 import {outside, rand} from './lake.js';
 import {fir} from './tree.js';
+import {shelver} from './shelves.js';
 
 /** What the finished puzzle does to the fire. false: it goes out. true: the hearth starts cold and the fire lights. */
 const FIRE_WHEN_SOLVED = true;
@@ -33,13 +34,7 @@ export default function lakeroom(game) {
   for (const s of [-1, 1]) { add(box(1.3, 2.9, .2), M.plaster, s * 2.35, 1.4, -.1, N); add(box(2.6, 2.9, .2), M.plaster, s * 1.78, 1.4, -.1, S); panels(N, s < 0 ? -3 : 1.95, s < 0 ? -1.95 : 3); }
   add(box(3.5, .75, .2), M.plaster, 0, .37, -.1, N); add(box(3.5, .55, .2), M.plaster, 0, 2.62, -.1, N); add(box(1, .8, .2), M.plaster, 0, 2.48, -.1, S);
 
-  /** Shelves crammed with books. */
-  function shelves(g, x0, x1, y0, y1, seed) {
-    const w = x1 - x0, c = (x0 + x1) / 2, rows = Math.round((y1 - y0) / .34), step = (y1 - y0) / rows, list = []; add(box(w, y1 - y0, .02), M.dark, c, (y0 + y1) / 2, .02, g);
-    for (const x of [x0, x1]) add(box(.04, y1 - y0 + .04, .27), M.oak, x, (y0 + y1) / 2, .135, g); for (let r = 0; r <= rows; r++) add(box(w, .03, .27), M.oak, c, y0 + r * step, .135, g);
-    for (let r = 0; r < rows; r++) for (let x = x0 + .03, i = 0; x < x1 - .05; i++) { const q = hash(i + seed * 31, r + seed), t = .018 + .035 * hash(i, r * 3 + seed), h = step * (.6 + .27 * hash(r + seed, i * 2)); if (q > .965) { x += .09; continue; } if (x + t > x1 - .025) break; list.push([x + t / 2, y0 + r * step + .015 + h / 2, .03 + .08 + .02 * q, t * .93, h, .15 + .03 * q, q > .93 ? .12 : 0, hash(q * 99, i)]); x += t; }
-    const m = new THREE.InstancedMesh(box(1, 1, 1), spines, list.length), o = new THREE.Object3D(), col = new THREE.Color(); list.forEach(([x, y, z, a, b, d, lean, k], i) => { o.position.set(x, y, z); o.scale.set(a, b, d); o.rotation.z = lean; o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, col.set(['#6d2523', '#24443c', '#2a3a5a', '#7a5a2c', '#4b2c40', '#8c7f63', '#3a2a20', '#94623a', '#2f5560'][k * 9 | 0])); }); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; g.add(m); }
-  const spines = new THREE.MeshStandardMaterial({roughness: .65, map: srgb(canvas(64, 256, (g, w, h) => { g.fillStyle = '#ddd'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff2c0'; for (const y of [24, 32, 78, 214, 224]) g.fillRect(0, y, w, 4); g.fillRect(14, 46, 36, 6); g.fillRect(20, 58, 24, 5); }))});
+  const shelves = shelver(add, M);
   shelves(E, -2.42, -1.12, .06, 2.45, 1); shelves(E, 1.12, 2.42, .06, 2.45, 2); shelves(S, -2.85, -.68, .06, 2.45, 3); shelves(S, .68, 2.85, .06, 2.45, 4); shelves(W, -2.4, -.3, 1.05, 2.45, 5);
 
   // ---------- north: the window ----------
