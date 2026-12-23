@@ -8,12 +8,11 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
 button{font:inherit;color:var(--ink);background:none;border:0;min-height:44px;min-width:44px;cursor:pointer}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* Edges are decoration and keyboard access. The canvas handles the clicks, so objects can win over edges. */
-#edges button{position:fixed;width:44px;height:44px;padding:8px;opacity:0;pointer-events:none;transition:opacity .3s;filter:drop-shadow(0 0 5px #000)}
-#edges svg{display:block;width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#edges button{position:fixed;width:44px;height:44px;padding:4px;opacity:.8;pointer-events:none;transition:opacity .3s;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 6px #000)}
+#edges svg{display:block;width:36px;height:36px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #edges .left{left:4px;top:calc(50% - 22px)}#edges .right{right:4px;top:calc(50% - 22px);rotate:180deg}
 #edges .up{top:4px;left:calc(50% - 22px);rotate:90deg}#edges .down{bottom:2px;left:calc(50% - 22px);rotate:-90deg}
-@media (hover:none){#edges button{opacity:.35}} /* no cursor to show the way on a touch screen */
-#edges button.on,#edges button:focus-visible{opacity:.95}
+#edges button.on,#edges button:focus-visible{opacity:1}
 #things button{position:fixed;width:1px;height:1px;min-width:0;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
 #glimmer{position:fixed;width:200px;height:200px;margin:-100px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(#ffe2a866,#ffe2a822 40%,#ffe2a800 70%);mix-blend-mode:screen}
 #glimmer.on{animation:glimmer 2.6s ease-in-out}

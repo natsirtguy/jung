@@ -56,6 +56,11 @@ In their words:
 
 **Clues:** each part of the ship has a round plate with a picture and an arrow. Tap a part to see it close. The view and the board both have the bow at the top, so nothing needs mirroring. A note on the board says that wheels that touch cannot agree on a direction, which checks the arrows. A wrong pull either jams (two touching wheels agree) or runs with no effect. Markings, board and solution all come from the list in `play/gears.js`.
 
+**Revision:** "there is no way to turn around in the room to investigate the solution. You should also add music so that the player could get hints from the sound alone"
+
+- Turning: the ship and the board could only be stepped back from, and with a mouse the arrows did not show until the pointer was on them. Now you can turn left and right from both (they are neighbours), move between the plates on the ship, and always see the arrows, in both rooms.
+- Music (`play/song.js`): each wheel has its own phrase, told apart by voice and number of notes: cup 2, window 3, lamp 4, key 5, book 6. Notes climb for clockwise and fall for anticlockwise. The ship hums its five phrases from the bow back, left engine then right, so its tune is the solution. The board hums whatever is hung on it, in the same order, and answers a wheel that is in the right place the right way round with a low chord. The plate or wheel being hummed glows or swells. The porthole's chord is uneasy.
+
 **How the secret shows:** through the porthole a few stars go out and come back, and at times there is a faint winged shape with a green light. The frost on the hatch has a handprint, fingers two and two. The note on the board is in perfectly level handwriting and says "This is not an opinion."
 
 **The older secret:** the vent turns a page of *The Last Battle* and turns it back. The spanner adrift outside reverses now and then, and the chart's years are out of order.

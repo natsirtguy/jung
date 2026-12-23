@@ -44,10 +44,11 @@ export function ship(scene, M) {
   const hose = pts => add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V(...p))), 40, .1, 8), std(0x7c2b2a, .8), 0, 0, 0, berth), hoses = [hose([[-9, -1.2, 1.5], [-7, -3, 1.3], [-4, -3.4, 1], [-1.2, -2.3, .8]]), hose([[9, -1.2, -1.5], [6.5, -3.2, -.6], [3.8, -3.4, .2], [1.2, -2.3, .4]])];
   berth.updateMatrixWorld(true);
 
+  const hum = parts.map(() => 0); // how brightly each plate glows as it sings
   /** a: 0 lying dead in the dock, 1 awake and clear of it. */
   const pose = (a, t) => { const e = THREE.MathUtils.smoothstep(a, .25, 1), k = THREE.MathUtils.smoothstep(a, 0, .3); S.position.set(0, e * (1.3 + .12 * Math.sin(t * .7)), -e * 3.2); S.rotation.z = e * .035 * Math.sin(t * .45); S.rotation.x = e * .05; for (const [h, s] of clamps) h.rotation.z = -s * 1.1 * k; for (const h of hoses) h.visible = a < .05;
-    for (const [m, c] of lights) m.color.copy(c).multiplyScalar(.03 + .97 * k * (.9 + .1 * Math.sin(t * 5))); marks.forEach((m, i) => { m.emissiveIntensity = .75 * THREE.MathUtils.smoothstep(a, i * .05, i * .05 + .12); }); };
+    for (const [m, c] of lights) m.color.copy(c).multiplyScalar(.03 + .97 * k * (.9 + .1 * Math.sin(t * 5))); marks.forEach((m, i) => { m.emissiveIntensity = .55 * hum[i] + .75 * THREE.MathUtils.smoothstep(a, i * .05, i * .05 + .12); }); };
   /** World position of a point on the ship, wherever it has got to. */
   const on = (x, y, z) => { S.updateWorldMatrix(true, false); return S.localToWorld(V(x, y, z)).toArray(); };
-  return {berth, S, groups: g, pose, on, top};
+  return {berth, S, hum, groups: g, pose, on, top};
 }
