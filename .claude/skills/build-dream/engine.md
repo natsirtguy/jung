@@ -55,13 +55,18 @@ Keep anything the player changes in `game.state('room', {...})`, using the room'
 Run these in the folder that holds `player.js`:
 
 ```sh
-npm install && npx playwright install chromium   # once, if you don't already have them
-node tools/look.mjs shots 1280x720 attic/entry attic/desk   # screenshots of viewpoints
-node tools/ui.mjs shot.png 390x844 attic/entry              # with caption and arrows; add `hint` to press the hint button
-node tools/room.mjs attic                                   # tests one room and its connections, phone and wide
+node tools/check.mjs attic    # does it all: tests the room and screenshots every viewpoint, on a phone screen
 ```
 
-`THREE_DIR` and `PLAYWRIGHT` can point to copies installed elsewhere. To play it, run `python3 -m http.server` and open the page.
+Then look at `shots/sheet-1.png` (and `-2`, if there are many viewpoints); each picture is also there at full size. To see a room in another state, such as after its puzzle is solved, add `'attic/hatch:{"attic":{"open":true}}'`. The parts also run on their own, which is quicker while you work on one thing:
+
+```sh
+node tools/look.mjs shots attic/entry attic/desk    # screenshots of viewpoints, or of a whole room
+node tools/room.mjs attic                           # tests one room and its connections
+node tools/ui.mjs shot.png attic/entry              # with caption and arrows; add `hint` to press the hint button
+```
+
+`check.mjs` installs Three.js if it's missing; before running the others first, run `npm install`. Claude Code's cloud machines already have Playwright and a browser to match, so don't install it there. Elsewhere, run `npm install --no-save playwright && npx playwright install chromium` once. `THREE_DIR` and `PLAYWRIGHT` can point to copies installed elsewhere. To play the Dream, run `python3 -m http.server` and open the page.
 
 `room.mjs` checks that every way leads somewhere and can be clicked, that every viewpoint has a hint, and that a player who only follows hints gets from the room's `start` to its `goal`. To use it, add `tests/attic.mjs`:
 

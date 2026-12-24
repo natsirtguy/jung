@@ -11,13 +11,15 @@ A few mechanics are the same everywhere, so a player who has learned one room ca
 
 **Keep Dreams separate.** Don't look at other Dreams, including `prototypes/`, for ideas, style or code. Each should be its own world.
 
+**Dreams are played on phones for now:** upright, by touch. There's no need to design for or test wide screens.
+
 ## Moving and acting: touch the world
 
 - **Click the thing itself.** Click a chair to walk up to it, and click it again to sit. Click a door to try it, or a doorway to go through.
 - **Click a side of the screen to turn.** Left and right turn, the top looks up, the bottom looks down or steps back from a close-up.
 - **No text controls in the world.** No "Sit down", "Turn around" or "Go through" buttons. Captions describe what is there; they don't offer actions.
 - Turning should make sense as a space. If a room has four facings, turning left four times brings you back.
-- Objects win over screen edges where they overlap, so leave each edge you use mostly clear, on a phone-shaped screen too.
+- Objects win over screen edges where they overlap, so leave each edge you use mostly clear.
 - Give a small response to things that look usable but aren't yet: a rattle, a line, a sound.
 
 ## Notes: the player has a pad
@@ -50,4 +52,4 @@ Later rooms use these rather than redefining them. A room can still depart from 
 - Test that your room can be finished, that its hints work, and that the ways in and out lead where they should.
 - **Don't write or run an end-to-end walkthrough of the whole Dream.** It gets slower with every room and slows down every turn.
 - Start tests directly in your room instead of playing up to it. Don't replay a neighbour's puzzle; only check the join.
-- Look at screenshots of your viewpoints, wide and phone-shaped. Tests can't tell you whether a clue is fair or a scene looks right.
+- Look at screenshots of your viewpoints. Tests can't tell you whether a clue is fair or a scene looks right.
