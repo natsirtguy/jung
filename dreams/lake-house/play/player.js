@@ -22,6 +22,8 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
   let ac, out, wet; const beds = {};
   const noise = (s, f) => { const b = ac.createBuffer(2, ac.sampleRate * s, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (f ? f(i / d.length) : 1); } return b; };
   const sound = {
+    /** Whether the player can hear anything. */
+    get on() { return ac?.state === 'running'; },
     /** A struck note, optionally sliding to another pitch. */
     tone(f, v, d, type = 'sine', to = f) { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(out); g.connect(wet); o.start(); o.stop(t + d + .05); },
     /** A note for music: starts `at` seconds from now, swells over `attack` and fades by `d`. Silent, not queued, while the sound is off. */
@@ -107,7 +109,7 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
   for (const k of ['pointerup', 'pointercancel']) $('view').addEventListener(k, letGo);
   $('view').addEventListener('pointerup', e => { if (!tap || e.pointerId !== tap.id) return; const still = !eaten && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 12, key = still && hit(tap.x, tap.y); tap = null; eaten = true; if (key) act(key); });
   $('view').addEventListener('click', e => { if (eaten) return eaten = false; const key = S.started && hit(e.clientX, e.clientY); if (key) act(key); });
-  addEventListener('keydown', e => { const side = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'}[e.key]; if (S.started && side && val(here().view.edges)?.[side]) act(side); });
+  addEventListener('keydown', e => { if (e.target.closest?.('#notes')) return; const side = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'}[e.key]; if (S.started && side && val(here().view.edges)?.[side]) act(side); });
 
   // ---------- hints ----------
   function glimmer(p) { if (!p) return; const g = $('glimmer'); g.style.left = p[0] + 'px'; g.style.top = p[1] + 'px'; g.classList.remove('on'); void g.offsetWidth; g.classList.add('on'); }
@@ -115,6 +117,16 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
   function hint() { const {view} = here(), n = asked[S.at] ?? 0, h = typeof view.hint === 'function' ? view.hint(n) : view.hint; asked[S.at] = n + 1; if (!h) return;
     say(h.line); const p = h.toward && spot(h.toward); if (p) { glimmer(p); sound.ticks(p[0] / innerWidth * 2 - 1, 1 - p[1] / innerHeight); } return h; }
   $('hint').onclick = hint;
+
+  // ---------- the player's own notes: kept in this browser only, one pad for each Dream ----------
+  { const pad = $('notes'), text = $('notes-text'), opener = $('notes-open'), key = 'dream-notes:' + location.pathname.replace(/[^/]*$/, ''), view = window.visualViewport;
+    try { text.value = localStorage.getItem(key) ?? ''; } catch {}
+    text.oninput = () => { try { localStorage.setItem(key, text.value); } catch {} };
+    // On a phone, stay clear of the on-screen keyboard.
+    const fit = () => { if (view && !pad.hidden) { pad.style.top = view.offsetTop + 62 + 'px'; pad.style.maxHeight = Math.max(120, view.height - 74) + 'px'; } };
+    view?.addEventListener('resize', fit); view?.addEventListener('scroll', fit);
+    const show = on => { pad.hidden = !on; opener.setAttribute('aria-expanded', on); if (on) { fit(); text.focus(); } else opener.focus(); };
+    opener.onclick = () => show(pad.hidden); $('notes-close').onclick = () => show(false); pad.onkeydown = e => { if (e.key === 'Escape') show(false); }; }
 
   // ---------- picture finishing ----------
   const quad = new FullScreenQuad(), vert = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', half = {type: THREE.HalfFloatType};
@@ -154,7 +166,7 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
     draw(blend, mixed); bloom.render(renderer, null, mixed, dt, false); grade.uniforms.t.value = time.value % 7; draw(grade, null); }
 
   $('sound').onclick = () => { if (!ac) return; const off = ac.state === 'running'; off ? ac.suspend() : ac.resume(); $('sound').setAttribute('aria-pressed', !off); };
-  const begin = () => { S.started = true; $('title').classList.add('gone'); $('sound').hidden = $('hint').hidden = false; };
+  const begin = () => { S.started = true; $('title').classList.add('gone'); $('sound').hidden = $('hint').hidden = $('notes-open').hidden = false; };
   $('enter').onclick = () => { begin(); wake(); shown = ''; go(S.at); };
 
   // Keep a player's place if the page is updated under them.

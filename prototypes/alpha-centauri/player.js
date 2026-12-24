@@ -95,7 +95,7 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
   const over = key => { for (const b of $('edges').children) b.classList.toggle('on', b.className.split(' ')[0] === key); $('view').style.cursor = key ? 'pointer' : 'default'; };
   $('view').addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; aim.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); over(S.started ? hit(e.clientX, e.clientY) : ''); });
   $('view').addEventListener('click', e => { const key = S.started && hit(e.clientX, e.clientY); if (key) act(key); });
-  addEventListener('keydown', e => { const side = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'}[e.key]; if (S.started && side && val(here().view.edges)?.[side]) act(side); });
+  addEventListener('keydown', e => { if (e.target.closest?.('#notes')) return; const side = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'}[e.key]; if (S.started && side && val(here().view.edges)?.[side]) act(side); });
 
   // ---------- hints ----------
   function glimmer(p) { if (!p) return; const g = $('glimmer'); g.style.left = p[0] + 'px'; g.style.top = p[1] + 'px'; g.classList.remove('on'); void g.offsetWidth; g.classList.add('on'); }
@@ -103,6 +103,16 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
   function hint() { const {view} = here(), n = asked[S.at] ?? 0, h = typeof view.hint === 'function' ? view.hint(n) : view.hint; asked[S.at] = n + 1; if (!h) return;
     say(h.line); const p = h.toward && spot(h.toward); if (p) { glimmer(p); sound.ticks(p[0] / innerWidth * 2 - 1, 1 - p[1] / innerHeight); } return h; }
   $('hint').onclick = hint;
+
+  // ---------- the player's own notes: kept in this browser only, one pad for each Dream ----------
+  { const pad = $('notes'), text = $('notes-text'), opener = $('notes-open'), key = 'dream-notes:' + location.pathname.replace(/[^/]*$/, ''), view = window.visualViewport;
+    try { text.value = localStorage.getItem(key) ?? ''; } catch {}
+    text.oninput = () => { try { localStorage.setItem(key, text.value); } catch {} };
+    // On a phone, stay clear of the on-screen keyboard.
+    const fit = () => { if (view && !pad.hidden) { pad.style.top = view.offsetTop + 62 + 'px'; pad.style.maxHeight = Math.max(120, view.height - 74) + 'px'; } };
+    view?.addEventListener('resize', fit); view?.addEventListener('scroll', fit);
+    const show = on => { pad.hidden = !on; opener.setAttribute('aria-expanded', on); if (on) { fit(); text.focus(); } else opener.focus(); };
+    opener.onclick = () => show(pad.hidden); $('notes-close').onclick = () => show(false); pad.onkeydown = e => { if (e.key === 'Escape') show(false); }; }
 
   // ---------- picture finishing ----------
   const quad = new FullScreenQuad(), vert = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', half = {type: THREE.HalfFloatType};
@@ -142,7 +152,7 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
     draw(blend, mixed); bloom.render(renderer, null, mixed, dt, false); grade.uniforms.t.value = time.value % 7; draw(grade, null); }
 
   $('sound').onclick = () => { if (!ac) return; const off = ac.state === 'running'; off ? ac.suspend() : ac.resume(); $('sound').setAttribute('aria-pressed', !off); };
-  const begin = () => { S.started = true; $('title').classList.add('gone'); $('sound').hidden = $('hint').hidden = false; };
+  const begin = () => { S.started = true; $('title').classList.add('gone'); $('sound').hidden = $('hint').hidden = $('notes-open').hidden = false; };
   $('enter').onclick = () => { begin(); wake(); shown = ''; go(S.at); };
 
   // Keep a player's place if the page is updated under them.

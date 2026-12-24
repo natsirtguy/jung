@@ -11,6 +11,9 @@ for (const size of sizes) { const [w, h] = size.split('x').map(Number), {page, e
   const click = async key => { const p = await page.evaluate(k => { step(0); return dream.spot(k); }, key); assert(p, `${key} cannot be clicked from ${(await state()).at} at ${size}`); await page.mouse.click(...p); return state(); };
   try { await page.locator('#enter').click(); await page.waitForTimeout(1800);
 
+    // The notes pad opens here, and typing in it does not move the player.
+    { const was = (await state()).at; await page.locator('#notes-open').click(); await page.keyboard.type('up up'); for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) await page.keyboard.press(k); assert.equal((await state()).at, was); assert.equal(await page.locator('#notes-text').inputValue(), 'up up'); await page.keyboard.press('Escape'); assert(await page.locator('#notes').isHidden()); }
+
     // Every viewpoint: ways lead somewhere real, can be clicked, and there is a hint.
     // An object may be out of frame on some screens if an edge goes to the same place.
     const fresh = (await state()).state[name], reset = () => page.evaluate(([name, was]) => Object.assign(dream.S.state[name], structuredClone(was)), [name, fresh]);

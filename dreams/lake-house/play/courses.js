@@ -42,11 +42,11 @@ export const medal = key => srgb(canvas(256, 256, g => { g.fillStyle = byKey[key
 /** The open page of the ship's log. */
 export const logPage = () => srgb(canvas(900, 1200, (g, w, h) => { const ink = '#1c2740', red = '#a3341f'; g.fillStyle = '#efe8d4'; g.fillRect(0, 0, w, h); g.fillStyle = ink; g.textAlign = 'center'; g.font = `62px ${print}`; g.fillText('Courses, by the book', w / 2, 96);
   g.strokeStyle = red; g.lineWidth = 4; g.beginPath(); g.moveTo(70, 128); g.lineTo(w - 70, 128); g.stroke();
-  Object.entries(courses).forEach(([key, c], i) => { const y = 212 + i * 152; const m = document.createElement('canvas'); m.width = m.height = 150; bookmark(m.getContext('2d'), byKey[key].emblem, 75, 75, 64, byKey[key].cloth); g.drawImage(m, 95, y - 75);
+  Object.entries(courses).forEach(([key, c], i) => { const y = 232 + i * 182; const m = document.createElement('canvas'); m.width = m.height = 150; bookmark(m.getContext('2d'), byKey[key].emblem, 75, 75, 64, byKey[key].cloth); g.drawImage(m, 95, y - 75);
     g.strokeStyle = red; g.lineWidth = 6; g.beginPath(); g.moveTo(290, y); g.lineTo(368, y); g.moveTo(346, y - 18); g.lineTo(370, y); g.lineTo(346, y + 18); g.stroke();
     c.wheels.forEach((k, j) => { const x = 468 + j * 158; g.strokeStyle = ink; g.lineWidth = 5; g.beginPath(); g.arc(x, y, 62, 0, 7); g.stroke(); g.save(); g.translate(x, y); g.scale(41, 41); wheelmark(g, k, ink, '#efe8d4'); g.restore(); });
-    g.strokeStyle = '#1c274033'; g.lineWidth = 2; g.beginPath(); g.moveTo(70, y + 76); g.lineTo(w - 70, y + 76); g.stroke(); });
-  g.textAlign = 'center'; g.fillStyle = ink; g.font = `italic 45px ${print}`; ['The wheel sings. To the right it climbs,', 'to the left it falls, one note at a time.', 'Begin from the middle.'].forEach((t, i) => g.fillText(t, w / 2, 1010 + i * 62, w - 110)); }, (u, v) => .9 + .16 * fbm(u * 8, v * 10)));
+    g.strokeStyle = '#1c274033'; g.lineWidth = 2; g.beginPath(); g.moveTo(70, y + 91); g.lineTo(w - 70, y + 91); g.stroke(); });
+  g.textAlign = 'center'; g.fillStyle = ink; g.font = `italic 45px ${print}`; g.fillText('Begin from the middle.', w / 2, 1140); }, (u, v) => .9 + .16 * fbm(u * 8, v * 10)));
 
 /** Four brass numbers. */
 export const counter = () => { const t = srgb(canvas(256, 80, () => {})), g = t.image.getContext('2d'); let was; return {t, set(v) { v = Math.round(v); if (v === was) return; was = v; [...String(v).padStart(4, '0')].forEach((c, i) => { const s = g.createLinearGradient(0, 0, 0, 80); s.addColorStop(0, '#0b0c0d'); s.addColorStop(.5, '#2c2b27'); s.addColorStop(1, '#0b0c0d'); g.fillStyle = s; g.fillRect(i * 64, 0, 62, 80); g.fillStyle = '#f0dcae'; g.font = `60px ${print}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(c, i * 64 + 31, 43); }); t.needsUpdate = true; }}; };

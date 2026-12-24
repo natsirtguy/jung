@@ -21,6 +21,14 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .corner{position:fixed;top:10px;width:44px;height:44px;font-size:24px;line-height:1;text-shadow:0 0 8px #000,0 1px 2px #000;opacity:.7;transition:opacity .3s}
 .corner:hover{opacity:1}
 #hint{left:10px;border:1px solid #f3e6cf66;border-radius:50%;background:#05070955}
+#notes-open{left:64px;padding:0;border:1px solid #f3e6cf66;border-radius:50%;background:#05070955}
+#notes-open svg{display:block;width:22px;height:22px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#notes{position:fixed;top:62px;left:10px;width:min(360px,calc(100vw - 20px));height:min(38vh,340px);display:flex;border:1px solid #f3e6cf55;border-radius:6px;background:#0b1014e6;box-shadow:0 6px 30px #000a}
+#notes[hidden]{display:none}
+#notes-text{flex:1;min-width:0;margin:0;padding:14px 4px 14px 16px;border:0;outline:0;resize:none;background:none;color:var(--ink);font:inherit;font-size:20px;line-height:1.45;touch-action:pan-y}
+#notes-text::placeholder{color:var(--ink);opacity:.5;font-style:italic}
+#notes:focus-within{border-color:var(--ink)}
+#notes-close{flex:none;align-self:flex-start;width:44px;height:44px;font-size:26px;line-height:1;padding:0}
 #sound{right:10px}#sound[aria-pressed=false]{opacity:.35;text-decoration:line-through}
 #title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 9vh;text-align:center;background:linear-gradient(#0000 45%,#050709d9);transition:opacity 1.6s}
 #title.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity 1.6s,visibility 0s 1.6s}

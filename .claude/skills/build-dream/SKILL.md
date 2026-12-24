@@ -20,6 +20,10 @@ A few mechanics are the same everywhere, so a player who has learned one room ca
 - Objects win over screen edges where they overlap, so leave each edge you use mostly clear, on a phone-shaped screen too.
 - Give a small response to things that look usable but aren't yet: a rattle, a line, a sound.
 
+## Notes: the player has a pad
+
+A notes button is always on screen, next to the hint button. It opens a plain text pad that works in every room and is saved in the player's browser, one pad for each Dream. The engine provides it, so rooms need do nothing except keep the top left corner free of small targets. A puzzle can therefore ask players to remember something from an earlier room.
+
 ## Hints: every viewpoint has one
 
 A hint button is always on screen. It helps the player find the **next action** from where they are now, given what they've already done.

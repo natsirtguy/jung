@@ -89,9 +89,9 @@ In their words:
 - **Public fact:** "home is more than a place"
 - **Secret:** "stars change position with time"
 
-**Built:** one room, `helm`, the *Homeward*'s cabin. Window, plates and wheel (north), five books and a kettle (east), hatch back to the station (south), the log and two coats (west); then, at the end, `doorstep` and `above`. The sky is in `play/heavens.js`, the house front in `play/doorstep.js`, and the courses in `play/courses.js`.
+**Built:** one room, `helm`, the *Homeward*'s cabin. Window and wheel (north), five books and a kettle (east), hatch back to the station (south), the log and two coats (west); then, at the end, `doorstep` and `above`. The sky is in `play/heavens.js`, the house front in `play/doorstep.js`, and the courses in `play/courses.js`.
 
-**Puzzle:** three legs. Over the window are three book symbols with a lamp under the next one: horse, crown, lamp-post. The log gives each symbol two or three of turn 2's wheels. Each wheel has its plate on the desk, with the arrow it had in the dock and one small lamp per note. Right climbs, left falls, one note a notch (12 to a full circle). When a course is right the wheel stops by itself, the stars settle into the figure and GO lights up. Go warps there.
+**Puzzle:** three legs. Over the window are three book symbols with a lamp under the next one: horse, crown, lamp-post. The log gives each symbol two or three of turn 2's wheels. What each one hums, and whether it climbs or falls, has to be remembered from the dock or heard again there: the gangway is open and the ship still hums. On the ship's wheel, right climbs and left falls, one note a notch (12 to a full circle). The ship turns in a fixed sky as the notes are steered. When a course is right the wheel stops by itself with the figure dead ahead, and GO lights up. Go warps there.
 
 | | Wheels | Notes |
 |---|---|---|
@@ -101,14 +101,22 @@ In their words:
 | Chair (not on the way) | window, lamp | 3 left, 4 right |
 | Rings (not on the way) | book, lamp | 6 left, 4 right |
 
-- Drag the wheel round, or tap its right or left half for one note. Lamps round the top count the present run, so it can all be done by eye.
+- Drag the wheel round, or tap its right or left half for one note. It is meant to be done by ear.
 - A course that can no longer be right is let go of after a moment, and the wheel swings back to the middle. The brass cap does the same at once. Leaving the wheel also centres it.
 - The chair and the rings can be steered, and their figures appear, but the ship declines to go.
-- With reduced motion, the warp is a slow dimming and brightening.
+- With reduced motion, the ship's turns and the warp are both a fade out and in.
+- How notes turn the ship (`attitude` in `heavens.js`): the first run swings the nose sideways, the second lifts or drops it, the third swings it again. Each figure lies where its own course ends, so the sky and the answers cannot disagree.
 
 **How the public fact shows:** the light that was ahead in turn 2 is a window in the front of a house, with nothing behind it. The weather glass on the wall ends at "Home".
 
-**How the secret shows:** the bright stars slide past one another as the wheel turns, and only make a figure at the right setting. Four brass numbers beside the wheel run like years as it turns, and stop at the year written beside that character in turn 1's notebook (Horse 1987, Crown 1971, Lamp-post 2031). From the doorstep, looking up, the Horse is there again with some of its stars out of place.
+**How the secret shows:** the stars hold still while the ship turns, but the same figure, met again further on, has its stars a little out of place. Four brass numbers beside the wheel run like years as it turns, and stop at the year written beside that character in turn 1's notebook (Horse 1987, Crown 1971, Lamp-post 2031). From the doorstep, looking up, the Horse is there again with some of its stars out of place.
+
+**Revision:** "the dots showing the rising and falling is too much spoon feeding. remove that entirely, along with line about wheel singing. players can figure out from sounds in last room and can hear the wheel play notes. In fact let's remove the panel with symbols like key window etc from below viewport entirely. let's actually add a free form note functionality to the underlying game so you can write down notes from last room to remember. Next, let's have the ship change direction in 3d as symbols are entered to point at a constellation showing the symbol instead of having stars move. Actual puzzle is great though"; then "we can have the hint suggest sound"
+
+- Gone: the plates and their lamps, the lamps round the wheel, and the line in the log. Nothing on screen now gives the number or direction of the notes.
+- Hints at the wheel start with the symbol, then suggest listening, more plainly if the sound is off. From the fifth time of asking on one leg they say which way to turn.
+- The notes pad is part of the engine: a button by the hint button, in every room, saved in the player's browser.
+- On the third leg the light ahead is gone from the window. It is the lamp in the Lamp-post.
 
 **Older secrets:** a small green light winks in the rose-coloured sky after the second leg. The log's handwriting is very level.
 
