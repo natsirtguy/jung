@@ -1,6 +1,6 @@
 # The engine
 
-A small Three.js player that runs any set of rooms. It is what we have, not a requirement: change your Dream's copy if a room needs something else.
+A small Three.js player that runs any set of rooms. It is what we have, not a requirement: change your Dream's copy if a room needs something else. Leave the original in `prototypes/alpha-centauri` alone while a Dream is being played; what's worth keeping is [offered at the end](../play-turn/SKILL.md#when-a-dream-ends).
 
 ## Starting a Dream
 
@@ -37,7 +37,7 @@ If that viewpoint is a loose end that now links to a new room, play begins in th
 
 ## A room
 
-A room is a function that receives `game` (`renderer`, `sound`, `say`, `go`, `snapshot`, `state`) and returns:
+A room is a function that receives `game` (`renderer`, `sound`, `say`, `go`, `snapshot`, `state`, and `calm`, which is true if the player prefers reduced motion) and returns:
 
 - `scene`: a Three.js scene
 - `update(dt, time, view)`: called every frame. It may do nothing.
@@ -45,10 +45,11 @@ A room is a function that receives `game` (`renderer`, `sound`, `say`, `go`, `sn
   - `edges`: where the `left`, `right`, `up` and `down` sides of the screen lead
   - `tap`: what clicking each object does, either a viewpoint to go to or a function
   - `hint`: `{line, toward}`, or a function returning that. `toward` names the edge or object to click next, and the hint sounds and glimmers from there. The function receives how many times the player has already asked here, so later hints can say more.
+  - `drag`: optional, for things turned by hand, such as a wheel or a dial. `player.js` describes it.
 - `hot`: the objects that `tap` refers to
 - optionally `names` (object names for screen readers), `ambience`, `shafts`, `exposure` and `peeks` (doorways that show the next room)
 
-Keep anything the player changes in `game.state('room', {...})`, using the room's own name; saving and testing rely on it. `line`, `edges` and `tap` can also be functions, for things that change. `player.js` shows how the optional parts work, and `kit.js` has helpers for textures, upholstery, dust and sunlight.
+Keep anything the player changes in `game.state('room', {...})`, using the room's own name; saving and testing rely on it. `line`, `edges` and `tap` can also be functions, for things that change. `player.js` shows how the optional parts work, `sound.note` plays musical notes, and `kit.js` has helpers for textures, upholstery, dust and sunlight.
 
 ## Seeing and testing your work
 

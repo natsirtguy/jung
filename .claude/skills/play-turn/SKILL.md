@@ -1,6 +1,6 @@
 ---
 name: play-turn
-description: Run one player's turn in a Dream - collect their scene, puzzle, public fact and secret, build it, and commit it. Use when the game master starts a new Dream, or brings a player's turn or a change to one.
+description: Run one player's turn in a Dream - collect their scene, puzzle, public fact and secret, build it, and commit it. Use when the game master starts a new Dream, brings a player's turn or a change to one, or says a Dream is over.
 ---
 
 # Playing a turn
@@ -51,3 +51,17 @@ When things contradict each other, use dream logic: find a reading where both ho
 ## Changing an existing room
 
 Rooms can transform, including ones other players made. Build on what the earlier player made rather than erasing it, and make sure the way through the Dream still works.
+
+## When a Dream ends
+
+The GM says when a Dream is over. Then look for anything in it that future Dreams could use, and offer it to the GM. Do this only at the end, not between turns.
+
+1. Compare the Dream's engine files with the originals. This is the one time to look in `prototypes/`, and only at these files:
+
+   ```sh
+   for f in player.js kit.js style.css index.html tools; do diff -r prototypes/alpha-centauri/$f dreams/NAME/play/$f; done
+   ```
+
+2. Look through the rooms, and the revisions in `dream.md`, for general helpers and for lessons that would have saved a round of changes.
+3. Give the GM a short list: what each thing does, why another Dream would want it, and whether you'd include it. Leave out anything that carries this Dream's look, story or puzzles, since each Dream should be its own world. It's fine to find nothing.
+4. Add only what the GM agrees to. Code goes in `prototypes/alpha-centauri`, which new Dreams copy, and advice in the `build-dream` skill. Run `tools/check.mjs` there on both rooms before committing. Finished Dreams keep their own copies as they are.

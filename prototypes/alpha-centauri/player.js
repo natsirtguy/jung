@@ -22,8 +22,12 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
   let ac, out, wet; const beds = {};
   const noise = (s, f) => { const b = ac.createBuffer(2, ac.sampleRate * s, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (f ? f(i / d.length) : 1); } return b; };
   const sound = {
+    /** Whether the player can hear anything. */
+    get on() { return ac?.state === 'running'; },
     /** A struck note, optionally sliding to another pitch. */
     tone(f, v, d, type = 'sine', to = f) { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(out); g.connect(wet); o.start(); o.stop(t + d + .05); },
+    /** A note for music: starts `at` seconds from now, swells over `attack` and fades by `d`. Silent, not queued, while the sound is off. */
+    note(f, v, d, {type = 'sine', at = 0, attack = .015, pan = 0} = {}) { if (ac?.state !== 'running') return; const o = ac.createOscillator(), g = ac.createGain(), p = ac.createStereoPanner(), t = ac.currentTime + at; o.type = type; o.frequency.value = f; p.pan.value = pan; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + attack + d); o.connect(g); g.connect(p); p.connect(out); p.connect(wet); o.start(t); o.stop(t + attack + d + .05); },
     /** A burst of coloured noise: steps, clicks, rumbles. */
     hiss(v, d, f, q = 1) { if (!ac) return; const n = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime; n.buffer = noise(d); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); n.connect(b); b.connect(g); g.connect(out); g.connect(wet); n.start(); },
     /** The hint sound: small clicks from a direction. `pan` is -1 left to 1 right; `height` is 0 low to 1 high. */
@@ -47,7 +51,7 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
   /** Photograph a scene from a viewpoint {at, look, fov}. The result can be used as a texture anywhere. */
   function snapshot(scene, v, w, h) { const c = new THREE.PerspectiveCamera(v.fov, w / h, .02, 200), t = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType, samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 8});
     c.position.set(...v.at); c.lookAt(...v.look); c.updateMatrixWorld(); const was = renderer.getRenderTarget(); renderer.setRenderTarget(t); renderer.render(scene, c); renderer.setRenderTarget(was); return t.texture; }
-  const game = {renderer, sound, say, snapshot, state: (k, first) => saved[k] ??= {...first, ...state[k]}, go: to => go(to)};
+  const game = {renderer, sound, say, snapshot, state: (k, first) => saved[k] ??= {...first, ...state[k]}, go: to => go(to), calm};
   const room = name => built[name] ??= rooms[name](game);
   /** Names are 'view' within the current room or 'room/view'. dream.js may link either to somewhere else. */
   const where = (to, from) => { const id = to.includes('/') ? to : from + '/' + to; return links[id] ?? id; };
@@ -61,7 +65,7 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
     // An open doorway shows the room it leads to.
     for (const p of h.room.peeks ?? []) { const id = where(p.to, h.name); if (p.done || !val(p.when ?? true) || id.startsWith(h.name + '/')) continue;
       const [r, v] = id.split('/'), o = room(r); o.update(0, time.value, v); p.done = true; p.mesh.material = new THREE.MeshBasicMaterial({map: snapshot(o.scene, {...o.views[v], fov: p.fov ?? 60}, 768, 768)}); p.mesh.material.color.setScalar(p.gain ?? 1); }
-    shafts = shaftsFor(h.room); grade.uniforms.ex.value = h.room.exposure ?? theme.exposure; place(); menu(); ambience(h.name); }
+    shafts = shaftsFor(h.room); grade.uniforms.ex.value = h.room.exposure ?? theme.exposure; place(); menu(); ambience(h.name); $('view').style.touchAction = h.view.drag ? 'none' : ''; }
   // Arrows at the screen's edges, and buttons only a keyboard or screen reader finds for the things in view.
   let shown = ''; function menu() { const {room, view} = here(), edges = S.started ? val(view.edges) ?? {} : {}, tap = S.started ? val(view.tap) ?? {} : {}, key = S.at + Object.keys(edges) + Object.keys(tap); if (key === shown) return; shown = key;
     const button = (name, act) => { const b = document.createElement('button'); b.setAttribute('aria-label', name); b.onclick = act; return b; };
@@ -94,7 +98,17 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
   function act(key) { const {view} = here(), a = val(view.tap)?.[key] ?? val(view.edges)?.[key]; if (typeof a === 'string') go(a); else if (a) { a(); menu(); } }
   const over = key => { for (const b of $('edges').children) b.classList.toggle('on', b.className.split(' ')[0] === key); $('view').style.cursor = key ? 'pointer' : 'default'; };
   $('view').addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; aim.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); over(S.started ? hit(e.clientX, e.clientY) : ''); });
-  $('view').addEventListener('click', e => { const key = S.started && hit(e.clientX, e.clientY); if (key) act(key); });
+  // Turning things by hand. A view's `drag` is {keys, about, radius, turn(angle), drop()}: a press on any of `keys` turns the object `about`, clockwise positive. A press that barely moves is still a click.
+  // There, touches act as they lift: a browser may not send a click for a tap that comes soon after a drag.
+  let held = null, eaten = false, tap = null; const letGo = e => { if (!held || e.pointerId !== held.id) return; eaten = held.moved > 9; held.drag.drop?.(); held = null; };
+  $('view').addEventListener('pointerdown', e => { if (held) return; eaten = false; const drag = S.started && here().view.drag; tap = drag && e.pointerType === 'touch' ? {id: e.pointerId, x: e.clientX, y: e.clientY} : null; if (!drag || e.button || !drag.keys.includes(hit(e.clientX, e.clientY))) return; held = {id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0, drag, at: S.at}; try { $('view').setPointerCapture(e.pointerId); } catch {} });
+  $('view').addEventListener('pointermove', e => { if (!held || e.pointerId !== held.id) return; if (held.at !== S.at) return letGo(e);
+    const {drag} = held, c = here().room.hot[drag.about].getWorldPosition(new THREE.Vector3()), edge = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0).multiplyScalar(drag.radius).add(c).project(cam); c.project(cam);
+    const cx = (c.x + 1) / 2 * innerWidth, cy = (1 - c.y) / 2 * innerHeight, min = .6 * (edge.x - c.x) / 2 * innerWidth, x = held.x - cx, y = held.y - cy, dx = e.clientX - held.x, dy = e.clientY - held.y;
+    held.x = e.clientX; held.y = e.clientY; held.moved += Math.hypot(dx, dy); drag.turn((x * dy - y * dx) / Math.max(x * x + y * y, min * min)); });
+  for (const k of ['pointerup', 'pointercancel']) $('view').addEventListener(k, letGo);
+  $('view').addEventListener('pointerup', e => { if (!tap || e.pointerId !== tap.id) return; const still = !eaten && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 12, key = still && hit(tap.x, tap.y); tap = null; eaten = true; if (key) act(key); });
+  $('view').addEventListener('click', e => { if (eaten) return eaten = false; const key = S.started && hit(e.clientX, e.clientY); if (key) act(key); });
   addEventListener('keydown', e => { if (e.target.closest?.('#notes')) return; const side = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'}[e.key]; if (S.started && side && val(here().view.edges)?.[side]) act(side); });
 
   // ---------- hints ----------

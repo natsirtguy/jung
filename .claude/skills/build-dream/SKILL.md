@@ -19,6 +19,7 @@ A few mechanics are the same everywhere, so a player who has learned one room ca
 - **Click a side of the screen to turn.** Left and right turn, the top looks up, the bottom looks down or steps back from a close-up.
 - **No text controls in the world.** No "Sit down", "Turn around" or "Go through" buttons. Captions describe what is there; they don't offer actions.
 - Turning should make sense as a space. If a room has four facings, turning left four times brings you back.
+- Let players look around from the places where they study a puzzle, not only step back. They often want to compare it with something elsewhere in the room.
 - Objects win over screen edges where they overlap, so leave each edge you use mostly clear.
 - Give a small response to things that look usable but aren't yet: a rattle, a line, a sound.
 
