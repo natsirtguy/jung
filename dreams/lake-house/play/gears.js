@@ -53,6 +53,17 @@ export const plan = (w, h) => srgb(canvas(1024, Math.round(1024 * h / w), (g, W,
   for (const s of [-1, 1]) shape(() => g.roundRect(s * 4.33 - .8, .9, 1.6, 9.6, [.8, .8, .3, .3])); shape(() => g.arc(0, -7, 4, 0, 7));
   g.fillStyle = '#16303b'; for (const p of parts) { g.beginPath(); g.arc(p.x, p.z, 1.6, 0, 7); g.fill(); } g.restore(); }, (u, v) => .8 + .36 * fbm(u * 9, v * 12)));
 
+/** How the switches on the wheel cupboard must point: quarter turns clockwise from straight up, left to right. The sheet by the passage is drawn from this. */
+export const switches = [2, 1, 3, 0, 1];
+export const pointing = ['up', 'to the right', 'down', 'to the left'];
+/** One switch's painted dial, r across from the middle, at the origin. */
+function dial(g, r, ink) { g.strokeStyle = g.fillStyle = ink; g.lineWidth = r * .05; g.beginPath(); g.arc(0, 0, r * .72, 0, 7); g.stroke(); for (let i = 0; i < 4; i++) { g.save(); g.rotate(i * Math.PI / 2); g.beginPath(); g.arc(0, -r * .88, r * .075, 0, 7); g.fill(); g.restore(); } }
+/** The front of the cupboard, w by h metres, with a dial every `gap`. */
+export const front = (w, h, gap) => srgb(canvas(1024, Math.round(1024 * h / w), (g, W, H) => { const k = W / w; g.fillStyle = '#2a4a45'; g.fillRect(0, 0, W, H); g.strokeStyle = '#e4d9b8'; g.lineWidth = 5; g.strokeRect(20, 20, W - 40, H - 40); for (let i = 0; i < 5; i++) { g.save(); g.translate(W / 2 + (i - 2) * gap * k, H / 2); dial(g, .1 * k, '#e4d9b8'); g.restore(); } }, (u, v) => .8 + .36 * fbm(u * 12, v * 6)));
+export const sheet = () => srgb(canvas(900, 640, (g, w, h) => { g.fillStyle = '#efe8d4'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c2740'; g.textAlign = 'center'; g.font = `58px ${print}`; g.fillText('The wheel cupboard', w / 2, 112);
+  g.strokeStyle = '#1c2740'; g.lineWidth = 6; g.strokeRect(48, 180, w - 96, 270); switches.forEach((q, i) => { g.save(); g.translate(w / 2 + (i - 2) * 154, 315); dial(g, 68, '#1c2740'); g.rotate(q * Math.PI / 2); g.fillStyle = '#a3341f'; g.beginPath(); g.moveTo(-13, 26); g.lineTo(-13, -26); g.lineTo(0, -56); g.lineTo(13, -26); g.lineTo(13, 26); g.closePath(); g.fill(); g.restore(); });
+  g.fillStyle = '#1c2740'; g.font = `italic 42px ${print}`; g.fillText('It opens for this and for nothing else.', w / 2, 540, w - 100); }, (u, v) => .9 + .16 * fbm(u * 8, v * 8)));
+
 export const note = () => srgb(canvas(640, 330, (g, w, h) => { g.fillStyle = '#efe8d4'; g.fillRect(0, 0, w, h); g.fillStyle = '#1c2740'; g.font = `46px ${print}`; ['Wheels that touch cannot', 'agree on a direction.', 'This is not an opinion.'].forEach((t, i) => g.fillText(t, 48, 96 + i * 82, w - 90)); }));
 
 /** The search so far. */

@@ -61,6 +61,12 @@ In their words:
 - Turning: the ship and the board could only be stepped back from, and with a mouse the arrows did not show until the pointer was on them. Now you can turn left and right from both (they are neighbours), move between the plates on the ship, and always see the arrows, in both rooms.
 - Music (`play/song.js`): each wheel has its own phrase, told apart by voice and number of notes: cup 2, window 3, lamp 4, key 5, book 6. Notes climb for clockwise and fall for anticlockwise. The ship hums its five phrases from the bow back, left engine then right, so its tune is the solution. The board hums whatever is hung on it, in the same order, and answers a wheel that is in the right place the right way round with a low chord. The plate or wheel being hummed glows or swells. The porthole's chord is uneasy.
 
+**Second revision:** "This is great but I’d like one more change. There is a panel with some switches right next to the picture of the ship with the gears. Can you have the user turn the switches in order to reveal the gears which they will then have to put on the ship. The position of the switches to open the panel should be on a sheet of paper or board somewhere else in the room"
+
+- The panel was a tool rack. It is now a cupboard (`dock/cupboard`) with five switches that turn a quarter at a time. The right setting is down, right, left, up, right (`switches` in `play/gears.js`), and the front drops open to show the wheels.
+- The setting is drawn on a sheet pinned to the left of the passage of books (`dock/sheet`), from the same list.
+- The board starts with bare pegs. Tapping the wheels in the cupboard puts them on a tray under the board. Tap a wheel, then a peg, to hang it; swapping and turning over work as before. An empty peg is a gap in the tune.
+
 **How the secret shows:** through the porthole a few stars go out and come back, and at times there is a faint winged shape with a green light. The frost on the hatch has a handprint, fingers two and two. The note on the board is in perfectly level handwriting and says "This is not an opinion."
 
 **The older secret:** the vent turns a page of *The Last Battle* and turns it back. The spanner adrift outside reverses now and then, and the chart's years are out of order.
