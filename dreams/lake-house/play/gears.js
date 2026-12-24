@@ -17,7 +17,7 @@ export const way = t => t > 0 ? 'clockwise' : 'anticlockwise';
 const TAU = Math.PI * 2;
 
 /** An emblem centred at the origin, one unit from middle to edge. */
-function emblem(g, kind, ink, paper) {
+export function emblem(g, kind, ink, paper) {
   const poly = (...p) => { g.beginPath(); p.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.closePath(); g.fill(); };
   g.fillStyle = g.strokeStyle = ink; g.lineCap = g.lineJoin = 'round'; g.lineWidth = .13;
   ({

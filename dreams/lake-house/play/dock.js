@@ -1,6 +1,6 @@
 // The gallery over the dock, at the far end of the passage of books. North: the window and the ship. East: the board of wheels. South: the way back. West: the hatch.
 import * as THREE from 'three';
-import {adder, blob, canvas, srgb, tile, cushion, fbm, hash, noise, lightbox, polish, TAU, V} from './kit.js';
+import {adder, blob, canvas, srgb, tile, cushion, fbm, noise, lightbox, polish, TAU, V} from './kit.js';
 import {theme, house} from './theme.js';
 import {shelver} from './shelves.js';
 import {space} from './space.js';
@@ -15,7 +15,7 @@ export default function dock(game) {
   const {sound, say, renderer} = game, scene = new THREE.Scene(), add = adder(scene), M = house(), shelves = shelver(add, M);
   const state = game.state('dock', {slots: [null, null, null, null, null, 'cup', 'key', 'book', 'window', 'lamp'], switches: [0, 0, 0, 0, 0], box: false, got: false, sheet: false, turn: {lamp: -1, window: -1, key: -1, cup: -1, book: 1}, seen: {}, open: false});
   const hot = {}, std = (color, roughness = .8, more) => new THREE.MeshStandardMaterial({color, roughness, ...more}), ghost = new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false, transparent: true});
-  const room = new THREE.Group(), cabin = new THREE.Group(); scene.add(room, cabin); cabin.position.set(0, 60, 0);
+  const room = new THREE.Group(); scene.add(room);
   const wall = (x, z, turn, to = room) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = turn; to.add(g); g.updateWorldMatrix(true, false); return g; };
   const N = wall(0, -2.5, 0), E = wall(3.4, 0, -Math.PI / 2), S = wall(0, 2.5, Math.PI), W = wall(-3.4, 0, Math.PI / 2), from = (g, ...p) => V(...p).applyMatrix4(g.matrixWorld).toArray();
   const drift = {value: 40}, sky = space(scene, drift), craft = ship(scene, M);
@@ -91,26 +91,13 @@ export default function dock(game) {
   add(new THREE.TorusGeometry(.35, .045, 14, 56), M.brass, -1.45, 1.55, .01, W); for (let i = 0; i < 8; i++) add(new THREE.SphereGeometry(.013, 8, 8), M.iron, -1.45 + .35 * Math.cos(i * TAU / 8), 1.55 + .35 * Math.sin(i * TAU / 8), .055, W); hot.porthole = add(new THREE.CircleGeometry(.34, 32), ghost, -1.45, 1.55, .02, W); hot.porthole.castShadow = false;
   hot.chart = add(box(.92, .7, .03), M.oak, 1.5, 1.58, .02, W); add(new THREE.PlaneGeometry(.86, .645), std(0xffffff, .9, {map: chart()}), 1.5, 1.58, .037, W).castShadow = false; add(cushion(.9, .12, .42, .05), std(0x7c2b2a, 1), 1.5, .5, .28, W); add(box(.94, .42, .44), M.oak, 1.5, .22, .27, W);
 
-  // ---------- aboard ----------
-  const C = wall(0, -1.6, 0, cabin); { const g = cabin, w = 1.7, sill = .82; add(box(4.2, .1, 5), M.dark, 0, -.05, 0, g); add(box(4.2, .1, 5), M.plaster, 0, 2.55, 0, g);
-    for (const s of [-1, 1]) { add(box(.1, 2.6, 5), M.paint, s * 2.05, 1.25, 0, g); add(box(.6, 2.6, .1), M.plaster, s * 1.95, 1.25, -.05, C); add(box(.1, 1.75, .06), M.white, s * w, 1.6, .03, C); }
-    add(box(4, sill - .04, .1), M.paint, 0, sill / 2 - .02, -.05, C); add(box(4, .3, .1), M.plaster, 0, 2.5, -.05, C); for (const x of [-1.66, -.56, .56, 1.66]) add(box(.06, 1.6, .1), M.white, x, 1.6, -.05, C); for (const y of [sill, 2.05, 2.38]) add(box(3.4, .06, .1), M.white, 0, y, -.05, C); add(box(3.6, .1, .06), M.white, 0, 2.42, .03, C);
-    const drape = new THREE.PlaneGeometry(.5, 2.1, 60, 1), dp = drape.attributes.position; for (let i = 0; i < dp.count; i++) dp.setZ(i, .045 * Math.sin(dp.getX(i) * 62)); drape.computeVertexNormals(); for (const s of [-1, 1]) add(drape, std(0x6e2426, .95, {side: 2}), s * 1.72, 1.42, .14, C); add(cyl(.016, .016, 4), M.brass, 0, 2.48, .14, C).rotation.z = Math.PI / 2;
-    const desk = add(box(2.9, .06, .62), M.oak, 0, .82, .42, C); desk.rotation.x = .22; add(box(2.8, .72, .4), M.paint, 0, .38, .36, C);
-    parts.forEach((p, i) => { const d = new THREE.Group(); d.position.set((i - 2) * .34, .9 - .02, .44); d.rotation.x = -Math.PI / 2 + .22; C.add(d); add(new THREE.TorusGeometry(.105, .014, 10, 40), M.brass, 0, 0, .0, d); const map = plate(p.gear, p.turn); add(new THREE.CircleGeometry(.1, 40), std(0xffffff, .5, {map, emissive: 0xffa040, emissiveMap: map, emissiveIntensity: .45}), 0, 0, .004, d).castShadow = false; });
-    const wheel = new THREE.Group(); wheel.position.set(0, .98, .98); wheel.rotation.x = -.2; C.add(wheel); add(new THREE.TorusGeometry(.3, .024, 12, 60), M.oak, 0, 0, 0, wheel); add(cyl(.05, .05, .07), M.brass, 0, 0, 0, wheel).rotation.x = Math.PI / 2; for (let i = 0; i < 4; i++) add(cyl(.014, .014, .8), M.oak, 0, 0, 0, wheel).rotation.z = i * Math.PI / 4; add(cyl(.05, .08, .95), M.dark, 0, .46, .9, C); cabin.userData.wheel = wheel; }
-  const glint = new THREE.Group(); glint.position.set(3.2, 2.3, -60); cabin.add(glint); for (const [w, h, x, y, k] of [[.34, .44, 0, 0, 4]]) for (const a of [0, 1]) for (const b of [0, 1]) add(new THREE.PlaneGeometry(w * .82, h * .82), new THREE.MeshBasicMaterial({color: new THREE.Color(k, k * .55, k * .2), fog: false}), x + (a - .5) * w, y + (b - .5) * h, 0, glint);
-  const halo = add(new THREE.PlaneGeometry(4, 4), new THREE.MeshBasicMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, map: srgb(canvas(128, 128, g => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, '#ffb65a88'); q.addColorStop(.2, '#ff9a4022'); q.addColorStop(1, '#0000'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }))}), 0, 0, -.1, glint); halo.castShadow = false;
-  const sp = new Float32Array(500 * 3); for (let i = 0; i < 500; i++) { const a = hash(i, 1) * TAU, r = 5 + 40 * hash(i, 2); sp[i * 3] = r * Math.cos(a); sp[i * 3 + 1] = 1.5 + r * Math.sin(a); sp[i * 3 + 2] = hash(i, 3) * 110; } const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); const rush = {value: 0};
-  const flying = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(Float32Array.from({length: 3000}, (_, i) => sp[(i / 6 | 0) * 3 + i % 3]), 3)).setAttribute('tail', new THREE.BufferAttribute(Float32Array.from({length: 1000}, (_, i) => i % 2), 1)), new THREE.ShaderMaterial({transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: {t: rush}, vertexShader: 'attribute float tail; uniform float t; varying float a; void main(){vec3 p=position; float z=mod(p.z+t*9.,110.); p.z=z-114.-tail*1.6; a=(1.-tail)*smoothstep(0.,30.,z)*smoothstep(110.,95.,z); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}', fragmentShader: 'varying float a; void main(){gl_FragColor=vec4(vec3(.8,.9,1.)*a,1.);}'})); flying.frustumCulled = false; cabin.add(flying);
-
   // ---------- light ----------
   lightbox(scene, renderer, 0x101417, [[0xcfe2ee, 6, 4, 3, 3, 4, -4], [0xffc27a, 2.5, 3, 1, 0, 5, 1], [0x5f93a8, 1.2, 4, 2, -4, -2, -4]], .45); scene.add(new THREE.HemisphereLight(0xb9ccd6, 0x3c3026, .32));
   const still = l => { l.castShadow = true; l.shadow.autoUpdate = false; l.shadow.needsUpdate = true; l.shadow.bias = -.0015; l.shadow.normalBias = .03; return l; };
   const sun = still(new THREE.SpotLight(0xfff1dd, 3.6, 0, .36, .3, 0)); sun.position.set(24, 26, -8); sun.target.position.copy(craft.berth.position); sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.near = 12; sun.shadow.camera.far = 60; sun.shadow.radius = 2; sun.shadow.normalBias = .06; scene.add(sun, sun.target);
   const fill = new THREE.PointLight(0x5fa3c0, 60, 40, 1.4); fill.position.set(-14, 0, -20); scene.add(fill);
   const lampA = still(new THREE.PointLight(0xffd29a, 7, 9, 1.6)); lampA.position.set(1.0, 2.6, .5); lampA.shadow.mapSize.set(1024, 1024); lampA.shadow.radius = 5; lampA.shadow.camera.near = .1; room.add(lampA); const lampB = new THREE.PointLight(0xffd29a, 4.5, 8, 1.6); lampB.position.set(-1.6, 2.3, 0); room.add(lampB);
-  const end = new THREE.PointLight(0xffb070, 1.6, 4, 1.5); end.position.set(0, 2, 4.2); room.add(end); const cosy = new THREE.PointLight(0xffc080, 10, 9, 1.4); cosy.position.set(.6, 2.2, .7); cabin.add(cosy);
+  const end = new THREE.PointLight(0xffb070, 1.6, 4, 1.5); end.position.set(0, 2, 4.2); room.add(end);
 
   // ---------- what changes ----------
   let lifted = null, here = '', run = 0, grind = 0, pull = 0, knock = 0, spin = 0, awake = state.open ? 1 : 0, ajar = awake, cut = 0, stage = false, shade = 0, drop = state.box ? 1 : 0, bed;
@@ -147,7 +134,7 @@ export default function dock(game) {
     state.open = true; cut = 3.2; bed?.fade(.35, 3); sound.tone(41, .4, 6, 'sine', 82); setTimeout(() => sound.hiss(.5, 3, 160, .6), 900); say('They all go round. Out past the glass, something very large clears its throat.');
   }
   function update(dt, t, view) {
-    const snap = dt === 0, near = (a, b, k) => snap ? b : a + (b - a) * Math.min(1, dt * k); if (stage !== view && view) { stage = view; cabin.visible = view === 'aboard'; room.visible = craft.berth.visible = spanner.visible = sky.planet.visible = sky.far.visible = !cabin.visible; }
+    const snap = dt === 0, near = (a, b, k) => snap ? b : a + (b - a) * Math.min(1, dt * k); if (view) stage = view;
     const p = (t + 30) % 70, rate = 1 - 2 * (smooth(p, 44, 48) - smooth(p, 62, 66)); drift.value += dt * rate; const d = drift.value;
     spanner.position.set(-6.4 + 3 * Math.sin(d * .021), -.6 + .8 * Math.sin(d * .05), -14); spanner.rotation.set(d * .13, .4, d * .31);
     bulbs.forEach((b, i) => b.scale.setScalar(.8 + .3 * noise(t * .9, i * 7))); sky.far.position.z = 12 + 5 * Math.sin(d * .05); sky.show(.6 * smooth(noise(t * .16, 3) + .25 * Math.sin(t * .2), .38, .62));
@@ -160,7 +147,7 @@ export default function dock(game) {
     drop = snap && state.box ? 1 : state.box ? Math.min(1, drop + dt * 1.1) : 0; const fall = drop * drop; flap.rotation.x = 1.5 * fall + .05 * Math.sin(fall * Math.PI * 5) * (1 - fall) * (drop > .8); knobs.forEach((g, i) => { const want = -state.switches[i] * Math.PI / 2; let d = want - g.rotation.z; d = Math.atan2(Math.sin(d), Math.cos(d)); g.rotation.z += snap ? d : d * Math.min(1, dt * 12); });
     if (shade > 0 || snap) { shade = Math.max(0, shade - dt); lampA.shadow.needsUpdate = true; }
     knock = Math.max(0, knock - dt * 2.2); awake = near(awake, state.open ? 1 : 0, .45); if (snap && state.open) awake = 1; ajar = near(ajar, state.open ? 1 : 0, 1.2); swell.forEach((v, i) => craft.hum[i] = here === 'board' || here === 'east' ? 0 : Math.sin(Math.PI * v)); craft.pose(awake, t); door.position.x = 1.14 * ajar + .006 * Math.sin(t * 60) * knock; door.position.z = -.09 - .13 * smooth(ajar, 0, .1); dial.rotation.z = ajar * 5; signal.color.setRGB(...(state.open ? [.4, 2.4, .8] : [2.2 + .8 * Math.sin(t * 2), .2, .1])); if (state.open && awake < .99 || snap) sun.shadow.needsUpdate = true;
-    G.visible = ajar > .01 && stage !== 'porthole'; rush.value += dt; glint.scale.setScalar(1 + .04 * Math.sin(t * 1.3)); cabin.userData.wheel.rotation.z = .12 * Math.sin(t * .35);
+    G.visible = ajar > .01 && stage !== 'porthole';
     if (view && view !== here) { if (parts.some(p => p.key === view) && !state.seen[view]) state.seen = {...state.seen, [view]: true}; if (view !== 'board' && lifted) { lifted = null; } if (view === 'sheet') state.sheet = true; if (view !== here) { music.place = 0; music.next = 1.1; } here = view; } if (!snap) play(dt, view);
     if (cut > 0) { cut -= dt; if (view !== 'board') cut = 0; else if (cut <= 0 && dt > 0) { cut = 0; game.go('ship'); } }
   }
@@ -196,7 +183,6 @@ export default function dock(game) {
       hint: () => state.open ? onward('Warm air comes down the gangway. It smells of toast.', 'gangway') : lead('west')},
     porthole: {at: from(W, -1.45, 1.56, .85), look: from(W, -1.45, 1.58, -3), tall: 44, wide: 40, sway: .08, line: 'Stars. A few of them go out, one after another, and then come back.', edges: {down: 'west'}, hint: () => onward('It is very quiet on this side. It may be better not to be here long.', 'down')},
     chart: {at: from(W, 1.5, 1.58, 1.15), look: from(W, 1.5, 1.58, .03), tall: 40, wide: 46, sway: .03, line: 'A chart of everywhere the house has been. It was not there any of those times.', edges: {down: 'west'}, hint: () => onward('The dotted line runs on, to somewhere nobody has looked. It would take a ship.', 'down')},
-    aboard: {at: [0, 61.55, 1.45], look: [0, 61.38, -3], fov: 68, line: 'Under way. Far ahead there is one light that is not a star. It is the colour of a window.', edges: {down: 'west'}, hint: () => onward('The wheel turns a little, by itself, towards the light. The dream has not got that far yet.')},
   };
   const beside = {port: {right: 'hull'}, hull: {left: 'port', right: 'starboard', up: 'neck'}, starboard: {left: 'hull'}, neck: {up: 'bow'}};
   for (const p of parts) views[p.key] = {get at() { return craft.on(p.x, craft.top[p.key] + 5.2, p.z + 3.6); }, get look() { return craft.on(p.x, craft.top[p.key], p.z - .1); }, tall: 33, wide: 28, sway: .1, line: () => state.open ? `The plate on ${p.name} is lit, and the picture on it is warm.` : `The plate on ${p.name} has ${gears[p.gear]} on it, and an arrow running ${way(p.turn)}. It hums ${p.turn > 0 ? 'a few notes, climbing' : 'a few notes, falling'}.`, edges: {...beside[p.key], down: 'ship'}, hint: () => onward(state.open ? 'The hull hums. Behind you, air sighs through a seal.' : all() ? 'That is the last of the five. Indoors, something clicks.' : 'A picture and a direction, both worth remembering. A work lamp swings away towards another plate.', 'down')};

@@ -1,6 +1,6 @@
 // Tests one room and the ways in and out of it. It starts inside the room; it never plays the rest of the Dream.
 //   node tools/room.mjs kitchen [WIDTHxHEIGHT ...]
-// Reads tests/ROOM.mjs: `start` and `goal` viewpoints, and optionally `check(t)` for things only that room knows.
+// Reads tests/ROOM.mjs: `start` and `goal` viewpoints, and optionally `steps` (how many hints it may take, 80 unless given) and `check(t)` for things only that room knows.
 import assert from 'assert'; import {open} from './stage.mjs';
 const [name, ...given] = process.argv.slice(2), sizes = given.length ? given : ['390x844', '1280x720'], spec = await import(`../tests/${name}.mjs`);
 for (const size of sizes) { const [w, h] = size.split('x').map(Number), {page, errors, close} = await open(w, h, `${name}/${spec.start}`);
@@ -27,8 +27,8 @@ for (const size of sizes) { const [w, h] = size.split('x').map(Number), {page, e
     await page.evaluate(id => dream.go(id), `${name}/${spec.start}`); const goal = await page.evaluate(id => dream.links[id] ?? id, `${name}/${spec.goal}`);
     if (spec.check) await spec.check({page, state, click, assert, go: v => page.evaluate(id => dream.go(id), `${name}/${v}`)}); await reset();
     await page.evaluate(id => dream.go(id), `${name}/${spec.start}`);
-    const path = []; let s = await state(); while (s.at !== goal) { assert(path.length < 80, 'hints go round in circles: ' + path.slice(-12).join(' > '));
-      const toward = await page.evaluate(() => { const v = dream.here().view; window.n ??= {}; const k = dream.S.at, i = n[k] = (n[k] ?? -1) + 1; return (typeof v.hint === 'function' ? v.hint(i) : v.hint).toward; }); path.push(`${s.at.split('/')[1]}:${toward ?? 'look'}`); if (toward) s = await click(toward); }
+    const path = []; let s = await state(); while (s.at !== goal) { assert(path.length < (spec.steps ?? 80), 'hints go round in circles: ' + path.slice(-12).join(' > '));
+      const toward = await page.evaluate(() => { const v = dream.here().view; window.n ??= {}; const k = dream.S.at, i = n[k] = (n[k] ?? -1) + 1; return (typeof v.hint === 'function' ? v.hint(i) : v.hint).toward; }); path.push(`${s.at.split('/')[1]}:${toward ?? 'look'}`); s = toward ? await click(toward) : await state(); }
     assert.deepEqual(await faults(false), [], 'after the room is finished');
     await page.locator('#hint').click(); await page.waitForTimeout(700); assert(await page.locator('#line').textContent(), 'the hint button must say something');
     assert.deepEqual(errors, []); console.log(`ok ${name} ${size}: ${path.join(' > ')} > ${s.at}`);

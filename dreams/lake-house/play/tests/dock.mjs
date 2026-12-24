@@ -27,5 +27,5 @@ export async function check({page, state, click, assert, go}) {
   assert.deepEqual((await now()).slots.slice(0, 5), parts.map(p => p.gear)); await click('lever'); await wait(3); assert(!(await now()).open);
   for (const p of parts) if ((await now()).turn[p.gear] === p.turn) { await click(p.gear); await click(p.gear); } await click('lever'); await wait(4); assert(!(await now()).open);
   for (const p of parts) { await click(p.gear); await click(p.gear); } assert((await tune('board')).every(n => n.answered)); await click('lever'); assert((await now()).open);
-  await wait(4); assert.equal((await state()).at, 'dock/ship'); await go('west'); assert.equal((await click('gangway')).at, 'dock/aboard');
+  await wait(4); assert.equal((await state()).at, 'dock/ship'); await go('west'); assert.equal((await click('gangway')).at, 'helm/entry');
 }

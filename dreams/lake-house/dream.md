@@ -6,7 +6,8 @@
 
 - `play/theme.js`: font (IM Fell English), colours, exposure, the house's oak, paint, plaster and brass. Captions are present tense, plain and a little dry.
 - `play/readers.js`: the five books, names and emblems. `play/lake.js`: the lake, jetty and rain.
-- `play/shelves.js`: walls of books, used by both rooms.
+- `play/shelves.js`: walls of books, used by every room.
+- `play/player.js` lets a view have things turned by hand (`drag`), used by the wheel in `helm`.
 - Don't set `scene.background`: its colour leaks into the player's light-shaft pass and hazes the picture.
 
 ## Facts and secrets so far
@@ -15,6 +16,9 @@
 - Secret: time moves back and forth.
 - Public: we are in space, and we are trying to find our house.
 - Secret: this is the Star Trek universe. Klingons threaten from a distance; Vulcans may help, with their superior logic.
+
+- Public: home is more than a place.
+- Secret: stars change position with time.
 
 ## Turn 1: Tristan
 
@@ -50,7 +54,7 @@ In their words:
 - **Public fact:** "we are in space and we are trying to find our house."
 - **Secret:** "We are in the Star Trek universe and there is a threat of Klingons in the distance. Vulcans may be able to help us with their superior logical skills"
 
-**Built:** one room, `dock`, at the end of the passage of books. Window over the ship (north), board of wheels (east), way back (south), hatch (west), and the ship's cabin (`aboard`). The ship, *Homeward*, is in `play/ship.js`: saucer, neck, long hull, two engines. The way back leads to `lakeroom/window`.
+**Built:** one room, `dock`, at the end of the passage of books. Window over the ship (north), board of wheels (east), way back (south), hatch (west), and the ship's cabin (`aboard`, which turn 3 moved into a room of its own, `helm`). The ship, *Homeward*, is in `play/ship.js`: saucer, neck, long hull, two engines. The way back leads to `lakeroom/window`.
 
 **Puzzle:** five wheels on a board that is the ship in plan, bow up. Tap one wheel then another to swap them; tap the same wheel twice to turn it over, which reverses its arrow. Then pull the red handle. Saucer: lamp, clockwise. Neck: window, anticlockwise. Long hull: key, clockwise. Left engine: cup, anticlockwise. Right engine: book, anticlockwise. The ship then wakes and leaves its clamps, and the hatch opens.
 
@@ -73,6 +77,43 @@ In their words:
 
 **Loose ends:**
 
-- `dock/aboard`: under way, with one lit window far ahead among the stars. Whatever the ship reaches is the next dream.
+- ~~`dock/aboard`: under way, with one lit window far ahead among the stars. Whatever the ship reaches is the next dream.~~ Leads to turn 3.
 - The chart, "Our house, where last seen": four places crossed out, and a question mark.
 - Whatever is passing in front of the stars, and whoever left the note.
+
+## Turn 3: Tristan
+
+In their words:
+
+- **Scene and puzzle:** "next scene builds on the last from the spaceship control room. we need to use the musical notes from last room to unlock the wheel to steer. last room had the rising and falling notes, we'll use those. actually we will have the wheel be the instrument, and the notes correspond to moving it left and right, and that also started the ship towards the next destination. turning the wheel changes the star field view to show constellation matching the book symbols, then you hit a go button to fly towards the constellation (warp effect), then steer the next rising/falling notes and so on."
+- **Public fact:** "home is more than a place"
+- **Secret:** "stars change position with time"
+
+**Built:** one room, `helm`, the *Homeward*'s cabin. Window, plates and wheel (north), five books and a kettle (east), hatch back to the station (south), the log and two coats (west); then, at the end, `doorstep` and `above`. The sky is in `play/heavens.js`, the house front in `play/doorstep.js`, and the courses in `play/courses.js`.
+
+**Puzzle:** three legs. Over the window are three book symbols with a lamp under the next one: horse, crown, lamp-post. The log gives each symbol two or three of turn 2's wheels. Each wheel has its plate on the desk, with the arrow it had in the dock and one small lamp per note. Right climbs, left falls, one note a notch (12 to a full circle). When a course is right the wheel stops by itself, the stars settle into the figure and GO lights up. Go warps there.
+
+| | Wheels | Notes |
+|---|---|---|
+| Horse (1st) | key, cup | 5 right, 2 left |
+| Crown (2nd) | lamp, window | 4 right, 3 left |
+| Lamp-post (3rd) | cup, key, book | 2 left, 5 right, 6 left |
+| Chair (not on the way) | window, lamp | 3 left, 4 right |
+| Rings (not on the way) | book, lamp | 6 left, 4 right |
+
+- Drag the wheel round, or tap its right or left half for one note. Lamps round the top count the present run, so it can all be done by eye.
+- A course that can no longer be right is let go of after a moment, and the wheel swings back to the middle. The brass cap does the same at once. Leaving the wheel also centres it.
+- The chair and the rings can be steered, and their figures appear, but the ship declines to go.
+- With reduced motion, the warp is a slow dimming and brightening.
+
+**How the public fact shows:** the light that was ahead in turn 2 is a window in the front of a house, with nothing behind it. The weather glass on the wall ends at "Home".
+
+**How the secret shows:** the bright stars slide past one another as the wheel turns, and only make a figure at the right setting. Four brass numbers beside the wheel run like years as it turns, and stop at the year written beside that character in turn 1's notebook (Horse 1987, Crown 1971, Lamp-post 2031). From the doorstep, looking up, the Horse is there again with some of its stars out of place.
+
+**Older secrets:** a small green light winks in the rose-coloured sky after the second leg. The log's handwriting is very level.
+
+**Loose ends:**
+
+- `helm/doorstep`: the door. Knock, and a chair scrapes, a cup is put down, and someone says "That will be them."
+- It rains there and nowhere else. The mat says "Nearly". A pair of yellow boots stands by the door, and a yellow coat hangs in the cabin.
+- The chair and the rings: two courses in the log that the ship would not take, yet.
