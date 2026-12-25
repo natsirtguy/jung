@@ -84,6 +84,9 @@ export const start = 'entry', goal = 'hatch'; // viewpoints
 export async function check({page, state, click, assert, go}) {} // optional: things only this room knows
 ```
 
+- **When a door opens, the opening must be tappable, not just the leaf**, which may have swung out of sight. Put an invisible pad across the frame, in the same `hot` object as the leaf, and set `pad.userData.opening = true` so the room test checks its middle once the door has finished swinging.
+- The room test also warns about things smaller than about 40 px on a phone. Enlarge them with an invisible pad where you can.
+
 ## What has helped
 
 - **Look at the pictures.** Serious flaws were obvious in a screenshot and invisible in the code.

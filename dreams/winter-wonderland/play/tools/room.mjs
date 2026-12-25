@@ -17,6 +17,14 @@ try { await page.locator('#enter').click(); await page.waitForTimeout(1800);
   // Every viewpoint: ways lead somewhere real, can be clicked, and there is a hint.
   // An object may be out of frame on some screens if an edge goes to the same place.
   const fresh = (await state()).state[name], reset = () => page.evaluate(([name, was]) => Object.assign(dream.S.state[name], structuredClone(was)), [name, fresh]);
+  // Each thing that can be tapped should be a fair size for a finger. Sizes are warnings, listed at the end; an open door whose opening does nothing is a fault.
+  const small = new Set(), FINGER = 40, measure = async when => { const {tight, shut} = await page.evaluate(([name, FINGER, when]) => { const tight = [], shut = [], step0 = 8, val = x => typeof x === 'function' ? x() : x, room = dream.room(name), W = Math.floor(innerWidth / step0), H = Math.floor(innerHeight / step0);
+      for (let i = 0; i < 80; i++) step(.1); // let doors finish swinging
+      for (const [k, v] of Object.entries(room.views)) { dream.go(name + '/' + k); if (dream.S.at !== name + '/' + k) continue; step(0); const keys = Object.keys(val(v.tap) ?? {}); if (!keys.length) continue;
+        const at = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) at.push(dream.hit((x + .5) * step0, (y + .5) * step0)); const run = (i, d, n) => { let c = 0; while (n-- > 0 && at[i + d * (c + 1)] === at[i]) c++; return c; };
+        for (const key of keys) { let best = [0, 0]; at.forEach((h, i) => { if (h !== key) return; const x = i % W, y = (i - x) / W, w = (1 + run(i, -1, x) + run(i, 1, W - 1 - x)) * step0, t = (1 + run(i, -W, y) + run(i, W, H - 1 - y)) * step0; if (Math.min(w, t) > Math.min(...best)) best = [w, t]; }); if (best[0] && Math.min(...best) < FINGER) tight.push(`${k}: ${key} is only about ${best.join(' x ')} px${when}`);
+          room.hot[key].traverse(o => { if (!o.userData.opening) return; const p = o.getWorldPosition(dream.cam.position.clone()).project(dream.cam); if (p.z < 1 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1 && dream.hit((p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight) !== key) shut.push(`${k}: the middle of ${key}'s opening cannot be tapped${when}`); }); } }
+      return {tight, shut}; }, [name, FINGER, when]); tight.forEach(t => small.add(t)); assert.deepEqual(shut, []); };
   const faults = draw => page.evaluate(([name, draw]) => { const bad = [], val = x => typeof x === 'function' ? x() : x, views = dream.room(name).views;
     const real = id => { const full = id.includes('/') ? id : name + '/' + id, [r, v] = (dream.links[full] ?? full).split('/'); try { return !!dream.room(r).views[v]; } catch { return false; } };
     for (const [k, v] of Object.entries(views)) { dream.go(name + '/' + k); if (dream.S.at !== name + '/' + k) continue; draw ? dream.paint(0) : step(0);
@@ -24,7 +32,7 @@ try { await page.locator('#enter').click(); await page.waitForTimeout(1800);
       for (const e of Object.keys(val(v.edges) ?? {})) { let free = 0; for (let i = .5; i < 10; i++) { const f = i / 10, d = 25; if (dream.hit(...{left: [d, innerHeight * f], right: [innerWidth - d, innerHeight * f], up: [innerWidth * f, d], down: [innerWidth * f, innerHeight - d]}[e]) === e) free++; } if (free < 5) bad.push(`${k}: things cover most of the ${e} edge`); }
       const hint = typeof v.hint === 'function' ? v.hint(0) : v.hint; if (!hint?.line) bad.push(`${k}: no hint`); }
     for (const [a, b] of Object.entries(dream.links)) if ((a + b).includes(name + '/') && !real(b)) bad.push(`link ${a} leads to ${b}, which does not exist`);
-    return bad; }, [name, draw]); assert.deepEqual(await faults(true), []); await reset();
+    return bad; }, [name, draw]); assert.deepEqual(await faults(true), []); await measure(''); await reset();
 
   // A stuck player who only follows hints gets from start to goal.
   await page.evaluate(id => dream.go(id), `${name}/${spec.start}`); const goal = await page.evaluate(id => dream.links[id] ?? id, `${name}/${spec.goal}`);
@@ -34,7 +42,7 @@ try { await page.locator('#enter').click(); await page.waitForTimeout(1800);
     const toward = await page.evaluate(() => { const v = dream.here().view; window.n ??= {}; const k = dream.S.at, i = n[k] = (n[k] ?? -1) + 1; return (typeof v.hint === 'function' ? v.hint(i) : v.hint).toward; }); path.push(`${s.at.split('/')[1]}:${toward ?? 'look'}`); s = toward ? await click(toward) : await state(); }
   // At the Dream's loose end, a card says whose turn is next, and can be put away.
   if (await page.evaluate(() => dream.end?.at === dream.S.at)) { await page.locator('#end').waitFor({timeout: 15000}); const next = await page.evaluate(() => dream.end.next); if (next) assert((await page.locator('#end').textContent()).includes(next), 'the end card must name the next player'); await page.locator('#end-close').click(); assert(await page.locator('#end').isHidden()); }
-  assert.deepEqual(await faults(false), [], 'after the room is finished');
+  assert.deepEqual(await faults(false), [], 'after the room is finished'); await measure(', once the room is finished');
   await page.locator('#hint').click(); await page.waitForTimeout(700); assert(await page.locator('#line').textContent(), 'the hint button must say something');
-  assert.deepEqual(errors, []); console.log(`ok ${name}: ${path.join(' > ')} > ${s.at}`);
+  assert.deepEqual(errors, []); console.log(`ok ${name}: ${path.join(' > ')} > ${s.at}`); if (small.size) console.log(`warning: small for a finger, ${page.viewportSize().width}x${page.viewportSize().height}:\n  ` + [...small].join('\n  '));
 } catch (e) { console.log(errors.join('\n')); throw e; } finally { await close(); }

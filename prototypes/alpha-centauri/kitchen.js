@@ -154,7 +154,7 @@ export default function kitchen(game) {
 
   // ----- back door, on its hinges, with weather behind it
   const door = group(X + .04, 0, DOOR.z - DOOR.w / 2);
-  { const m = hot.doorway = box(.02, DOOR.h, DOOR.w, new THREE.MeshBasicMaterial(), X, DOOR.h / 2, DOOR.z); m.visible = false; } // the opening, whether or not the door is in it
+  { const m = hot.doorway = box(.02, DOOR.h, DOOR.w, new THREE.MeshBasicMaterial(), X, DOOR.h / 2, DOOR.z); m.visible = false; m.userData.opening = true; } // the opening, whether or not the door is in it
   { const paint = std(0x2f5560, .42), w = DOOR.w; box(.05, DOOR.h, w, paint, 0, DOOR.h / 2, w / 2, door); for (const [y, h] of [[.5, .66], [1.4, .84]]) for (const z of [.25, .61]) { box(.012, h, .27, std(0x274852, .45), -.028, y, z, door); box(.012, h - .07, .2, paint, -.034, y, z, door); }
     add(new THREE.SphereGeometry(.032, 24, 16), brass, -.075, 1.0, w - .075, door); const k = add(new THREE.CylinderGeometry(.012, .012, .05, 14), brass, -.045, 1.0, w - .075, door); k.rotation.z = Math.PI / 2;
     for (const [a, b, y, z] of [[.1, DOOR.h + .1, DOOR.h / 2, DOOR.z - w / 2 - .05], [.1, DOOR.h + .1, DOOR.h / 2, DOOR.z + w / 2 + .05], [w + .2, .1, DOOR.h + .05, DOOR.z]]) box(.05, b, a, white, X - .02, y, z); box(.3, .02, w, oak, X + .06, .005, DOOR.z); }
