@@ -168,6 +168,11 @@ The record bears 1962 out: it is the last of the four crossed-out sightings on t
 - The other five books are one haiku each, 5-7-5, still about the earlier turns, the spoon, or the order of the doors.
 - After the notes fly out, the view moves by itself down to door T, where the piano stands, and through it, and the wallpaper then goes up as before. The picture in that doorway is framed to match the room beyond, so the join does not show. Walking off or ringing the bell stops it. With reduced motion it is a fade.
 
+**Third revision:** "when at the piano the back button on the bottom just clicks the piano- it doesn't go back. Can you change the location of the piano on the screen so that the back button allows us to exit the room?"
+
+- Once the hall had opened up, the piano's touch area lay under the arrow. The piano now sits higher on the screen, with clear floor below it, and its touch area is smaller.
+- In every room, a tap on a drawn arrow now always means the arrow, whatever is behind it. The arrows at the doors and the bookshelf had the same trouble. The room test checks this on tall and short phones.
+
 **The second solution:** by the player's wish, the game says that there is one, but not what it leads to. It is said on the closing card at the house, in the caption and hints at the doors, and, if the piano is found first, in the letter on the piano. Afterwards hints lead on to the order not yet found.
 
 **How the secret shows before then:** now and then, very quietly, a single piano note sounds somewhere in the shop, until the piano is found.

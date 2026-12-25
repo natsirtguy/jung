@@ -89,11 +89,13 @@ export function play({rooms, start, theme, links = {}, state = {}, end}) {
   // ---------- input ----------
   const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
   /** What a click at (x, y) means: the name of an object the viewpoint can `tap`, else an edge of the screen, else undefined. */
-  function hit(x, y) { pt.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2); ray.setFromCamera(pt, cam); const {room, view} = here(); let best;
+  function hit(x, y) { const arrow = under(x, y); if (arrow) return arrow; pt.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2); ray.setFromCamera(pt, cam); const {room, view} = here(); let best;
     for (const k in val(view.tap) ?? {}) { const h = ray.intersectObject(room.hot[k], true)[0]; if (h && (!best || h.distance < best.d)) best = {d: h.distance, k}; }
     if (best) return best.k;
     const deep = {left: x / band(innerWidth), right: (innerWidth - x) / band(innerWidth), up: y / band(innerHeight), down: (innerHeight - y) / band(innerHeight)};
     return Object.keys(val(view.edges) ?? {}).filter(e => deep[e] < 1).sort((a, b) => deep[a] - deep[b])[0]; }
+  /** The arrow drawn at (x, y), if any. A tap on an arrow always means the arrow, whatever is behind it. The places are those in style.css. */
+  function under(x, y) { const w = innerWidth, h = innerHeight, at = {left: [26, h / 2], right: [w - 26, h / 2], up: [w / 2, 26], down: [w / 2, h - 24]}; return Object.keys(val(here().view.edges) ?? {}).find(e => Math.abs(x - at[e][0]) <= 23 && Math.abs(y - at[e][1]) <= 23); }
   const band = size => Math.min(170, Math.max(60, size * .15));
   /** A point on screen where a click means `key`, as near its middle as possible. Null if there is none. */
   function spot(key) { const w = innerWidth, h = innerHeight, near = [.5, .42, .58, .34, .66, .26, .74, .18, .82];

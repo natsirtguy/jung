@@ -29,6 +29,10 @@ export async function check({page, state, click, assert, go}) {
   await click('bell'); await all(orders.other); await click('right'); await wait(12); assert.equal((await state()).at, 'bookshop/shelf');
   // the caption keeps quiet about the hall until it is there
   await click('left'); await click('T'); assert(/opera/.test(await page.evaluate(() => dream.here().view.line()))); await page.evaluate(() => { dream.S.state.bookshop.grand = false; dream.go('bookshop/piano'); }); assert(!/opera/.test(await page.evaluate(() => dream.here().view.line())));
+  // the arrows themselves are clear of anything else, on tall phones and short ones, also once the hall has opened up
+  await page.evaluate(() => { dream.S.state.bookshop.grand = true; dream.go('bookshop/entry'); }); await go('piano'); await wait(12); const was = page.viewportSize();
+  for (const [width, height] of [[390, 844], [390, 664], [360, 560]]) { await page.setViewportSize({width, height}); await page.waitForTimeout(150); for (const v of ['piano', 'low', 'keys', 'high', 'note', 'doors', 'shelf']) { await go(v); assert.deepEqual(await page.evaluate(() => { step(.1); const e = dream.here().view.edges, W = innerWidth, H = innerHeight; return Object.keys(e).filter(s => [8, 26, 42].some(d => [-20, 0, 20].some(o => dream.hit(...{left: [d, H / 2 + o], right: [W - d, H / 2 + o], down: [W / 2 + o, H - d]}[s]) !== s))); }), [], `${v} at ${width} by ${height}`); } }
+  await page.setViewportSize(was); await go('keys'); await page.locator('#edges .down').waitFor({state: 'attached'}); await page.touchscreen.tap(was.width / 2, was.height - 24); assert.equal((await state()).at, 'bookshop/piano'); await page.touchscreen.tap(was.width / 2, was.height - 24); assert.equal((await state()).at, 'bookshop/doors');
   // every book without a code is three lines long
   for (const b of books) assert(b.rows || b.key === 'queue' || b.haiku.length === 3, b.key);
 }
