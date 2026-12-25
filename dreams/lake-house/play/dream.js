@@ -3,9 +3,11 @@ import {theme} from './theme.js';
 import lakeroom from './lakeroom.js';
 import dock from './dock.js';
 import helm from './helm.js';
+import bookshop from './bookshop.js';
 
-window.dream = play({theme, start: 'helm/entry', rooms: {lakeroom, dock, helm},
+window.dream = play({theme, start: 'bookshop/entry', rooms: {lakeroom, dock, helm, bookshop},
   state: {lakeroom: {order: ['shasta', 'jill', 'lucy', 'digory', 'caspian'], open: true, tree: true}, // as the last turns left things
-    dock: {slots: ['lamp', 'window', 'key', 'cup', 'book', null, null, null, null, null], switches: [2, 1, 3, 0, 1], box: true, got: true, sheet: true, turn: {lamp: 1, window: -1, key: 1, cup: -1, book: -1}, seen: {bow: true, neck: true, hull: true, port: true, starboard: true}, open: true}},
-  links: {'lakeroom/beyond': 'dock/entry', 'dock/house': 'lakeroom/window', 'dock/aboard': 'helm/entry', 'helm/out': 'dock/west'},
-  end: {at: 'helm/doorstep', next: 'Arpana'}}); // loose ends: helm/doorstep
+    dock: {slots: ['lamp', 'window', 'key', 'cup', 'book', null, null, null, null, null], switches: [2, 1, 3, 0, 1], box: true, got: true, sheet: true, turn: {lamp: 1, window: -1, key: 1, cup: -1, book: -1}, seen: {bow: true, neck: true, hull: true, port: true, starboard: true}, open: true},
+    helm: {leg: 3, log: true, knocked: true}},
+  links: {'lakeroom/beyond': 'dock/entry', 'dock/house': 'lakeroom/window', 'dock/aboard': 'helm/entry', 'helm/out': 'dock/west', 'helm/inside': 'bookshop/entry', 'bookshop/out': 'helm/doorstep'},
+  end: {at: 'bookshop/home', next: 'Tristan', also: s => s.bookshop?.other ? '' : 'The ten doors have a second solution too, in another order. It leads to something else, and you can go back and look for it.'}}); // loose ends: bookshop/home

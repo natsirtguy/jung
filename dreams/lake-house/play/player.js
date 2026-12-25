@@ -10,7 +10,8 @@ const val = x => typeof x === 'function' ? x() : x;
 const EDGES = {left: 'Turn left', right: 'Turn right', up: 'Look up', down: 'Look down or step back'};
 
 /** `state` is how things stand at `start`, by room. With ?at= in the address, everything is untouched instead.
- *  `end` is {at, next}: the newest room's loose end, where a card says the Dream stops for now, and who has the next turn. */
+ *  `end` is {at, next, also}: the newest room's loose end, where a card says the Dream stops for now, and who has the next turn.
+ *  `also`, if given, is a function of the saved state returning one more line for the card, or nothing. */
 export function play({rooms, start, theme, links = {}, state = {}, end}) {
   for (const k of ['font', 'ink', 'night']) document.documentElement.style.setProperty('--' + k, theme[k]);
   const at = new URLSearchParams(location.search).get('at'); if (rooms[at?.split('/')[0]]) { start = at; state = {}; }
@@ -64,13 +65,13 @@ export function play({rooms, start, theme, links = {}, state = {}, end}) {
   }
   /** At the Dream's loose end, once the caption has had a moment, say that the room is done and whose turn is next. */
   let endTimer; function ending() { clearTimeout(endTimer); $('end').hidden = true; if (!end || S.at !== end.at) return;
-    endTimer = setTimeout(() => { $('end').hidden = false; $('end-line').textContent = end.next ? `The next turn is ${end.next}’s. What lies beyond here is theirs to dream.` : 'Nobody has dreamed any further.'; }, 3500); }
+    endTimer = setTimeout(() => { $('end').hidden = false; $('end-line').textContent = end.next ? `The next turn is ${end.next}’s. What lies beyond here is theirs to dream.` : 'Nobody has dreamed any further.'; const more = end.also?.(saved); $('end-also').hidden = !more; $('end-also').textContent = more || ''; }, 3500); }
   $('end-close').onclick = () => { $('end').hidden = true; };
   function arrive(id) { S.at = id; const h = here(); h.room.update(0, time.value, h.v);
     // An open doorway shows the room it leads to.
     for (const p of h.room.peeks ?? []) { const id = where(p.to, h.name); if (p.done || !val(p.when ?? true) || id.startsWith(h.name + '/')) continue;
       const [r, v] = id.split('/'), o = room(r); o.update(0, time.value, v); p.done = true; p.mesh.material = new THREE.MeshBasicMaterial({map: snapshot(o.scene, {...o.views[v], fov: p.fov ?? 60}, 768, 768)}); p.mesh.material.color.setScalar(p.gain ?? 1); }
-    shafts = shaftsFor(h.room); grade.uniforms.ex.value = h.room.exposure ?? theme.exposure; place(); menu(); ambience(h.name); $('view').style.touchAction = h.view.drag ? 'none' : ''; }
+    shafts = shaftsFor(h.room); grade.uniforms.ex.value = h.room.exposure ?? theme.exposure; place(); menu(); ambience(h.name); $('view').style.touchAction = h.view.drag || h.view.press ? 'none' : ''; }
   // Arrows at the screen's edges, and buttons only a keyboard or screen reader finds for the things in view.
   let shown = ''; function menu() { const {room, view} = here(), edges = S.started ? val(view.edges) ?? {} : {}, tap = S.started ? val(view.tap) ?? {} : {}, key = S.at + Object.keys(edges) + Object.keys(tap); if (key === shown) return; shown = key;
     const button = (name, act) => { const b = document.createElement('button'); b.setAttribute('aria-label', name); b.onclick = act; return b; };
@@ -114,6 +115,11 @@ export function play({rooms, start, theme, links = {}, state = {}, end}) {
   for (const k of ['pointerup', 'pointercancel']) $('view').addEventListener(k, letGo);
   $('view').addEventListener('pointerup', e => { if (!tap || e.pointerId !== tap.id) return; const still = !eaten && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 12, key = still && hit(tap.x, tap.y); tap = null; eaten = true; if (key) act(key); });
   $('view').addEventListener('click', e => { if (eaten) return eaten = false; const key = S.started && hit(e.clientX, e.clientY); if (key) act(key); });
+  // Things that answer the moment they are touched, such as piano keys: a view's `press` lists them. Several fingers work at once, and a finger can slide from one to the next.
+  const fingers = new Map(), pressed = e => { const list = S.started && val(here().view.press), k = list && hit(e.clientX, e.clientY); return list?.includes(k) ? k : null; };
+  $('view').addEventListener('pointerdown', e => { if (e.button) return; const k = pressed(e); if (!k) return; fingers.set(e.pointerId, k); eaten = true; tap = null; act(k); });
+  $('view').addEventListener('pointermove', e => { if (!fingers.has(e.pointerId)) return; const k = pressed(e); if (k && k !== fingers.get(e.pointerId)) act(k); fingers.set(e.pointerId, k); });
+  for (const k of ['pointerup', 'pointercancel']) $('view').addEventListener(k, e => fingers.delete(e.pointerId));
   addEventListener('keydown', e => { if (e.target.closest?.('#notes')) return; const side = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'}[e.key]; if (S.started && side && val(here().view.edges)?.[side]) act(side); });
 
   // ---------- hints ----------

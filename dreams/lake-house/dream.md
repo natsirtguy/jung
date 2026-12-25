@@ -7,7 +7,7 @@
 - `play/theme.js`: font (IM Fell English), colours, exposure, the house's oak, paint, plaster and brass. Captions are present tense, plain and a little dry.
 - `play/readers.js`: the five books, names and emblems. `play/lake.js`: the lake, jetty and rain.
 - `play/shelves.js`: walls of books, used by every room.
-- `play/player.js` lets a view have things turned by hand (`drag`), used by the wheel in `helm`.
+- `play/player.js` lets a view have things turned by hand (`drag`), used by the wheel in `helm`, and things that answer the moment they are touched (`press`), used by the piano. `end.also` in `dream.js` adds a line to the closing card.
 - Don't set `scene.background`: its colour leaks into the player's light-shaft pass and hazes the picture.
 
 ## Facts and secrets so far
@@ -19,6 +19,9 @@
 
 - Public: home is more than a place.
 - Secret: stars change position with time.
+
+- Public: we are looking for the location of our house, which is lost in time.
+- Secret: the ten doors have a second order, which leads to a piano that can be played.
 
 ## Turn 1: Tristan
 
@@ -122,6 +125,45 @@ In their words:
 
 **Loose ends:**
 
-- `helm/doorstep`: the door. Knock, and a chair scrapes, a cup is put down, and someone says "That will be them."
+- ~~`helm/doorstep`: the door. Knock, and a chair scrapes, a cup is put down, and someone says "That will be them."~~ The latch now lifts too, and it leads to turn 4.
 - It rains there and nowhere else. The mat says "Nearly". A pair of yellow boots stands by the door, and a yellow coat hangs in the cabin.
 - The chair and the rings: two courses in the log that the ship would not take, yet.
+
+## Turn 4: Arpana
+
+In their words:
+
+- **Scene:** "we are in a bookshop and cafe."
+- **Puzzle:** "user needs to open the correct series of doors that will only open when you enter a code from a specific book on a bookshelf. This book has a code in it that turns out to be Morse code. Morse code spells out the answer however it should not be obvious that the code is in Morse code. The other player in RAIN knows Morse code very well so this should be something they figure out. There can be other books on the bookshelf that open but only one has the correct code. Other books may say things that refer to the previous turns. One of the other books may loosely gesture toward Morse code but should not name it. It should definitely not be obvious that this code is Morse code. There should be a series of 10 doors and they need to be opened in the appropriate order in order to find the house in 1962 (I think the previous turns referred to a lost house in time and 1962 was the location of the house at some point. Once the doors are opened in the appropriate order, they will find that house."
+- **Public fact:** "we are looking for the location of our house that is lost in time. I think this might be the goal of our game?"
+- **Secret:** "if you open another series of doors in a different order (also specified by another code in the books, the answer here should just be a simple cypher - one where the letters in a word correspond with numbers or something like this) you find a piano that you can play. The note they receive once they successfully find the piano praises the player for their code breaking skills but tells them that they must keep looking. Their prize should be actually being able to press the keys on the piano. In the end, If the player has only successfully opened one of the two possible solutions for the doors, the player should be informed that there is another solution and another result they could find"
+
+The record bears 1962 out: it is the last of the four crossed-out sightings on turn 2's chart, and the year the ship's numbers start from in turn 3.
+
+**Built:** one room, `bookshop`, through the door of turn 3's house front. Ten doors on three floors (north), the bookshelf (east), the street door back to the doorstep (south), the counter and chalkboard (west). Beyond the doors are the house (`home`, `shore`; `play/summer.js`) and the piano (`piano`, `low`, `keys`, `high`, `note`; `play/parlour.js`). Letters, books and both orders are in `play/pages.js`.
+
+**Puzzle:** the doors are lettered C E H I M O R S T U. All ten have to be opened, once each, in order. Two orders work, and they are anagrams of each other, so each uses every door:
+
+| Order | Book | Code | Leads to |
+|---|---|---|---|
+| RUSTIC HOME | *Winter Stockings* | Morse, as a ten-row knitting pattern: k is a dot, p a dash, one row a letter | the house, 1962 |
+| OTHER MUSIC | *An Alphabet of Customers* | A = 1: 15 20 8 5 18, 13 21 19 9 3 | the piano |
+
+- Every door opens when tapped, on to a brick wall. Cards under the gallery show the order so far. After ten in a wrong order they all shut, with no word on how many were right, so guessing does not pay.
+- Tapping an open door shuts it. The bell shuts them all, also after a solution, to try the other order.
+- Gestures toward Morse: *My Father at Table* (a night watch at the coast, a tapping spoon, a mother who was reading it), and the foot of the pattern ("Knits small, purls long, and a good gap after each row").
+- Nothing in the room, hints included, names Morse. The hints get plainer each time: ten rows for ten doors; the father's book; read a row aloud; k is an E and p is a T; then door by door.
+- The other books recall earlier turns: the wheels, the courses, the chart of the lost house. *Logic for Guests* explains that it is the order that counts.
+
+**The second solution:** by the player's wish, the game says that there is one, but not what it leads to. It is said on the closing card at the house, in the caption and hints at the doors, and, if the piano is found first, in the letter on the piano. Afterwards hints lead on to the order not yet found.
+
+**How the secret shows before then:** now and then, very quietly, a single piano note sounds somewhere in the shop.
+
+**Older secrets:** the shop's clock runs backwards for ten seconds or so each minute; one cup is too hot and the other has been cold for years. The chalkboard's writing is too level, *Logic for Guests* says "This is not an opinion", and a small green lamp on the coffee machine goes out and comes back. The Horse "fidgets".
+
+**Loose ends:**
+
+- `bookshop/home`: the house, whole, in the summer of 1962. The front door opens a hand's width; inside, someone turns a page and says, "You're early."
+- Five stockings on the washing line, mended, and one of them new.
+- The jetty and the red boat, and door M standing by itself in the grass.
+- Whoever left two cups on the table in the shop, and whoever wrote the letter on the piano.

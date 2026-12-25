@@ -1,0 +1,24 @@
+import {letters, orders, rows, seats} from '../pages.js';
+export const start = 'entry', goal = 'home', steps = 120;
+export async function check({page, state, click, assert, go}) {
+  const now = async () => (await state()).state.bookshop, wait = s => page.evaluate(s => { for (let i = 0; i < s * 10; i++) step(.1); }, s), all = async s => { for (const c of s) await click(c); };
+  // both orders use every door once, and the pages, read by somebody who knows how, give them back
+  const book = '.- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..'.split(' '), abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for (const o of Object.values(orders)) assert.equal([...o].sort().join(''), letters.join(''));
+  assert.equal(rows.map(r => abc[book.indexOf(r.map(c => c === 'k' ? '.' : '-').join(''))]).join(''), orders.home); assert.equal(seats.map(n => abc[n - 1]).join(''), orders.other);
+  // in and out
+  await go('back'); assert.equal((await click('street')).at, 'helm/doorstep'); await page.evaluate(() => { dream.room('helm'); dream.S.state.helm.knocked = true; }); assert.equal((await click('door')).at, 'bookshop/entry');
+  // doors shut again one at a time, all at once with the bell, and by themselves after a wrong ten
+  await go('doors'); await all('RUU'); assert.equal((await now()).order, 'R'); await click('bell'); assert.equal((await now()).order, ''); await all(letters); assert.equal((await now()).order.length, 10); await wait(3); assert.equal((await now()).order, ''); assert.equal((await now()).behind, null);
+  // nothing the player can be told names the code
+  const told = await page.evaluate(() => { const v = dream.room('bookshop').views, out = []; for (const k in v) { out.push(typeof v[k].line === 'function' ? v[k].line() : v[k].line); for (let n = 0; n < 9; n++) out.push((typeof v[k].hint === 'function' ? v[k].hint(n) : v[k].hint)?.line ?? ''); } return out.join(' '); }); assert(!/morse|telegraph|\bdots?\b|\bdash/i.test(told));
+  // the first order, then on hints alone to the other one, and the piano answers a touch
+  await all(orders.home); let s = await now(); assert.equal(s.behind, 'home'); assert(s.home && !s.other); assert.equal((await click('T')).at, 'bookshop/home'); assert(await page.evaluate(() => dream.end.also(dream.S.state))); await click('front'); await click('left'); await click('way');
+  for (let i = 0; (s = await state()).at !== 'bookshop/keys'; i++) { assert(i < 60, 'hints do not lead to the second order: ' + s.at); const to = await page.evaluate(() => { const v = dream.here().view, k = dream.S.at; window.m ??= {}; m[k] = (m[k] ?? -1) + 1; return v.hint(m[k]).toward; }); if (to) await click(to); }
+  assert(!await page.evaluate(() => dream.end.also(dream.S.state))); const dip = n => page.evaluate(n => dream.room('bookshop').hot[n].rotation.x, n);
+  for (const n of ['n60', 'n61', 'n71', 'n72']) { await click(n); assert(await dip(n) > .01, n); } await wait(1); assert.equal(await dip('n60'), 0); assert.equal((await click('left')).at, 'bookshop/low'); await click('n48'); await click('right'); await click('right'); await click('n84');
+  // a finger can slide along the keys
+  const at = n => page.evaluate(n => dream.spot(n), n), [a, b] = [await at('n74'), await at('n79')]; await page.mouse.move(...a); await page.mouse.down(); await page.mouse.move(...b, {steps: 12}); await page.mouse.up(); await page.evaluate(() => step(.02)); for (const n of ['n74', 'n79']) assert(await dip(n) > .001, n);
+  // the other way round: the piano first, and the letter says to keep looking
+  await click('down'); await click('down'); assert.equal((await state()).at, 'bookshop/doors');
+}
