@@ -35,6 +35,8 @@ start: 'attic/hatch', state: {attic: {open: true}},
 
 If that viewpoint is a loose end that now links to a new room, play begins in the new room. Adding `?at=attic/entry` to the address ignores `state` and starts there with everything untouched. That is how to play a Dream from the beginning, and how the room tests run.
 
+Every new room needs a way back to the room it was entered from, not only a view of it: the player must be able to walk around there, and come forward again, with both rooms as they left them. Link the way back in `links` too (`'pier/back': 'attic/hatch'`). Because the page opens in the new room, that is the only way most players will see the earlier ones. Walk it both ways yourself and look at the pictures. The room test also checks it, but only follows ways given as viewpoint names, not ones inside functions.
+
 Every turn, also set `end` to the new room's loose end and the player whose turn comes next:
 
 ```js

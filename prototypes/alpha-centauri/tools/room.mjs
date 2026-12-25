@@ -1,7 +1,7 @@
 // Tests one room and the ways in and out of it. It starts inside the room; it never plays the rest of the Dream.
 //   node tools/room.mjs kitchen
 // Reads tests/ROOM.mjs: `start` and `goal` viewpoints, and optionally `steps` (how many hints it may take, 80 unless given) and `check(t)` for things only that room knows.
-import assert from 'assert'; import {open} from './stage.mjs';
+import assert from 'assert'; import fs from 'fs'; import {open} from './stage.mjs';
 const name = process.argv[2], spec = await import(`../tests/${name}.mjs`);
 const {page, errors, close} = await open(`${name}/${spec.start}`);
 // Clicking about advances the room without drawing it, because software drawing is slow. Each viewpoint is drawn once, below.
@@ -43,6 +43,15 @@ try { await page.locator('#enter').click(); await page.waitForTimeout(1800);
   // At the Dream's loose end, a card says whose turn is next, and can be put away.
   if (await page.evaluate(() => dream.end?.at === dream.S.at)) { await page.locator('#end').waitFor({timeout: 15000}); const next = await page.evaluate(() => dream.end.next); if (next) assert((await page.locator('#end').textContent()).includes(next), 'the end card must name the next player'); await page.locator('#end-close').click(); assert(await page.locator('#end').isHidden()); }
   assert.deepEqual(await faults(false), [], 'after the room is finished'); await measure(', once the room is finished');
+  // The rooms stay joined: from this room, finished, a player can walk to every other room's start. Where dream.js says how that room was left, they can also walk back.
+  // Only ways given as the name of a viewpoint count, not ones hidden inside a function.
+  const starts = {}; for (const f of fs.readdirSync(new URL('../tests/', import.meta.url))) if (f.endsWith('.mjs')) starts[f.slice(0, -4)] = (await import(`../tests/${f}`)).start;
+  assert.deepEqual(await page.evaluate(([name, starts, goal]) => { const val = x => typeof x === 'function' ? x() : x, full = (id, r) => { const f = id.includes('/') ? id : r + '/' + id; return dream.links[f] ?? f; };
+    for (const [r, was] of Object.entries(dream.finished)) if (r !== name && starts[r]) { dream.room(r); Object.assign(dream.S.state[r], structuredClone(was)); }
+    const reach = from => { const seen = new Set([from]); for (const id of seen) { const [r, v] = id.split('/'), view = dream.room(r).views[v]; for (const to of [...Object.values(val(view.edges) ?? {}), ...Object.values(val(view.tap) ?? {})]) if (typeof to === 'string') seen.add(full(to, r)); } return seen; };
+    const bad = [], need = (a, b) => reach(a).has(b) || bad.push(`no way from ${a} to ${b}`), mine = full(starts[name], name);
+    for (const [r, v] of Object.entries(starts)) if (r !== name) { const theirs = full(v, r); for (const a of new Set([mine, goal])) need(a, theirs); if (dream.finished[r]) need(theirs, mine); }
+    return bad; }, [name, starts, goal]), [], 'every room needs a way back');
   await page.locator('#hint').click(); await page.waitForTimeout(700); assert(await page.locator('#line').textContent(), 'the hint button must say something');
   assert.deepEqual(errors, []); console.log(`ok ${name}: ${path.join(' > ')} > ${s.at}`); if (small.size) console.log(`warning: small for a finger, ${page.viewportSize().width}x${page.viewportSize().height}:\n  ` + [...small].join('\n  '));
 } catch (e) { console.log(errors.join('\n')); throw e; } finally { await close(); }

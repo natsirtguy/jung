@@ -47,7 +47,7 @@ In Will's words: *winter wonderland* (scene), *a chair with no legs* (puzzle), *
 - Its seat never has snow on it, and is warm. It rocks without any wind. When it is out of sight you sometimes hear a creak and something slide.
 
 **Loose ends.**
-- `clearing/beyond`, the open doorway: warm dark, and snow falling in it. Now leads to Kathryn's `liner/north`; the way back leads to `clearing/behind`, where the chair is waiting.
+- `clearing/beyond`, the open doorway: warm dark, and snow falling in it. Now leads to Kathryn's `liner/north`; the way back, `liner/back`, leads to `clearing/behind`, where the chair is waiting. From there `down` steps into the clearing, and turning round faces the door again.
 - The lift goes on uphill, over the trees and out of sight. Nobody has said where to.
 - Who put up a door with no house, and why did four neighbours each want a lever? The boot prints reach the snowman and never leave.
 - One pair of skis leans by the pylon. Whose?
@@ -79,7 +79,7 @@ In Kathryn's words:
 - Will's chair: the lift's cable crosses the bow, and the red chair is farther along it the more you have read. Seen from the windows and the foredeck view. Nothing mentions it.
 
 **Loose ends.**
-- `liner/aboard`: boat 11 lowers itself to the ice. One line of footprints goes on towards a light. Laura's to fill. Link it in `dream.js` to that room's first viewpoint; a way back should lead to `liner/boat`.
+- `liner/aboard`: boat 11 lowers itself to the ice. One line of footprints goes on towards a light. Laura's to fill. Link it in `dream.js` to that room's first viewpoint; it needs a way back, to `liner/boat`.
 - After Laura's turn, start play in the new room, with `liner: {open: true}` added to `state`, and move `end` on.
 - Why did the ship turn north? Where are the captain and the other nine?
 - Who is ringing from cabin 5, if they have already left?

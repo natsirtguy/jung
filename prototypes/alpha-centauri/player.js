@@ -13,7 +13,7 @@ const EDGES = {left: 'Turn left', right: 'Turn right', up: 'Look up', down: 'Loo
  *  `end` is {at, next}: the newest room's loose end, where a card says the Dream stops for now, and who has the next turn. */
 export function play({rooms, start, theme, links = {}, state = {}, end}) {
   for (const k of ['font', 'ink', 'night']) document.documentElement.style.setProperty('--' + k, theme[k]);
-  const at = new URLSearchParams(location.search).get('at'); if (rooms[at?.split('/')[0]]) { start = at; state = {}; }
+  const finished = state, at = new URLSearchParams(location.search).get('at'); if (rooms[at?.split('/')[0]]) { start = at; state = {}; }
   const renderer = new THREE.WebGLRenderer({canvas: $('view'), powerPreference: 'high-performance', preserveDrawingBuffer: true});
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.NoToneMapping;
   const cam = new THREE.PerspectiveCamera(50, 1, .02, 200), built = {}, saved = {}, asked = {};
@@ -179,5 +179,5 @@ export function play({rooms, start, theme, links = {}, state = {}, end}) {
   function boot(d) { if (d?.started && d.state && rooms[d.at?.split('/')[0]]) { Object.assign(saved, d.state); S.at = d.at; begin(); }
     arrive(S.at); size(); addEventListener('resize', size); paint(0); $('enter').disabled = false; $('enter').textContent = 'Enter the Dream'; requestAnimationFrame(frame); }
   hotReload?.ready ? hotReload.ready(boot) : boot(hotReload?.data);
-  return {S, go, paint, room, cam, time, here, hit, spot, links, end}; // handles for the tools
+  return {S, go, paint, room, cam, time, here, hit, spot, links, end, finished}; // handles for the tools
 }
