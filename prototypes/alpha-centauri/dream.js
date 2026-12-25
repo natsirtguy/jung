@@ -8,6 +8,10 @@ window.dream = play({
   theme,
   start: 'deck/entry', // add ?at=kitchen/entry to the address to begin somewhere else
   rooms: {deck, kitchen},
+  about: { // the rooms menu, in the order they were made
+    deck: {name: 'The observation deck', by: 'Claude', entry: 'entry'},
+    kitchen: {name: 'The kitchen', by: 'Claude', entry: 'entry'},
+  },
   links: {
     'deck/dark': 'kitchen/entry',
     'kitchen/back': 'deck/entry',

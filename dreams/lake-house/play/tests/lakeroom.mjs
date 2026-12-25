@@ -1,4 +1,4 @@
-export const start = 'window', goal = 'beyond';
+export const start = 'window', goal = 'beyond', visits = ['tea'];
 export async function check({page, state, click, assert, go}) {
   // shut until solved; a stocking can be picked up and put back; stepping away puts it back
   await go('door'); let s = await click('door'); assert.equal(s.at, 'lakeroom/door');

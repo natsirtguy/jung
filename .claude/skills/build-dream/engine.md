@@ -24,6 +24,7 @@ import attic from './attic.js';
 import pier from './pier.js';
 
 window.dream = play({theme, start: 'attic/entry', rooms: {attic, pier},
+  about: {attic: {name: 'The attic', by: 'Ana', entry: 'entry'}, pier: {name: 'The pier', by: 'Sam', entry: 'entry'}}, // the rooms menu
   links: {'attic/hatch': 'pier/entry'}}); // where each loose end turned out to lead
 ```
 
@@ -36,6 +37,10 @@ start: 'attic/hatch', state: {attic: {open: true}},
 If that viewpoint is a loose end that now links to a new room, play begins in the new room. Adding `?at=attic/entry` to the address ignores `state` and starts there with everything untouched. That is how to play a Dream from the beginning, and how the room tests run.
 
 Every new room needs a way back to the room it was entered from, not only a view of it: the player must be able to walk around there, and come forward again, with both rooms as they left them. Link the way back in `links` too (`'pier/back': 'attic/hatch'`). Because the page opens in the new room, that is the only way most players will see the earlier ones. Walk it both ways yourself and look at the pictures. The room test also checks it, but only follows ways given as viewpoint names, not ones inside functions.
+
+Every new room also goes at the end of `about`, which fills the rooms menu: `name` is what the menu calls it, `by` is the player who made it, and `entry` is the viewpoint the menu leads to. That should be somewhere a player can always stand, however far they've got. The file is public and players read the menu, so a name says where a room is, never anything about its puzzle or a secret.
+
+The menu lists only the rooms a player has reached, plus those made before the room the page opens in, left as `state` says. With `?at=`, only rooms reached since then are listed. Going to a room by the menu changes nothing in any room. 'Play from the beginning' asks first, then loads the page with `?at=` at the first room's `entry`. The player can leave a room by the menu at any moment, so anything a room does by itself after a delay belongs in `update`, which stops while they're away, and not in a `setTimeout` that calls `go`.
 
 Every turn, also set `end` to the new room's loose end and the player whose turn comes next:
 
@@ -86,6 +91,7 @@ export const start = 'entry', goal = 'hatch'; // viewpoints
 export async function check({page, state, click, assert, go}) {} // optional: things only this room knows
 ```
 
+- `room.mjs` also checks the rooms menu: every room is in `about`, its `entry` exists, and going there and back keeps everyone's progress. If part of a room's state is meant to change on every visit, name it in that room's test: `export const visits = ['tea'];`
 - **When a door opens, the opening must be tappable, not just the leaf**, which may have swung out of sight. Put an invisible pad across the frame, in the same `hot` object as the leaf, and set `pad.userData.opening = true` so the room test checks its middle once the door has finished swinging.
 - The room test also warns about things smaller than about 40 px on a phone. Enlarge them with an invisible pad where you can.
 

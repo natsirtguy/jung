@@ -25,7 +25,11 @@ A few mechanics are the same everywhere, so a player who has learned one room ca
 
 ## Notes: the player has a pad
 
-A notes button is always on screen, next to the hint button. It opens a plain text pad that works in every room and is saved in the player's browser, one pad for each Dream. The engine provides it, so rooms need do nothing except keep the top left corner free of small targets. A puzzle can therefore ask players to remember something from an earlier room.
+A notes button is always on screen, next to the hint button. It opens a plain text pad that works in every room and is saved in the player's browser, one pad for each Dream. The engine provides it, so rooms need do nothing except keep the top left corner, about 160 px across and 60 down, free of small targets. A puzzle can therefore ask players to remember something from an earlier room.
+
+## Rooms: a menu to go back by
+
+A rooms button sits beside the notes button. It lists the rooms the player has reached, each with its maker, and takes them to any of them without losing progress. It can also start the Dream again from the beginning. The engine provides it; each new room only adds a line to `about` in `dream.js`. It doesn't replace the way back that every room needs in the world itself.
 
 ## Hints: every viewpoint has one
 

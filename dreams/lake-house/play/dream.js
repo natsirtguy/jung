@@ -6,6 +6,11 @@ import helm from './helm.js';
 import bookshop from './bookshop.js';
 
 window.dream = play({theme, start: 'bookshop/entry', rooms: {lakeroom, dock, helm, bookshop},
+  about: { // the rooms menu, in the order they were made
+    lakeroom: {name: 'The lake room', by: 'Tristan', entry: 'window'},
+    dock: {name: 'The space station', by: 'Arpana', entry: 'entry'},
+    helm: {name: 'The ship’s cabin', by: 'Tristan', entry: 'entry'},
+    bookshop: {name: 'The bookshop', by: 'Arpana', entry: 'entry'}},
   state: {lakeroom: {order: ['shasta', 'jill', 'lucy', 'digory', 'caspian'], open: true, tree: true}, // as the last turns left things
     dock: {slots: ['lamp', 'window', 'key', 'cup', 'book', null, null, null, null, null], switches: [2, 1, 3, 0, 1], box: true, got: true, sheet: true, turn: {lamp: 1, window: -1, key: 1, cup: -1, book: -1}, seen: {bow: true, neck: true, hull: true, port: true, starboard: true}, open: true},
     helm: {leg: 3, log: true, knocked: true}},

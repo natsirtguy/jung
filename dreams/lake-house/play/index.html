@@ -18,8 +18,21 @@
 <i id="glimmer" aria-hidden="true"></i>
 <nav id="edges" aria-label="Turn or look"></nav>
 <nav id="things" aria-label="Things you can touch"></nav>
+<div id="rooms-shade" hidden></div>
 <button id="hint" class="corner" aria-label="Hint" title="Hint" hidden>?</button>
 <button id="notes-open" class="corner" aria-label="Your notes" title="Your notes" aria-expanded="false" aria-controls="notes" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500l3 3L9 18zM14.500 6.500l3 3"/></svg></button>
+<button id="rooms-open" class="corner" aria-label="Rooms" title="Rooms" aria-expanded="false" aria-controls="rooms" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 20.500V9a5.500 5.500 0 0 1 11 0v11.500M3.500 20.500h17M14.200 13v1.500"/></svg></button>
+<nav id="rooms" aria-label="Rooms" hidden>
+  <h2>Rooms</h2>
+  <button id="rooms-close" aria-label="Close rooms" title="Close rooms">×</button>
+  <ol id="rooms-list"></ol>
+  <button id="rooms-first">Play from the beginning</button>
+  <div id="rooms-ask" role="group" aria-labelledby="rooms-warn" hidden>
+    <p id="rooms-warn">Start again from the first room? This clears your progress in every room. Your notes stay.</p>
+    <button id="rooms-yes" aria-describedby="rooms-warn">Start again</button>
+    <button id="rooms-no" aria-describedby="rooms-warn">Cancel</button>
+  </div>
+</nav>
 <section id="end" role="status" hidden>
   <h2>You’ve finished the newest room</h2>
   <p id="end-line"></p>

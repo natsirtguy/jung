@@ -9,15 +9,18 @@ const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced
 const val = x => typeof x === 'function' ? x() : x;
 const EDGES = {left: 'Turn left', right: 'Turn right', up: 'Look up', down: 'Look down or step back'};
 
-/** `state` is how things stand at `start`, by room. With ?at= in the address, everything is untouched instead.
+/** `about` is what the rooms menu says, a room at a time in the order they were made: {name, by, entry}, where `entry` is the viewpoint it leads to.
+ *  `state` is how things stand at `start`, by room. With ?at= in the address, everything is untouched instead.
  *  `end` is {at, next}: the newest room's loose end, where a card says the Dream stops for now, and who has the next turn. */
-export function play({rooms, start, theme, links = {}, state = {}, end}) {
+export function play({rooms, start, theme, about = {}, links = {}, state = {}, end}) {
   for (const k of ['font', 'ink', 'night']) document.documentElement.style.setProperty('--' + k, theme[k]);
   const finished = state, at = new URLSearchParams(location.search).get('at'); if (rooms[at?.split('/')[0]]) { start = at; state = {}; }
+  // The menu lists only rooms the player has reached. Those made before the one the page opens in count, unless everything is untouched.
+  const order = Object.keys(about), reached = start === at ? [] : order.slice(0, order.indexOf((links[start] ?? start).split('/')[0]) + 1);
   const renderer = new THREE.WebGLRenderer({canvas: $('view'), powerPreference: 'high-performance', preserveDrawingBuffer: true});
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.NoToneMapping;
   const cam = new THREE.PerspectiveCamera(50, 1, .02, 200), built = {}, saved = {}, asked = {};
-  const S = {at: start, started: false, state: saved};
+  const S = {at: start, started: false, state: saved, reached};
 
   // ---------- sound: all synthesised ----------
   let ac, out, wet; const beds = {};
@@ -66,7 +69,7 @@ export function play({rooms, start, theme, links = {}, state = {}, end}) {
   let endTimer; function ending() { clearTimeout(endTimer); $('end').hidden = true; if (!end || S.at !== end.at) return;
     endTimer = setTimeout(() => { $('end').hidden = false; $('end-line').textContent = end.next ? `The next turn is ${end.next}’s. What lies beyond here is theirs to dream.` : 'Nobody has dreamed any further.'; }, 3500); }
   $('end-close').onclick = () => { $('end').hidden = true; };
-  function arrive(id) { S.at = id; const h = here(); h.room.update(0, time.value, h.v);
+  function arrive(id) { S.at = id; const h = here(); if (!S.reached.includes(h.name)) S.reached.push(h.name); h.room.update(0, time.value, h.v);
     // An open doorway shows the room it leads to.
     for (const p of h.room.peeks ?? []) { const id = where(p.to, h.name); if (p.done || !val(p.when ?? true) || id.startsWith(h.name + '/')) continue;
       const [r, v] = id.split('/'), o = room(r); o.update(0, time.value, v); p.done = true; p.mesh.material = new THREE.MeshBasicMaterial({map: snapshot(o.scene, {...o.views[v], fov: p.fov ?? 60}, 768, 768)}); p.mesh.material.color.setScalar(p.gain ?? 1); }
@@ -114,14 +117,15 @@ export function play({rooms, start, theme, links = {}, state = {}, end}) {
   for (const k of ['pointerup', 'pointercancel']) $('view').addEventListener(k, letGo);
   $('view').addEventListener('pointerup', e => { if (!tap || e.pointerId !== tap.id) return; const still = !eaten && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 12, key = still && hit(tap.x, tap.y); tap = null; eaten = true; if (key) act(key); });
   $('view').addEventListener('click', e => { if (eaten) return eaten = false; const key = S.started && hit(e.clientX, e.clientY); if (key) act(key); });
-  addEventListener('keydown', e => { if (e.target.closest?.('#notes')) return; const side = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'}[e.key]; if (S.started && side && val(here().view.edges)?.[side]) act(side); });
+  addEventListener('keydown', e => { if (e.target.closest?.('#notes') || !$('rooms').hidden) return; const side = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'}[e.key]; if (S.started && side && val(here().view.edges)?.[side]) act(side); });
 
   // ---------- hints ----------
   function glimmer(p) { if (!p) return; const g = $('glimmer'); g.style.left = p[0] + 'px'; g.style.top = p[1] + 'px'; g.classList.remove('on'); void g.offsetWidth; g.classList.add('on'); }
   /** Asks the viewpoint for {line, toward}. `toward`, if given, is where the next action is: the hint sounds and glimmers from there. */
   function hint() { const {view} = here(), n = asked[S.at] ?? 0, h = typeof view.hint === 'function' ? view.hint(n) : view.hint; asked[S.at] = n + 1; if (!h) return;
     say(h.line); const p = h.toward && spot(h.toward); if (p) { glimmer(p); sound.ticks(p[0] / innerWidth * 2 - 1, 1 - p[1] / innerHeight); } return h; }
-  $('hint').onclick = hint;
+  const close = {}; // puts away the notes, or the rooms menu, when something else needs the space
+  $('hint').onclick = () => { close.rooms(); hint(); };
 
   // ---------- the player's own notes: kept in this browser only, one pad for each Dream ----------
   { const pad = $('notes'), text = $('notes-text'), opener = $('notes-open'), key = 'dream-notes:' + location.pathname.replace(/[^/]*$/, ''), view = window.visualViewport;
@@ -130,8 +134,21 @@ export function play({rooms, start, theme, links = {}, state = {}, end}) {
     // On a phone, stay clear of the on-screen keyboard.
     const fit = () => { if (view && !pad.hidden) { pad.style.top = view.offsetTop + 62 + 'px'; pad.style.maxHeight = Math.max(120, view.height - 74) + 'px'; } };
     view?.addEventListener('resize', fit); view?.addEventListener('scroll', fit);
-    const show = on => { pad.hidden = !on; opener.setAttribute('aria-expanded', on); if (on) { fit(); text.focus(); } else opener.focus(); };
-    opener.onclick = () => show(pad.hidden); $('notes-close').onclick = () => show(false); pad.onkeydown = e => { if (e.key === 'Escape') show(false); }; }
+    const show = on => { pad.hidden = !on; opener.setAttribute('aria-expanded', on); if (on) { close.rooms(); fit(); text.focus(); } else opener.focus(); };
+    close.notes = () => { pad.hidden = true; opener.setAttribute('aria-expanded', false); }; opener.onclick = () => show(pad.hidden); $('notes-close').onclick = () => show(false); pad.onkeydown = e => { if (e.key === 'Escape') show(false); }; }
+
+  // ---------- the rooms menu: the rooms reached so far, in the order they were made ----------
+  { const box = $('rooms'), opener = $('rooms-open'), ask = $('rooms-ask'), buttons = () => [...box.querySelectorAll('button')].filter(b => b.offsetParent), el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
+    const fill = () => $('rooms-list').replaceChildren(...order.filter(r => S.reached.includes(r)).map(r => { const {name, by, entry} = about[r], li = el('li', ''), b = el('button', ''); b.dataset.room = r; b.append(el('b', name), ' ', el('span', 'by ' + by));
+      if (r === here().name) { b.setAttribute('aria-current', 'location'); b.append(' ', el('i', 'You are here')); } b.onclick = () => { show(false); go(r + '/' + entry); }; li.append(b); return li; }));
+    const asking = on => { ask.hidden = !on; $('rooms-first').hidden = on; if (on) { ask.scrollIntoView({block: 'nearest'}); $('rooms-no').focus(); } };
+    const show = (on, back = true) => { if (on !== box.hidden) return; box.hidden = $('rooms-shade').hidden = !on; opener.setAttribute('aria-expanded', on); asking(false); if (on) { close.notes(); fill(); (box.querySelector('[aria-current]') ?? buttons()[0]).focus(); } else if (back) opener.focus(); };
+    close.rooms = () => show(false, false); opener.onclick = () => show(box.hidden); $('rooms-close').onclick = $('rooms-shade').onclick = () => show(false);
+    $('rooms-first').onclick = () => asking(true); $('rooms-no').onclick = () => { asking(false); $('rooms-first').focus(); };
+    // Loading the page again is the one sure way to have every room untouched. Notes are kept by the browser, so they stay.
+    $('rooms-yes').onclick = () => { const u = new URL(location.href); u.hash = ''; u.searchParams.set('at', order[0] + '/' + about[order[0]].entry); location.assign(u); };
+    box.addEventListener('focusout', e => { if (e.relatedTarget && e.relatedTarget !== opener && !box.contains(e.relatedTarget)) show(false, false); });
+    addEventListener('keydown', e => { if (box.hidden) return; if (e.key === 'Escape') return ask.hidden ? show(false) : $('rooms-no').click(); const d = {ArrowDown: 1, ArrowUp: -1}[e.key]; if (!d) return; e.preventDefault(); const all = buttons(), i = all.indexOf(document.activeElement); all[i < 0 ? 0 : (i + d + all.length) % all.length].focus(); }); }
 
   // ---------- picture finishing ----------
   const quad = new FullScreenQuad(), vert = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', half = {type: THREE.HalfFloatType};
@@ -171,13 +188,13 @@ export function play({rooms, start, theme, links = {}, state = {}, end}) {
     draw(blend, mixed); bloom.render(renderer, null, mixed, dt, false); grade.uniforms.t.value = time.value % 7; draw(grade, null); }
 
   $('sound').onclick = () => { if (!ac) return; const off = ac.state === 'running'; off ? ac.suspend() : ac.resume(); $('sound').setAttribute('aria-pressed', !off); };
-  const begin = () => { S.started = true; $('title').classList.add('gone'); $('sound').hidden = $('hint').hidden = $('notes-open').hidden = false; };
+  const begin = () => { S.started = true; $('title').classList.add('gone'); $('sound').hidden = $('hint').hidden = $('notes-open').hidden = false; $('rooms-open').hidden = !order.length; };
   $('enter').onclick = () => { begin(); wake(); shown = ''; go(S.at); };
 
   // Keep a player's place if the page is updated under them.
   const hotReload = window.claude?.hot; hotReload?.snapshot?.(() => S);
-  function boot(d) { if (d?.started && d.state && rooms[d.at?.split('/')[0]]) { Object.assign(saved, d.state); S.at = d.at; begin(); }
+  function boot(d) { if (d?.started && d.state && rooms[d.at?.split('/')[0]]) { Object.assign(saved, d.state); S.at = d.at; S.reached = d.reached ?? reached; begin(); }
     arrive(S.at); size(); addEventListener('resize', size); paint(0); $('enter').disabled = false; $('enter').textContent = 'Enter the Dream'; requestAnimationFrame(frame); }
   hotReload?.ready ? hotReload.ready(boot) : boot(hotReload?.data);
-  return {S, go, paint, room, cam, time, here, hit, spot, links, end, finished}; // handles for the tools
+  return {S, go, paint, room, cam, time, here, hit, spot, links, end, finished, about, rooms: Object.keys(rooms)}; // handles for the tools
 }
