@@ -155,9 +155,16 @@ The record bears 1962 out: it is the last of the four crossed-out sightings on t
 - Nothing in the room, hints included, names Morse. The hints get plainer each time: ten rows for ten doors; the father's book; read a row aloud; k is an E and p is a T; then door by door.
 - The other books recall earlier turns: the wheels, the courses, the chart of the lost house. *Logic for Guests* explains that it is the order that counts.
 
+**Revision:** "make the piano reveal grander - like a big secret has been unlocked. Change the music when the secret has been unlocked and make the visuals equally surprising. Make the player able to reset the doors once they have gotten one of the answers so that they could attempt to get the other correct answer"
+
+- At the doors: every lamp goes down, a flourish runs up the keyboard, the bricks drop, and gold light and musical notes pour out of all ten doorways.
+- In the piano's room, on the first visit: the wallpaper lifts away like scenery, red curtains part, and the room is the stage of an opera house (`play/opera.js`), with five tiers lighting one by one, a chandelier, stars for a roof, sheet music falling and applause from empty seats. It stays that way.
+- Music (`play/waltz.js`): from then on a piano waltz replaces the shop's slow chords. It drops to soft strings while the player is at the keys. With reduced motion, the notes, falling sheets and moving scenery are left out.
+- Reset: the bell could already do this, but nothing said so clearly. Once an answer is found the sign on the gallery reads "Ring the bell to shut them", the bell is larger and rings by itself when the player comes back, and tapping either one shuts all ten. The caption and closing card say so too. What has been found stays found.
+
 **The second solution:** by the player's wish, the game says that there is one, but not what it leads to. It is said on the closing card at the house, in the caption and hints at the doors, and, if the piano is found first, in the letter on the piano. Afterwards hints lead on to the order not yet found.
 
-**How the secret shows before then:** now and then, very quietly, a single piano note sounds somewhere in the shop.
+**How the secret shows before then:** now and then, very quietly, a single piano note sounds somewhere in the shop, until the piano is found.
 
 **Older secrets:** the shop's clock runs backwards for ten seconds or so each minute; one cup is too hot and the other has been cold for years. The chalkboard's writing is too level, *Logic for Guests* says "This is not an opinion", and a small green lamp on the coffee machine goes out and comes back. The Horse "fidgets".
 

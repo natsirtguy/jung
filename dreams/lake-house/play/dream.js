@@ -10,4 +10,4 @@ window.dream = play({theme, start: 'bookshop/entry', rooms: {lakeroom, dock, hel
     dock: {slots: ['lamp', 'window', 'key', 'cup', 'book', null, null, null, null, null], switches: [2, 1, 3, 0, 1], box: true, got: true, sheet: true, turn: {lamp: 1, window: -1, key: 1, cup: -1, book: -1}, seen: {bow: true, neck: true, hull: true, port: true, starboard: true}, open: true},
     helm: {leg: 3, log: true, knocked: true}},
   links: {'lakeroom/beyond': 'dock/entry', 'dock/house': 'lakeroom/window', 'dock/aboard': 'helm/entry', 'helm/out': 'dock/west', 'helm/inside': 'bookshop/entry', 'bookshop/out': 'helm/doorstep'},
-  end: {at: 'bookshop/home', next: 'Tristan', also: s => s.bookshop?.other ? '' : 'The ten doors have a second solution too, in another order. It leads to something else, and you can go back and look for it.'}}); // loose ends: bookshop/home
+  end: {at: 'bookshop/home', next: 'Tristan', also: s => s.bookshop?.other ? '' : 'The ten doors have a second solution too, in another order. It leads to something else. To try for it, go back to the doors and ring the bell, which shuts them all.'}}); // loose ends: bookshop/home

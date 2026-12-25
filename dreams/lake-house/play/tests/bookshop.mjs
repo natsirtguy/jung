@@ -19,6 +19,9 @@ export async function check({page, state, click, assert, go}) {
   for (const n of ['n60', 'n61', 'n71', 'n72']) { await click(n); assert(await dip(n) > .01, n); } await wait(1); assert.equal(await dip('n60'), 0); assert.equal((await click('left')).at, 'bookshop/low'); await click('n48'); await click('right'); await click('right'); await click('n84');
   // a finger can slide along the keys
   const at = n => page.evaluate(n => dream.spot(n), n), [a, b] = [await at('n74'), await at('n79')]; await page.mouse.move(...a); await page.mouse.down(); await page.mouse.move(...b, {steps: 12}); await page.mouse.up(); await page.evaluate(() => step(.02)); for (const n of ['n74', 'n79']) assert(await dip(n) > .001, n);
-  // the other way round: the piano first, and the letter says to keep looking
-  await click('down'); await click('down'); assert.equal((await state()).at, 'bookshop/doors');
+  // the piano's room, once it has settled
+  await click('down'); await wait(12); assert.equal((await click('letter')).at, 'bookshop/note'); await click('down'); await click('down'); assert.equal((await click('piano')).at, 'bookshop/keys');
+  // with an answer found, the sign or the bell shuts everything and the other order can be tried; what was found stays found
+  await click('down'); await click('down'); s = await state(); assert.equal(s.at, 'bookshop/doors'); assert.equal(s.state.bookshop.behind, 'other'); await click('sign'); s = await now(); assert.deepEqual([s.order, s.behind, s.home, s.other], ['', null, true, true]);
+  await all(orders.home); assert.equal((await now()).behind, 'home'); await click('bell'); await all(orders.other); assert.equal((await now()).behind, 'other');
 }
