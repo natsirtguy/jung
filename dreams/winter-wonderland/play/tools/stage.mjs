@@ -1,7 +1,7 @@
 // Serves the Dream and opens it in a headless browser, as a phone with a touch screen. Frames are drawn by hand, because software GL is slow.
 import {createRequire} from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path';
 const root = path.join(import.meta.dirname, '..'), lib = process.env.THREE_DIR || path.join(root, 'node_modules/three');
-export const phone = [390, 844];
+export const phone = (process.env.SCREEN ?? '390x844').split('x').map(Number); // SCREEN=360x640 tries a smaller phone
 let chromium; try { ({chromium} = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright')); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; console.error('Playwright is missing. Run: npm install --no-save playwright && npx playwright install chromium'); process.exit(1); }
 export {chromium};
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css'};
