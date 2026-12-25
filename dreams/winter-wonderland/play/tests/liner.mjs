@@ -1,4 +1,4 @@
-export const start = 'north', goal = 'aboard', steps = 120;
+export const start = 'north', goal = 'ashore', steps = 120;
 export async function check({page, state, click, assert, go}) {
   const s = async () => (await state()).state.liner, set = async order => { await go('locks'); for (const [lock, key] of Object.entries(order)) { await click('key ' + key); await click('lock ' + lock); } };
   // Locked at first. The way back to the clearing works, and leads here again.

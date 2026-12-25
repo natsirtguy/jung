@@ -18,6 +18,7 @@ Folder `winter-wonderland`. Players, in turn order: Will, Kathryn, Laura, Brenne
 |---|---|---|---|
 | 1 | Will | It's snowing. | The chair is moving. |
 | 2 | Kathryn | The Titanic sank in the North Atlantic in 1912. | One passenger aboard the ship is not listed on the official passenger manifest. The ship's purser is actually the missing passenger, traveling under an assumed identity. |
+| 3 | Laura | War of the Roses. | A previously unknown child heir. |
 
 How we read them so far:
 
@@ -25,6 +26,8 @@ How we read them so far:
 - **The chair is moving:** by itself, while the lift is stopped and nobody is looking. Captions must never say so.
 - **The Titanic sank in 1912:** the liner sails in December of that year, and everyone aboard remembers it. It is why every soul has a numbered place in a boat.
 - **The missing passenger is the purser:** the puzzle asks for the last passenger's hour, cabin, place and boat, never who they are. Captions must never connect them with the purser.
+- **War of the Roses:** in the castle it never ended. Red and white each hold half, behind barred doors, and nobody has told them it is over. The battles, their winners and their weather are the real ones.
+- **The unknown child heir:** a child of both roses, hidden in a room neither side knows about. Captions and room names must never say child, heir, prince or princess. The purser came to fetch them: that is our reading, and also never said.
 
 ## Turn 1: Will, the clearing (`clearing.js`)
 
@@ -79,7 +82,38 @@ In Kathryn's words:
 - Will's chair: the lift's cable crosses the bow, and the red chair is farther along it the more you have read. Seen from the windows and the foredeck view. Nothing mentions it.
 
 **Loose ends.**
-- `liner/aboard`: boat 11 lowers itself to the ice. One line of footprints goes on towards a light. Laura's to fill. Link it in `dream.js` to that room's first viewpoint; it needs a way back, to `liner/boat`.
-- After Laura's turn, start play in the new room, with `liner: {open: true}` added to `state`, and move `end` on.
+- `liner/aboard`: boat 11 lowers itself to the ice. One line of footprints goes on towards a light. The light leads to Laura's `castle/gate` (by `liner/ashore`); the way back, `castle/back`, leads to `liner/boat`.
 - Why did the ship turn north? Where are the captain and the other nine?
 - Who is ringing from cabin 5, if they have already left?
+
+## Turn 3: Laura, the castle (`castle.js`)
+
+In Laura's words: *A castle* (scene), *secret passage ways* (puzzle), *war of the roses* (public fact), *a previously unknown child heir* (secret).
+
+**What's there.** The light is a lantern at a castle gate. The hall is shared by a red side and a white side, whose doors are both barred. The only ways that work are hidden: hall, inside the wall, white chamber, over the hall, red chamber, turret, and last a small room between the two sides, with a door out at the back. Each place is a zone in one scene; `ZONES` in `castle.js` gives each its light.
+
+**Solution.** Each hidden way gives itself away by a different sign.
+1. **Hall:** the footprints walk into the tapestry. Pull it aside.
+2. **White chamber:** of four candles, one leans in a draught (third from the left). Pull its bracket and the panel sinks.
+3. **Red chamber:** roll back the crooked rug. The floor is scraped in front of the right-hand cupboard, which swings out. It cannot while the rug is in the way.
+4. **Turret:** a stone rose with five petals, each with a picture. Colour each by who won that battle: moon red, hawthorn white, snow white, holly red, rain white. Each side's account of the war hangs in its chamber, and neither covers all five. White's has hawthorn, snow and moon; red's has holly, moon and rain. Both have a St Albans, because there were two.
+
+The petals, both accounts and the lock are drawn from `PETALS` at the top of `castle.js`.
+
+**How the secret shows.**
+- In the tapestry a red bough and a white one meet low down, and the stitches there have been pulled out.
+- Small footprints come out from the tapestry to meet the big ones, and go back with them, all the way through.
+- A third, small seat is hidden behind the two high seats. It can only be seen from the slit above the hall.
+- Notches cut beside the low door, each a little higher than the last.
+- The bud in the middle of the rose is red and white.
+- The small room: a short bed with a red and white quilt, a wooden horse, a low table, two cups, a red and a white rose in one cup.
+
+**Older secrets.**
+- The ticket on the low table is in the purser's violet ink: passage for two, boat 11, no names.
+- The red chair passes both chamber windows, farther along each time something is done, and hangs over the trees at the back. Nothing mentions it.
+
+**Loose ends.**
+- `castle/postern`, the back of the castle: big and small footprints go down side by side between the fir trees, under the lift's cable. Brennen's to fill. Add a way on (a `tap` or an edge) to a name linked in `dream.js`, as `liner/aboard` does with `ashore`, and a way back to `castle/postern`.
+- After Brennen's turn, start play in the new room and move `end` on. In `state`, a finished castle is `castle: {tapestry: true, sconce: true, rug: true, press: true, open: true, petals: [1, 2, 2, 1, 2], read: {white: true, red: true}}`.
+- They set off with a ticket for boat 11, but went out by the other door. Why?
+- Where are the two armies? The coats, helmets and beds are all there, and nobody is in them.
