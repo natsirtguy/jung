@@ -28,6 +28,13 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #notes-text::placeholder{color:var(--ink);opacity:.5;font-style:italic}
 #notes:focus-within{border-color:var(--ink)}
 #notes-close{flex:none;align-self:flex-start;width:44px;height:44px;font-size:26px;line-height:1;padding:0}
+/* Sits above the caption and clear of the screen's edges, so the way back stays open. */
+#end{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);width:min(300px,calc(100vw - 100px));padding:18px 18px 12px;text-align:center;border:1px solid #f3e6cf55;border-radius:6px;background:#0b1014e6;box-shadow:0 6px 30px #000a;animation:appear 1.2s}
+#end[hidden]{display:none}
+#end h2{margin:0;font-weight:500;font-size:25px;line-height:1.15;text-wrap:balance}
+#end p{margin:.5em 0 .7em;font-size:20px;line-height:1.3;text-wrap:pretty}
+#end-close{border:1px solid #f3e6cf88;padding:4px 18px;font-size:19px}
+@keyframes appear{from{opacity:0}}
 #sound{right:10px}#sound[aria-pressed=false]{opacity:.35;text-decoration:line-through}
 #title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 9vh;text-align:center;background:linear-gradient(#0000 45%,#050709d9);transition:opacity 1.6s}
 #title.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity 1.6s,visibility 0s 1.6s}

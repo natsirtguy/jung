@@ -9,8 +9,9 @@ const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced
 const val = x => typeof x === 'function' ? x() : x;
 const EDGES = {left: 'Turn left', right: 'Turn right', up: 'Look up', down: 'Look down or step back'};
 
-/** `state` is how things stand at `start`, by room. With ?at= in the address, everything is untouched instead. */
-export function play({rooms, start, theme, links = {}, state = {}}) {
+/** `state` is how things stand at `start`, by room. With ?at= in the address, everything is untouched instead.
+ *  `end` is {at, next}: the newest room's loose end, where a card says the Dream stops for now, and who has the next turn. */
+export function play({rooms, start, theme, links = {}, state = {}, end}) {
   for (const k of ['font', 'ink', 'night']) document.documentElement.style.setProperty('--' + k, theme[k]);
   const at = new URLSearchParams(location.search).get('at'); if (rooms[at?.split('/')[0]]) { start = at; state = {}; }
   const renderer = new THREE.WebGLRenderer({canvas: $('view'), powerPreference: 'high-performance', preserveDrawingBuffer: true});
@@ -59,8 +60,12 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
   function go(to) {
     const g = $('ghost'), src = renderer.domElement; g.width = src.width; g.height = src.height; g.getContext('2d').drawImage(src, 0, 0); // dissolve, as Myst did
     g.style.transition = 'none'; g.style.opacity = 1; requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transition = `opacity ${calm ? .15 : .9}s ease`; g.style.opacity = 0; }));
-    arrive(where(to, here().name)); const h = here(); say(val(h.view.line)); sound.hiss(.12, .18, 240);
+    arrive(where(to, here().name)); const h = here(); say(val(h.view.line)); sound.hiss(.12, .18, 240); ending();
   }
+  /** At the Dream's loose end, once the caption has had a moment, say that the room is done and whose turn is next. */
+  let endTimer; function ending() { clearTimeout(endTimer); $('end').hidden = true; if (!end || S.at !== end.at) return;
+    endTimer = setTimeout(() => { $('end').hidden = false; $('end-line').textContent = end.next ? `The next turn is ${end.next}’s. What lies beyond here is theirs to dream.` : 'Nobody has dreamed any further.'; }, 3500); }
+  $('end-close').onclick = () => { $('end').hidden = true; };
   function arrive(id) { S.at = id; const h = here(); h.room.update(0, time.value, h.v);
     // An open doorway shows the room it leads to.
     for (const p of h.room.peeks ?? []) { const id = where(p.to, h.name); if (p.done || !val(p.when ?? true) || id.startsWith(h.name + '/')) continue;
@@ -174,5 +179,5 @@ export function play({rooms, start, theme, links = {}, state = {}}) {
   function boot(d) { if (d?.started && d.state && rooms[d.at?.split('/')[0]]) { Object.assign(saved, d.state); S.at = d.at; begin(); }
     arrive(S.at); size(); addEventListener('resize', size); paint(0); $('enter').disabled = false; $('enter').textContent = 'Enter the Dream'; requestAnimationFrame(frame); }
   hotReload?.ready ? hotReload.ready(boot) : boot(hotReload?.data);
-  return {S, go, paint, room, cam, time, here, hit, spot, links}; // handles for the tools
+  return {S, go, paint, room, cam, time, here, hit, spot, links, end}; // handles for the tools
 }

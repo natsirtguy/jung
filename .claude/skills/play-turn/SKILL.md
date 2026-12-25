@@ -30,6 +30,7 @@ dreams/<name>/
 
 1. Read `dream.md`, then whichever rooms this turn touches. For a new Dream, make the folder and settle the shared style first.
 2. Build it, following the `build-dream` skill. The page should open where the previous turn ended; [engine.md](../build-dream/engine.md) shows how.
+   Set `end` in `dream.js` to this turn's loose end and the next player's name, so that finishing the room says whose turn it is. If the GM hasn't said who is next, work it out from the turn order in `dream.md`, or ask.
 3. Add the turn to `dream.md`: who played (a first name or nickname, since this is public), their four answers in their own words, what you built, how the secret shows, and any loose ends.
 4. Test it and commit directly, without a pull request. Push to `main`, unless the session has been told to use another branch.
 5. Pushing to `main` publishes the Dream at `https://natsirtguy.github.io/jung/dreams/<name>/play/` within a few minutes. Check that the "pages build and deployment" run for your commit succeeded.

@@ -35,6 +35,14 @@ start: 'attic/hatch', state: {attic: {open: true}},
 
 If that viewpoint is a loose end that now links to a new room, play begins in the new room. Adding `?at=attic/entry` to the address ignores `state` and starts there with everything untouched. That is how to play a Dream from the beginning, and how the room tests run.
 
+Every turn, also set `end` to the new room's loose end and the player whose turn comes next:
+
+```js
+end: {at: 'pier/fog', next: 'Sam'},
+```
+
+A few seconds after arriving there, the player sees a card saying they've finished the newest room and whose turn is next. The room test checks it. Leave `next` out if nobody follows. `at` must be a viewpoint reached only once the room's puzzle is solved, and it must move on each turn: once a loose end links to a new room, nobody arrives there any more.
+
 ## A room
 
 A room is a function that receives `game` (`renderer`, `sound`, `say`, `go`, `snapshot`, `state`, and `calm`, which is true if the player prefers reduced motion) and returns:

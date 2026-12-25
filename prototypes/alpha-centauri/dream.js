@@ -12,4 +12,5 @@ window.dream = play({
     'deck/dark': 'kitchen/entry',
     'kitchen/back': 'deck/entry',
   },
+  end: {at: 'kitchen/rain'}, // a sample, so there is no next player
 });

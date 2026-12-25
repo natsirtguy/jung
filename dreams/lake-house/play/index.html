@@ -20,6 +20,11 @@
 <nav id="things" aria-label="Things you can touch"></nav>
 <button id="hint" class="corner" aria-label="Hint" title="Hint" hidden>?</button>
 <button id="notes-open" class="corner" aria-label="Your notes" title="Your notes" aria-expanded="false" aria-controls="notes" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500l3 3L9 18zM14.500 6.500l3 3"/></svg></button>
+<section id="end" role="status" hidden>
+  <h2>You’ve finished the newest room</h2>
+  <p id="end-line"></p>
+  <button id="end-close">Keep looking around</button>
+</section>
 <section id="notes" aria-label="Your notes" hidden>
   <textarea id="notes-text" aria-label="Your notes" placeholder="Anything worth remembering" spellcheck="false"></textarea>
   <button id="notes-close" aria-label="Close notes" title="Close notes">×</button>
