@@ -28,7 +28,7 @@ export function parlour(game, hot, state) {
   // ---------- what the room turns out to be ----------
   const hall = opera(scene, game, set), small = {at: [0, 1.5, 2.3], look: [0, .98, -.2]}, great = {at: [0, 1.35, 3.5], look: [0, 2.5, -.6]}, cam = {at: [...small.at], look: [...small.look]}; let now = -1, tune = 0, bar = 0;
   const span = {low: [48, 60], keys: [60, 72], high: [72, 84]};
-  return {scene, cam, exposure: 1.05, through: {at: [0, 1.5, 3.4], look: [0, 1.45, -.5], fov: 50},
+  return {scene, cam, get settled() { return now > 7; }, /** Without the piano, for doorways that should not have one. */ bare(on) { P.visible = !on; }, exposure: 1.05, through: {at: [0, 1.5, 3.4], look: [0, 1.45, -.5], fov: 50},
     range: k => Array.from({length: 13}, (_, i) => 'n' + (span[k][0] + i)),
     play(k) { keys[k].down = 1; strike(game.sound, +k.slice(1)); },
     update(dt, t, view) {

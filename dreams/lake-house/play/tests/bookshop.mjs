@@ -1,4 +1,4 @@
-import {letters, orders, rows, seats} from '../pages.js';
+import {letters, orders, rows, seats, books} from '../pages.js';
 export const start = 'entry', goal = 'home', steps = 120;
 export async function check({page, state, click, assert, go}) {
   const now = async () => (await state()).state.bookshop, wait = s => page.evaluate(s => { for (let i = 0; i < s * 10; i++) step(.1); }, s), all = async s => { for (const c of s) await click(c); };
@@ -24,4 +24,11 @@ export async function check({page, state, click, assert, go}) {
   // with an answer found, the sign or the bell shuts everything and the other order can be tried; what was found stays found
   await click('down'); await click('down'); s = await state(); assert.equal(s.at, 'bookshop/doors'); assert.equal(s.state.bookshop.behind, 'other'); await click('sign'); s = await now(); assert.deepEqual([s.order, s.behind, s.home, s.other], ['', null, true, true]);
   await all(orders.home); assert.equal((await now()).behind, 'home'); await click('bell'); await all(orders.other); assert.equal((await now()).behind, 'other');
+  // left alone, the player is taken through to the piano once, and coming back stays back; anyone who walks off is not dragged
+  await wait(4); assert.equal((await state()).at, 'bookshop/doors'); await wait(7); assert.equal((await state()).at, 'bookshop/piano'); await click('down'); await wait(12); assert.equal((await state()).at, 'bookshop/doors');
+  await click('bell'); await all(orders.other); await click('right'); await wait(12); assert.equal((await state()).at, 'bookshop/shelf');
+  // the caption keeps quiet about the hall until it is there
+  await click('left'); await click('T'); assert(/opera/.test(await page.evaluate(() => dream.here().view.line()))); await page.evaluate(() => { dream.S.state.bookshop.grand = false; dream.go('bookshop/piano'); }); assert(!/opera/.test(await page.evaluate(() => dream.here().view.line())));
+  // every book without a code is three lines long
+  for (const b of books) assert(b.rows || b.key === 'queue' || b.haiku.length === 3, b.key);
 }

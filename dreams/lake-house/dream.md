@@ -147,13 +147,13 @@ The record bears 1962 out: it is the last of the four crossed-out sightings on t
 | Order | Book | Code | Leads to |
 |---|---|---|---|
 | RUSTIC HOME | *Winter Stockings* | Morse, as a ten-row knitting pattern: k is a dot, p a dash, one row a letter | the house, 1962 |
-| OTHER MUSIC | *An Alphabet of Customers* | A = 1: 15 20 8 5 18, 13 21 19 9 3 | the piano |
+| OTHER MUSIC | *The Usual Customers* | A = 1: 15 20 8 5 18, 13 21 19 9 3 | the piano |
 
 - Every door opens when tapped, on to a brick wall. Cards under the gallery show the order so far. After ten in a wrong order they all shut, with no word on how many were right, so guessing does not pay.
 - Tapping an open door shuts it. The bell shuts them all, also after a solution, to try the other order.
-- Gestures toward Morse: *My Father at Table* (a night watch at the coast, a tapping spoon, a mother who was reading it), and the foot of the pattern ("Knits small, purls long, and a good gap after each row").
+- Gestures toward Morse: *My Father at Table* (a tapping spoon, a mother who reads it), and the foot of the pattern ("Knits small, purls long, and a good gap after each row").
 - Nothing in the room, hints included, names Morse. The hints get plainer each time: ten rows for ten doors; the father's book; read a row aloud; k is an E and p is a T; then door by door.
-- The other books recall earlier turns: the wheels, the courses, the chart of the lost house. *Logic for Guests* explains that it is the order that counts.
+- The other books recall earlier turns: the wheels, the courses, the chart of the lost house. *Logic for Guests* explains that it is the order that counts. All five are haiku (see the second revision).
 
 **Revision:** "make the piano reveal grander - like a big secret has been unlocked. Change the music when the secret has been unlocked and make the visuals equally surprising. Make the player able to reset the doors once they have gotten one of the answers so that they could attempt to get the other correct answer"
 
@@ -162,11 +162,17 @@ The record bears 1962 out: it is the last of the four crossed-out sightings on t
 - Music (`play/waltz.js`): from then on a piano waltz replaces the shop's slow chords. It drops to soft strings while the player is at the keys. With reduced motion, the notes, falling sheets and moving scenery are left out.
 - Reset: the bell could already do this, but nothing said so clearly. Once an answer is found the sign on the gallery reads "Ring the bell to shut them", the bell is larger and rings by itself when the player comes back, and tapping either one shuts all ten. The caption and closing card say so too. What has been found stays found.
 
+**Second revision:** "Make it less obvious that the cypher is just A is 1 and B is 2 and Z is 26. All books besides the books that have coded messages in them should be written as a haiku poem. After the reveal of the doors opening for the piano room, I see the musical notes flying out, and then we should automatically zoom in behind one door to reveal a piano"
+
+- The number book was *An Alphabet of Customers* and explained its own count. It is now *The Usual Customers*: twenty-six people, "the same ones as ever, in the same order as ever", each with a number. Its first hints are vaguer too; the later ones still get a stuck player through.
+- The other five books are one haiku each, 5-7-5, still about the earlier turns, the spoon, or the order of the doors.
+- After the notes fly out, the view moves by itself down to door T, where the piano stands, and through it, and the wallpaper then goes up as before. The picture in that doorway is framed to match the room beyond, so the join does not show. Walking off or ringing the bell stops it. With reduced motion it is a fade.
+
 **The second solution:** by the player's wish, the game says that there is one, but not what it leads to. It is said on the closing card at the house, in the caption and hints at the doors, and, if the piano is found first, in the letter on the piano. Afterwards hints lead on to the order not yet found.
 
 **How the secret shows before then:** now and then, very quietly, a single piano note sounds somewhere in the shop, until the piano is found.
 
-**Older secrets:** the shop's clock runs backwards for ten seconds or so each minute; one cup is too hot and the other has been cold for years. The chalkboard's writing is too level, *Logic for Guests* says "This is not an opinion", and a small green lamp on the coffee machine goes out and comes back. The Horse "fidgets".
+**Older secrets:** the shop's clock runs backwards for ten seconds or so each minute; one cup is too hot and the other has been cold for years. The chalkboard's writing is too level, as is the type in *Logic for Guests*, and a small green lamp on the coffee machine goes out and comes back. In a haiku, the Horse "has moved in the night".
 
 **Loose ends:**
 
