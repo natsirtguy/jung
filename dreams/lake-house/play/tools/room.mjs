@@ -1,7 +1,7 @@
 // Tests one room and the ways in and out of it. It starts inside the room; it never plays the rest of the Dream.
 //   node tools/room.mjs kitchen
 // Reads tests/ROOM.mjs: `start` and `goal` viewpoints, and optionally `steps` (how many hints it may take, 80 unless given), `visits` (parts of its state that change every time the player comes in) and `check(t)` for things only that room knows.
-import assert from 'assert'; import {open} from './stage.mjs';
+import assert from 'assert'; import fs from 'fs'; import {open} from './stage.mjs';
 const name = process.argv[2], spec = await import(`../tests/${name}.mjs`);
 const {page, errors, close} = await open(`${name}/${spec.start}`);
 // Clicking about advances the room without drawing it, because software drawing is slow. Each viewpoint is drawn once, below.
@@ -25,6 +25,19 @@ try { await page.locator('#enter').click(); await page.waitForTimeout(1800);
       for (const b of [boxes.hint, boxes['notes-open'], boxes.sound, {left: width / 2 - 22, right: width / 2 + 22}]) assert(o.right <= b.left || o.left >= b.right, `the rooms button overlaps something at ${width} by ${height}`); await page.locator('#notes-open').tap(); assert(await page.locator('#rooms').isHidden()); await menu(); assert(await page.locator('#notes').isHidden()); await page.locator('#rooms-close').tap(); }
     await page.setViewportSize(screen); }
 
+  // The facts: every turn's public fact, in turn order with its player, all readable from the start. dream.md, if there is one, must have the same turns and the same words.
+  { const facts = await page.evaluate(() => dream.facts), button = page.locator('#facts-open'), box = page.locator('#facts'), record = new URL('../../dream.md', import.meta.url), was = (await state()).at, screen = page.viewportSize();
+    if (fs.existsSync(record)) { const text = fs.readFileSync(record, 'utf8'); assert.deepEqual(facts.map(f => f.by), [...text.matchAll(/^## Turn \d+: ([^,\n]+)/gm)].map(m => m[1].trim()), '`facts` in dream.js must have one fact for each turn in dream.md'); for (const {fact} of facts) assert(fact && text.includes(fact), `not word for word in dream.md: ${fact}`); }
+    if (!facts.length) assert(await button.isHidden(), 'with no facts there is no button');
+    else { assert.equal(await button.textContent(), 'Facts'); await button.focus(); await page.keyboard.press('Enter'); assert.deepEqual(await page.locator('#facts-list li').evaluateAll(l => l.map(li => [...li.children].map(c => c.textContent))), facts.map((f, i) => [f.fact, `Turn ${i + 1}, ${f.by}`]));
+      for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) await page.keyboard.press(k); assert.equal((await state()).at, was); await page.keyboard.press('Escape'); assert(await box.isHidden()); assert.equal(await page.evaluate(() => document.activeElement.id), 'facts-open');
+      await button.tap(); await page.touchscreen.tap(screen.width / 2, screen.height * .8); assert(await box.isHidden(), 'a tap outside closes the facts'); assert.equal((await state()).at, was, 'and does nothing else');
+      for (const [width, height] of [[390, 844], [360, 560], [320, 568]]) { await page.setViewportSize({width, height}); await button.tap(); const at = await page.evaluate(() => Object.fromEntries(['facts', 'facts-open', 'hint', 'notes-open', 'rooms-open', 'sound'].map(k => { const {left, right, top, bottom} = document.getElementById(k).getBoundingClientRect(); return [k, {left, right, top, bottom}]; }))), f = at.facts, o = at['facts-open'];
+        assert(f.left >= 0 && f.right <= width && f.bottom <= height - 150, `the facts do not fit ${width} by ${height}`); assert(o.right - o.left >= 40 && o.bottom - o.top >= 40); for (const b of [at.hint, at['notes-open'], at['rooms-open'], at.sound, {left: width / 2 - 22, right: width / 2 + 22}]) assert(o.right <= b.left || o.left >= b.right, `the facts button overlaps something at ${width} by ${height}`);
+        assert(await box.evaluate(b => { b.scrollTop = 1e6; return b.scrollWidth <= b.clientWidth && b.querySelector('li:last-child').getBoundingClientRect().bottom <= b.getBoundingClientRect().bottom; }), 'the last fact can be scrolled to');
+        await page.locator('#rooms-open').tap(); assert(await box.isHidden()); await button.tap(); assert(await page.locator('#rooms').isHidden()); await page.locator('#notes-open').tap(); assert(await box.isHidden()); await button.tap(); assert(await page.locator('#notes').isHidden()); await page.locator('#facts-close').tap(); assert(await box.isHidden()); }
+      await page.setViewportSize(screen); } }
+
   // Every viewpoint: ways lead somewhere real, can be clicked, and there is a hint.
   // An object may be out of frame on some screens if an edge goes to the same place.
   const fresh = (await state()).state[name], reset = () => page.evaluate(([name, was]) => Object.assign(dream.S.state[name], structuredClone(was)), [name, fresh]);
@@ -32,6 +45,7 @@ try { await page.locator('#enter').click(); await page.waitForTimeout(1800);
     const real = id => { const full = id.includes('/') ? id : name + '/' + id, [r, v] = (dream.links[full] ?? full).split('/'); try { return !!dream.room(r).views[v]; } catch { return false; } };
     for (const [k, v] of Object.entries(views)) { dream.go(name + '/' + k); if (dream.S.at !== name + '/' + k) continue; draw ? dream.paint(0) : step(0);
       for (const [way, to] of [...Object.entries(val(v.edges) ?? {}), ...Object.entries(val(v.tap) ?? {})]) { if (typeof to === 'string' && !real(to)) bad.push(`${k}: ${way} leads to ${to}, which does not exist`); if (!dream.spot(way) && !(way in (val(v.tap) ?? {}) && typeof to === 'string' && Object.values(val(v.edges) ?? {}).includes(to))) bad.push(`${k}: ${way} cannot be clicked`); }
+      for (const key of Object.keys(val(v.tap) ?? {})) { let seen = false, free = false; for (let y = 4; y < innerHeight && !free; y += 8) for (let x = 4; x < innerWidth && !free; x += 8) if (dream.hit(x, y) === key) { seen = true; free = !document.elementFromPoint(x, y)?.closest('.corner'); } if (seen && !free) bad.push(`${k}: ${key} is hidden behind the buttons at the top`); }
       for (const e of Object.keys(val(v.edges) ?? {})) { let free = 0; for (let i = .5; i < 10; i++) { const f = i / 10, d = 25; if (dream.hit(...{left: [d, innerHeight * f], right: [innerWidth - d, innerHeight * f], up: [innerWidth * f, d], down: [innerWidth * f, innerHeight - d]}[e]) === e) free++; } if (free < 5) bad.push(`${k}: things cover most of the ${e} edge`); }
       const hint = typeof v.hint === 'function' ? v.hint(0) : v.hint; if (!hint?.line) bad.push(`${k}: no hint`); }
     for (const [a, b] of Object.entries(dream.links)) if ((a + b).includes(name + '/') && !real(b)) bad.push(`link ${a} leads to ${b}, which does not exist`);

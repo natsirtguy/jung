@@ -19,6 +19,7 @@
 <nav id="edges" aria-label="Turn or look"></nav>
 <nav id="things" aria-label="Things you can touch"></nav>
 <div id="rooms-shade" hidden></div>
+<div id="facts-shade" hidden></div>
 <button id="hint" class="corner" aria-label="Hint" title="Hint" hidden>?</button>
 <button id="notes-open" class="corner" aria-label="Your notes" title="Your notes" aria-expanded="false" aria-controls="notes" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500l3 3L9 18zM14.500 6.500l3 3"/></svg></button>
 <button id="rooms-open" class="corner" aria-label="Rooms" title="Rooms" aria-expanded="false" aria-controls="rooms" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 20.500V9a5.500 5.500 0 0 1 11 0v11.500M3.500 20.500h17M14.200 13v1.500"/></svg></button>
@@ -33,6 +34,12 @@
     <button id="rooms-no" aria-describedby="rooms-warn">Cancel</button>
   </div>
 </nav>
+<button id="facts-open" class="corner" title="The facts so far" aria-expanded="false" aria-controls="facts" hidden>Facts</button>
+<section id="facts" aria-label="The facts so far" tabindex="-1" hidden>
+  <h2>The facts so far</h2>
+  <button id="facts-close" aria-label="Close facts" title="Close facts">×</button>
+  <ol id="facts-list"></ol>
+</section>
 <section id="end" role="status" hidden>
   <h2>You’ve finished the newest room</h2>
   <p id="end-line"></p>

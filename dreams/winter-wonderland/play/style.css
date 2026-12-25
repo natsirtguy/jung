@@ -19,10 +19,12 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @keyframes glimmer{20%,60%{opacity:1}40%{opacity:.35}}
 .corner{position:fixed;top:10px;width:44px;height:44px;font-size:24px;line-height:1;text-shadow:0 0 8px #000,0 1px 2px #000;opacity:.7;transition:opacity .3s}
 .corner:hover{opacity:1}
+#sound{right:10px}
 #hint{left:10px;border:1px solid #f3e6cf66;border-radius:50%;background:#05070955}
 #notes-open,#rooms-open{left:60px;padding:0;border:1px solid #f3e6cf66;border-radius:50%;background:#05070955}
 #rooms-open{left:110px}
-@media(max-width:350px){#rooms-open{left:auto;right:60px}} /* clear of the arrow in the middle */
+#facts-open{right:60px;width:66px;padding:0;border:1px solid #f3e6cf66;border-radius:22px;background:#05070955;font-size:20px;opacity:.85}
+@media(max-width:350px){.corner{width:40px;min-width:40px}#hint{left:4px}#notes-open{left:49px}#rooms-open{left:94px}#sound{right:4px}#facts-open{right:49px}} /* clear of the arrow in the middle */
 #notes-open svg,#rooms-open svg{display:block;width:22px;height:22px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 #notes{position:fixed;top:62px;left:10px;width:min(360px,calc(100vw - 20px));height:min(38vh,340px);display:flex;border:1px solid #f3e6cf55;border-radius:6px;background:#0b1014e6;box-shadow:0 6px 30px #000a}
 #notes[hidden]{display:none}
@@ -30,13 +32,14 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #notes-text::placeholder{color:var(--ink);opacity:.5;font-style:italic}
 #notes:focus-within{border-color:var(--ink)}
 #notes-close{flex:none;align-self:flex-start;width:44px;height:44px;font-size:26px;line-height:1;padding:0}
-/* The menu stops short of the caption. The end card waits until it is closed. */
-#rooms-shade{position:fixed;inset:0}
-#rooms{position:fixed;top:62px;left:10px;width:min(320px,calc(100vw - 20px));max-height:calc(100vh - 222px);max-height:calc(100dvh - 222px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #f3e6cf55;border-radius:6px;background:#0b1014f2;box-shadow:0 6px 30px #000a}
-#rooms[hidden],#rooms [hidden],#rooms-shade[hidden]{display:none}
-#rooms:not([hidden])~#end{visibility:hidden}
-#rooms h2{float:left;margin:0;padding:10px 16px 0;font-weight:500;font-size:20px;line-height:1.2;opacity:.75}
-#rooms-close{display:block;margin-left:auto;width:44px;height:44px;font-size:26px;line-height:1;padding:0}
+/* The menu and the facts stop short of the caption. The end card waits until they are closed. */
+#rooms-shade,#facts-shade{position:fixed;inset:0}
+#rooms,#facts{position:fixed;top:62px;left:10px;width:min(320px,calc(100vw - 20px));max-height:calc(100vh - 222px);max-height:calc(100dvh - 222px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #f3e6cf55;border-radius:6px;background:#0b1014f2;box-shadow:0 6px 30px #000a}
+#facts{left:auto;right:10px;outline-offset:-3px}
+#rooms[hidden],#rooms [hidden],#rooms-shade[hidden],#facts[hidden],#facts-shade[hidden]{display:none}
+#rooms:not([hidden])~#end,#facts:not([hidden])~#end{visibility:hidden}
+#rooms h2,#facts h2{float:left;margin:0;padding:10px 16px 0;font-weight:500;font-size:20px;line-height:1.2;opacity:.75}
+#rooms-close,#facts-close{display:block;margin-left:auto;width:44px;height:44px;font-size:26px;line-height:1;padding:0}
 #rooms-list{clear:both;list-style:none;margin:0;padding:0}
 #rooms-list button{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 12px;width:100%;padding:7px 16px;text-align:left;line-height:1.2}
 #rooms-list b{font-weight:500;font-size:21px}#rooms-list span{grid-row:2;font-size:17px;opacity:.75}#rooms-list i{font-size:16px;opacity:.85}
@@ -45,8 +48,11 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #rooms-ask{margin-top:6px;padding:12px 16px 14px;border-top:1px solid #f3e6cf33}
 #rooms-ask p{margin:0 0 10px;font-size:18px;line-height:1.3;text-wrap:pretty}
 #rooms-ask button{border:1px solid #f3e6cf88;margin-right:8px;padding:4px 16px;font-size:18px}
-#rooms button:focus-visible{outline-offset:-3px}
-@media(hover:hover){#rooms button:hover{background:#f3e6cf26}}
+#facts-list{clear:both;list-style:none;margin:0;padding:0 16px 6px}
+#facts-list li{padding:9px 0 10px;border-top:1px solid #f3e6cf33}
+#facts-list p{margin:0;font-size:21px;line-height:1.25;overflow-wrap:break-word;text-wrap:pretty}#facts-list span{font-size:17px;opacity:.75}
+#rooms button:focus-visible,#facts button:focus-visible{outline-offset:-3px}
+@media(hover:hover){#rooms button:hover,#facts button:hover{background:#f3e6cf26}}
 /* Sits above the caption and clear of the screen's edges, so the way back stays open. */
 #end{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);width:min(300px,calc(100vw - 100px));padding:18px 18px 12px;text-align:center;border:1px solid #f3e6cf55;border-radius:6px;background:#0b1014e6;box-shadow:0 6px 30px #000a;animation:appear 1.2s}
 #end[hidden]{display:none}
@@ -54,7 +60,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #end p{margin:.5em 0 .7em;font-size:20px;line-height:1.3;text-wrap:pretty}
 #end-close{border:1px solid #f3e6cf88;padding:4px 18px;font-size:19px}
 @keyframes appear{from{opacity:0}}
-#sound{right:10px}#sound[aria-pressed=false]{opacity:.35;text-decoration:line-through}
+#sound[aria-pressed=false]{opacity:.35;text-decoration:line-through}
 #title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 9vh;text-align:center;background:linear-gradient(#0000 45%,#050709d9);transition:opacity 1.6s}
 #title.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity 1.6s,visibility 0s 1.6s}
 h1{font-weight:400;font-size:clamp(38px,7vw,76px);line-height:1.02;margin:0;text-wrap:balance}

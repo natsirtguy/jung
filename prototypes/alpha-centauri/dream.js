@@ -12,6 +12,7 @@ window.dream = play({
     deck: {name: 'The observation deck', by: 'Claude', entry: 'entry'},
     kitchen: {name: 'The kitchen', by: 'Claude', entry: 'entry'},
   },
+  facts: [], // each turn's public fact, {by, fact}: none here, so there is no Facts button
   links: {
     'deck/dark': 'kitchen/entry',
     'kitchen/back': 'deck/entry',
