@@ -13,14 +13,14 @@ export const books = [
   {key: 'lost', title: ['Lost: One', 'House'], cloth: '#6d2523', head: 'Particulars', haiku: ['The house was not there.', 'We had come at the wrong time.', 'Nineteen sixty-two.']},
   {key: 'sky', title: ['Courses', 'Steered by Ear'], cloth: '#2a3a5a', head: 'Last Page', haiku: ['Right climbs, and left falls.', 'The Horse has moved in the night.', 'Steer by ear, then knock.']},
   {key: 'logic', title: ['Logic for', 'Guests'], cloth: '#2f5560', head: 'Exercise 10', level: true, haiku: ['Ten doors, and ten walls.', 'The doors are not mistaken.', 'The order was wrong.']},
-  {key: 'wool', title: ['Winter', 'Stockings'], cloth: '#94512a', head: 'A Stocking for the Door', rows: true},
+  {key: 'wool', title: ['Winter', 'Stockings'], cloth: '#94512a', head: 'A Stocking for the Door', rows: true, riddle: ['Knit is a hiccup.', 'Purl is the yawn after lunch.', 'Listen: who said what?']},
 ];
 export const bookOf = Object.fromEntries(books.map(b => [b.key, b])), W = 900, H = 1500;
 const paper = (g, w, h) => { g.fillStyle = '#eee4cb'; g.fillRect(0, 0, w, h); }, grain = (u, v) => (.88 + .16 * fbm(u * 6, v * 9)) * (1 - .22 * Math.max(0, 1 - u * 9));
 export const page = b => srgb(canvas(W, H, (g, w, h) => { paper(g, w, h); g.fillStyle = ink; g.textAlign = 'center'; g.font = `italic 68px ${print}`; g.fillText(b.head, w / 2, 150, 780); g.fillRect(w / 2 - 60, 190, 120, 4);
   if (b.rows) { g.font = `italic 47px ${print}`; g.fillText('Ten rows, and no more. It will not', w / 2, 270, 800); g.fillText('look like a stocking. Carry on.', w / 2, 328, 800);
     rows.forEach((r, i) => { const y = 432 + i * 83; g.textAlign = 'right'; g.font = `italic 46px ${print}`; g.fillText(`Row ${i + 1}`, 350, y); g.textAlign = 'left'; g.font = `bold 62px ${print}`; r.forEach((c, j) => g.fillText(c, 440 + j * 84, y)); });
-    g.textAlign = 'center'; g.font = `italic 45px ${print}`; g.fillText('Knits (k) small, purls (p) long, and a', w / 2, 1290, 800); g.fillText('good gap after each row.', w / 2, 1346); }
+    g.textAlign = 'center'; g.font = `italic 45px ${print}`; b.riddle.forEach((l, i) => g.fillText(l, w / 2, 1276 + i * 62, 800)); }
   else if (b.haiku) { g.font = `${b.level ? '' : 'italic '}60px ${print}`; b.haiku.forEach((l, i) => g.fillText(l, w / 2, 590 + i * 125, 790)); g.fillRect(w / 2 - 60, 1010, 120, 4); }
   else { let y = 310; g.textAlign = b.level ? 'left' : 'center'; for (const l of b.body) { if (l.gap) { y += l.gap; continue; } if (l.large) { g.textAlign = 'center'; g.font = `bold 78px ${print}`; g.fillText(l.large, w / 2, y + 14); y += 100; g.textAlign = b.level ? 'left' : 'center'; continue; } g.font = `${b.level ? '' : 'italic '}52px ${print}`; g.fillText(l, b.level ? 84 : w / 2, y, 760); y += 72; } }
 }, grain));

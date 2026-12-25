@@ -151,8 +151,8 @@ The record bears 1962 out: it is the last of the four crossed-out sightings on t
 
 - Every door opens when tapped, on to a brick wall. Cards under the gallery show the order so far. After ten in a wrong order they all shut, with no word on how many were right, so guessing does not pay.
 - Tapping an open door shuts it. The bell shuts them all, also after a solution, to try the other order.
-- Gestures toward Morse: *My Father at Table* (a tapping spoon, a mother who reads it), and the foot of the pattern ("Knits small, purls long, and a good gap after each row").
-- Nothing in the room, hints included, names Morse. The hints get plainer each time: ten rows for ten doors; the father's book; read a row aloud; k is an E and p is a T; then door by door.
+- Gestures toward Morse: *My Father at Table* (a tapping spoon, a mother who reads it), and the riddle at the foot of the pattern (see the fourth revision).
+- Nothing in the room, hints included, names Morse. The hints get plainer each time: ten rows for ten doors; the father's book; try the riddle out; k is an E and p is a T; then door by door.
 - The other books recall earlier turns: the wheels, the courses, the chart of the lost house. *Logic for Guests* explains that it is the order that counts. All five are haiku (see the second revision).
 
 **Revision:** "make the piano reveal grander - like a big secret has been unlocked. Change the music when the secret has been unlocked and make the visuals equally surprising. Make the player able to reset the doors once they have gotten one of the answers so that they could attempt to get the other correct answer"
@@ -172,6 +172,10 @@ The record bears 1962 out: it is the last of the four crossed-out sightings on t
 
 - Once the hall had opened up, the piano's touch area lay under the arrow. The piano now sits higher on the screen, with clear floor below it, and its touch area is smaller.
 - In every room, a tap on a drawn arrow now always means the arrow, whatever is behind it. The arrows at the doors and the bookshelf had the same trouble. The room test checks this on tall and short phones.
+
+**Fourth revision:** "make it less obvious that the answer is Morse code - don't just say that the K is small and P is long - make this a haiku riddle that we could solve to understand that k is small and p is long"
+
+- The foot of the pattern is now: "Knit is a hiccup. / Purl is the yawn after lunch. / Listen: who said what?" A hiccup is short (dot) and a yawn is long (dash). The line about leaving a gap after each row is gone, and the hint that said which stitch was quick now points to the riddle.
 
 **The second solution:** by the player's wish, the game says that there is one, but not what it leads to. It is said on the closing card at the house, in the caption and hints at the doors, and, if the piano is found first, in the letter on the piano. Afterwards hints lead on to the order not yet found.
 
