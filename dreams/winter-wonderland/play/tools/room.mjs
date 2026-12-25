@@ -1,0 +1,38 @@
+// Tests one room and the ways in and out of it. It starts inside the room; it never plays the rest of the Dream.
+//   node tools/room.mjs kitchen
+// Reads tests/ROOM.mjs: `start` and `goal` viewpoints, and optionally `steps` (how many hints it may take, 80 unless given) and `check(t)` for things only that room knows.
+import assert from 'assert'; import {open} from './stage.mjs';
+const name = process.argv[2], spec = await import(`../tests/${name}.mjs`);
+const {page, errors, close} = await open(`${name}/${spec.start}`);
+// Clicking about advances the room without drawing it, because software drawing is slow. Each viewpoint is drawn once, below.
+await page.evaluate(() => { window.step = dt => { const {room, v} = dream.here(); dream.time.value += dt; room.update(dt, dream.time.value, v); room.scene.updateMatrixWorld(); }; });
+const state = () => page.evaluate(() => { step(.1); return JSON.parse(JSON.stringify(dream.S)); });
+/** Click where an object or screen edge is, with a real touch. */
+const click = async key => { const p = await page.evaluate(k => { step(0); return dream.spot(k); }, key); assert(p, `${key} cannot be clicked from ${(await state()).at}`); await page.touchscreen.tap(...p); return state(); };
+try { await page.locator('#enter').click(); await page.waitForTimeout(1800);
+
+  // The notes pad opens here, and typing in it does not move the player.
+  { const was = (await state()).at; await page.locator('#notes-open').click(); await page.keyboard.type('up up'); for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']) await page.keyboard.press(k); assert.equal((await state()).at, was); assert.equal(await page.locator('#notes-text').inputValue(), 'up up'); await page.keyboard.press('Escape'); assert(await page.locator('#notes').isHidden()); }
+
+  // Every viewpoint: ways lead somewhere real, can be clicked, and there is a hint.
+  // An object may be out of frame on some screens if an edge goes to the same place.
+  const fresh = (await state()).state[name], reset = () => page.evaluate(([name, was]) => Object.assign(dream.S.state[name], structuredClone(was)), [name, fresh]);
+  const faults = draw => page.evaluate(([name, draw]) => { const bad = [], val = x => typeof x === 'function' ? x() : x, views = dream.room(name).views;
+    const real = id => { const full = id.includes('/') ? id : name + '/' + id, [r, v] = (dream.links[full] ?? full).split('/'); try { return !!dream.room(r).views[v]; } catch { return false; } };
+    for (const [k, v] of Object.entries(views)) { dream.go(name + '/' + k); if (dream.S.at !== name + '/' + k) continue; draw ? dream.paint(0) : step(0);
+      for (const [way, to] of [...Object.entries(val(v.edges) ?? {}), ...Object.entries(val(v.tap) ?? {})]) { if (typeof to === 'string' && !real(to)) bad.push(`${k}: ${way} leads to ${to}, which does not exist`); if (!dream.spot(way) && !(way in (val(v.tap) ?? {}) && typeof to === 'string' && Object.values(val(v.edges) ?? {}).includes(to))) bad.push(`${k}: ${way} cannot be clicked`); }
+      for (const e of Object.keys(val(v.edges) ?? {})) { let free = 0; for (let i = .5; i < 10; i++) { const f = i / 10, d = 25; if (dream.hit(...{left: [d, innerHeight * f], right: [innerWidth - d, innerHeight * f], up: [innerWidth * f, d], down: [innerWidth * f, innerHeight - d]}[e]) === e) free++; } if (free < 5) bad.push(`${k}: things cover most of the ${e} edge`); }
+      const hint = typeof v.hint === 'function' ? v.hint(0) : v.hint; if (!hint?.line) bad.push(`${k}: no hint`); }
+    for (const [a, b] of Object.entries(dream.links)) if ((a + b).includes(name + '/') && !real(b)) bad.push(`link ${a} leads to ${b}, which does not exist`);
+    return bad; }, [name, draw]); assert.deepEqual(await faults(true), []); await reset();
+
+  // A stuck player who only follows hints gets from start to goal.
+  await page.evaluate(id => dream.go(id), `${name}/${spec.start}`); const goal = await page.evaluate(id => dream.links[id] ?? id, `${name}/${spec.goal}`);
+  if (spec.check) await spec.check({page, state, click, assert, go: v => page.evaluate(id => dream.go(id), `${name}/${v}`)}); await reset();
+  await page.evaluate(id => dream.go(id), `${name}/${spec.start}`);
+  const path = []; let s = await state(); while (s.at !== goal) { assert(path.length < (spec.steps ?? 80), 'hints go round in circles: ' + path.slice(-12).join(' > '));
+    const toward = await page.evaluate(() => { const v = dream.here().view; window.n ??= {}; const k = dream.S.at, i = n[k] = (n[k] ?? -1) + 1; return (typeof v.hint === 'function' ? v.hint(i) : v.hint).toward; }); path.push(`${s.at.split('/')[1]}:${toward ?? 'look'}`); s = toward ? await click(toward) : await state(); }
+  assert.deepEqual(await faults(false), [], 'after the room is finished');
+  await page.locator('#hint').click(); await page.waitForTimeout(700); assert(await page.locator('#line').textContent(), 'the hint button must say something');
+  assert.deepEqual(errors, []); console.log(`ok ${name}: ${path.join(' > ')} > ${s.at}`);
+} catch (e) { console.log(errors.join('\n')); throw e; } finally { await close(); }

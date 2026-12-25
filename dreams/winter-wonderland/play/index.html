@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dream: The Long Snow</title>
+<meta name="claude:search" content="A first-person, Myst-like puzzle game in a snowy forest clearing at dusk, made by a family one room at a time. The player moves between still viewpoints by tapping. Dreamlike, quiet, lit by a lamp and fairy lights. Point-and-click adventure, winter wonderland.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="The scene. Tap things to approach or use them, and the sides to turn."></canvas>
+<canvas id="ghost" aria-hidden="true"></canvas>
+<p id="line" role="status" aria-live="polite"></p>
+<i id="glimmer" aria-hidden="true"></i>
+<nav id="edges" aria-label="Turn or look"></nav>
+<nav id="things" aria-label="Things you can touch"></nav>
+<button id="hint" class="corner" aria-label="Hint" title="Hint" hidden>?</button>
+<button id="notes-open" class="corner" aria-label="Your notes" title="Your notes" aria-expanded="false" aria-controls="notes" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500l3 3L9 18zM14.500 6.500l3 3"/></svg></button>
+<section id="notes" aria-label="Your notes" hidden>
+  <textarea id="notes-text" aria-label="Your notes" placeholder="Anything worth remembering" spellcheck="false"></textarea>
+  <button id="notes-close" aria-label="Close notes" title="Close notes">×</button>
+</section>
+<button id="sound" class="corner" aria-label="Sound" title="Sound" aria-pressed="true" hidden>♪</button>
+<section id="title">
+  <h1>The Long Snow</h1>
+  <p>It was snowing before you got here.</p>
+  <ul id="how"><li>Tap a thing to go closer, and again to use it.</li><li>Tap the edges of the screen to look around.</li><li>Stuck? Tap the <b>?</b> at the top.</li></ul>
+  <button id="enter" disabled>Falling asleep…</button>
+</section>
+<script type="module" src="dream.js"></script>
+</body>
+</html>

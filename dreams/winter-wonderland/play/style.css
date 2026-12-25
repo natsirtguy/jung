@@ -1,0 +1,39 @@
+:root{color-scheme:dark;--ink:#f3e6cf;--night:#050709;--font:Georgia,serif} /* theme.js sets these */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--ink);font:500 20px/1.4 var(--font)}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
+#ghost{pointer-events:none;opacity:0}
+#line{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:min(92vw,34em);margin:0;text-align:center;font-style:italic;font-size:clamp(20px,2.4vw,27px);text-shadow:0 0 12px #000,0 1px 3px #000;opacity:0;transition:opacity 1.2s;pointer-events:none}
+#line.on{opacity:1}
+button{font:inherit;color:var(--ink);background:none;border:0;min-height:44px;min-width:44px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* Edges are decoration and keyboard access. The canvas handles the clicks, so objects can win over edges. */
+#edges button{position:fixed;width:44px;height:44px;padding:4px;opacity:.8;pointer-events:none;transition:opacity .3s;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 6px #000)}
+#edges svg{display:block;width:36px;height:36px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#edges .left{left:4px;top:calc(50% - 22px)}#edges .right{right:4px;top:calc(50% - 22px);rotate:180deg}
+#edges .up{top:4px;left:calc(50% - 22px);rotate:90deg}#edges .down{bottom:2px;left:calc(50% - 22px);rotate:-90deg}
+#edges button.on,#edges button:focus-visible{opacity:1}
+#things button{position:fixed;width:1px;height:1px;min-width:0;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+#glimmer{position:fixed;width:200px;height:200px;margin:-100px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(#ffe2a866,#ffe2a822 40%,#ffe2a800 70%);mix-blend-mode:screen}
+#glimmer.on{animation:glimmer 2.6s ease-in-out}
+@keyframes glimmer{20%,60%{opacity:1}40%{opacity:.35}}
+.corner{position:fixed;top:10px;width:44px;height:44px;font-size:24px;line-height:1;text-shadow:0 0 8px #000,0 1px 2px #000;opacity:.7;transition:opacity .3s}
+.corner:hover{opacity:1}
+#hint{left:10px;border:1px solid #f3e6cf66;border-radius:50%;background:#05070955}
+#notes-open{left:64px;padding:0;border:1px solid #f3e6cf66;border-radius:50%;background:#05070955}
+#notes-open svg{display:block;width:22px;height:22px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#notes{position:fixed;top:62px;left:10px;width:min(360px,calc(100vw - 20px));height:min(38vh,340px);display:flex;border:1px solid #f3e6cf55;border-radius:6px;background:#0b1014e6;box-shadow:0 6px 30px #000a}
+#notes[hidden]{display:none}
+#notes-text{flex:1;min-width:0;margin:0;padding:14px 4px 14px 16px;border:0;outline:0;resize:none;background:none;color:var(--ink);font:inherit;font-size:20px;line-height:1.45;touch-action:pan-y}
+#notes-text::placeholder{color:var(--ink);opacity:.5;font-style:italic}
+#notes:focus-within{border-color:var(--ink)}
+#notes-close{flex:none;align-self:flex-start;width:44px;height:44px;font-size:26px;line-height:1;padding:0}
+#sound{right:10px}#sound[aria-pressed=false]{opacity:.35;text-decoration:line-through}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px 9vh;text-align:center;background:linear-gradient(#0000 45%,#050709d9);transition:opacity 1.6s}
+#title.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity 1.6s,visibility 0s 1.6s}
+h1{font-weight:400;font-size:clamp(38px,7vw,76px);line-height:1.02;margin:0;text-wrap:balance}
+#title p{margin:.5em 0 1.2em;font-style:italic;font-size:22px}
+#enter{border:1px solid #f3e6cf88;padding:8px 30px;font-size:22px;background:#05070966}
+#enter:hover:enabled{background:#f3e6cf;color:#111}
+#how{list-style:none;margin:0 0 1.5em;padding:0;font-size:18px;line-height:1.55;opacity:.92;text-shadow:0 0 10px #000,0 1px 3px #000}
+#how b{display:inline-block;width:1.5em;line-height:1.4em;border:1px solid #f3e6cf88;border-radius:50%;font-weight:500}

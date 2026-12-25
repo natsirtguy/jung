@@ -1,0 +1,3 @@
+{"name": "winter-wonderland", "private": true, "type": "module",
+ "scripts": {"check": "node tools/check.mjs", "room": "node tools/room.mjs", "look": "node tools/look.mjs"},
+ "devDependencies": {"three": "0.180.0"}}
