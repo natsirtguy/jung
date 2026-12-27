@@ -130,11 +130,16 @@ In Brennen's words:
 
 **Revised once.** Brennen asked for a desert port, to tie in the boat room; a more synth-ambient song for the city, like Aphex Twin, still in seven with a clear beat; regions that are easier to walk about in and feel lived in; more clues to what to listen and look for; and a way of giving the number that suits each region, with the /4 moved from there into a clue, such as a piece of music or a note in the castle about composition. (The first version had the same sign in all four places: an empty place over a 4, with arrows.)
 
-**Revised again.** Brennen: *Maybe just make more natural routes of travel to the areas of interest, and that should be good.* So paths are worn into the ground and lit, and a small bridge crosses each crack. The trader's counter and the fox were moved out of the way.
+**Revised again.** Brennen: *Maybe just make more natural routes of travel to the areas of interest, and that should be good.* So paths are worn into the ground and lit. The trader's counter and the fox were moved out of the way.
 
-**Getting about.** Whatever can be seen from the middle can be tapped and walked to: table and well, jars and tea, fire and sled, stall and shop, and the way ahead. From beside them, tap again to go up close, or tap the bridge to walk on into the next place. `kRight` leads to the next `Right` clockwise and `kLeft` to the next `Left` the other way, so the view keeps facing the way you walk, all the way round. `down` is always a step back.
+**Revised a third time.** Brennen: *The gameplay directional navigation is pretty messy now. It is hard to know where you are going to end up based on what direction you pick.* So the bridges are gone, and three rules hold everywhere in the room; the room test checks them.
+1. The sides of the screen turn you on the spot, a quarter turn at a time.
+2. Tapping a thing takes you to it, still facing the way you were.
+3. The bottom steps back from it. In the middle it looks down, and the top looks up again.
 
-**What's there.** The footprints lead to a place where four cracks meet: city to the north, a desert port east, castle yard south, wood west. The cracks go up through the sky as well. You stand across the middle from the part you face, and can walk farther into each and look all round from there. Each has an instrument (keys of light, oud, harp, pan pipes), a lamp, and nine of something to count with.
+**Getting about.** There are five places to stand: the middle, and one in each part. From the middle, tap past the instruments to walk into the part you face. There, turn left or right for something to go up to, or right round to face the middle again. The captions say what is to each side. The camera is seen to turn and walk, by `walks` on the room and `glide` in `player.js`; other rooms still dissolve, and so does this one for players who prefer less motion.
+
+**What's there.** The footprints lead to a place where four cracks meet: city to the north, a desert port east, castle yard south, wood west. The cracks go up through the sky as well. You stand in the middle, face each in turn, and can walk into any of them and look all round from there. Each has an instrument (keys of light, oud, harp, pan pipes), a lamp, and nine of something to count with.
 
 **Solution.** Castle 3, desert 4, wood 5, city 7: the top number of each time signature.
 1. Touch an instrument and its song plays, everywhere, until another is touched.
@@ -145,8 +150,8 @@ In Brennen's words:
 
 **The clues.** Each part has one, a little farther in. All show one strong beat and then others fading out, so none gives the count away.
 - Castle, left of the gate: a page on the writing table about setting down a song. The lower number is a 4, everywhere; the upper is a blank to be counted, and the writer lights a candle for each.
-- Desert, on the left, by the jars and crates: a notice to the crews. Lift when the drum is low and the lamp is bright, count until it comes round, move that many beads.
-- Wood, on the right, past the sled: a picture with no words: a dancer, a heavy print and lighter ones, a row of apples.
+- Desert, on the left, where the jetty begins: a notice to the crews. Lift when the drum is low and the lamp is bright, count until it comes round, move that many beads.
+- Wood, on the right, by the cabin's clearing: a picture with no words: a dancer, a heavy print and lighter ones, a row of apples.
 - City, right side of the street: a score lit up in a shop window, with a blank over a 4.
 
 The songs, the lamps and the check all use `beats` in `songs.js`.

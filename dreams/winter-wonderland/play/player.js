@@ -64,10 +64,15 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
   /** Names are 'view' within the current room or 'room/view'. dream.js may link either to somewhere else. */
   const where = (to, from) => { const id = to.includes('/') ? to : from + '/' + to; return links[id] ?? id; };
   const here = () => { const [r, v] = S.at.split('/'); return {name: r, room: room(r), view: room(r).views[v], v}; };
+  /** In a room that `walks`, moves within it are seen as turns and steps, not dissolves, so a player can tell which way they went. */
+  let glide = null, alive = -1e9;
   function go(to) {
+    const was = {name: here().name, at: cam.position.clone(), turn: cam.quaternion.clone(), fov: cam.fov};
     const g = $('ghost'), src = renderer.domElement; g.width = src.width; g.height = src.height; g.getContext('2d').drawImage(src, 0, 0); // dissolve, as Myst did
-    g.style.transition = 'none'; g.style.opacity = 1; requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transition = `opacity ${calm ? .15 : .9}s ease`; g.style.opacity = 0; }));
-    arrive(where(to, here().name)); const h = here(); say(val(h.view.line)); sound.hiss(.12, .18, 240); ending();
+    glide = null; arrive(where(to, here().name)); const h = here(), far = cam.position.distanceTo(was.at);
+    if (h.room.walks && !calm && h.name === was.name && far < 16 && performance.now() - alive < 600) { glide = {...was, t: 0, long: far < .4 ? .65 : Math.min(1.6, .7 + far * .1)}; g.style.transition = 'none'; g.style.opacity = 0; }
+    else { g.style.transition = 'none'; g.style.opacity = 1; requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transition = `opacity ${calm ? .15 : .9}s ease`; g.style.opacity = 0; })); }
+    say(val(h.view.line)); sound.hiss(.12, .18, 240); ending();
   }
   /** At the Dream's loose end, once the caption has had a moment, say that the room is done and whose turn is next. */
   let endTimer; function ending() { clearTimeout(endTimer); $('end').hidden = true; if (!end || S.at !== end.at) return;
@@ -90,13 +95,15 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
     // Close-ups can instead give `tall` and `wide`, the angles that must stay in frame.
     cam.fov = v.tall ? Math.max(v.tall, 2 * Math.atan(Math.tan(v.wide / 2 * rad) / a) / rad) : Math.min(88, 2 * Math.atan(Math.tan(v.fov / 2 * rad) / Math.max(a, .62) * (a < 1 ? 1 : Math.min(1, a / 1.5))) / rad);
     const k = v.sway ?? .09, x = v.look[0] - v.at[0], z = v.look[2] - v.at[2], n = Math.hypot(x, z) || 1;
-    cam.position.set(v.at[0] - z / n * ease.x * k, v.at[1] + ease.y * k * .5, v.at[2] + x / n * ease.x * k); cam.lookAt(...v.look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
+    cam.position.set(v.at[0] - z / n * ease.x * k, v.at[1] + ease.y * k * .5, v.at[2] + x / n * ease.x * k); cam.lookAt(...v.look);
+    if (glide) { const x = Math.min(1, glide.t / glide.long), k = x * x * (3 - 2 * x); cam.position.lerpVectors(glide.at, cam.position.clone(), k); cam.quaternion.slerpQuaternions(glide.turn, cam.quaternion.clone(), k); cam.fov = glide.fov + (cam.fov - glide.fov) * k; }
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
 
   // ---------- input ----------
   const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
   /** What a click at (x, y) means: the name of an object the viewpoint can `tap`, else an edge of the screen, else undefined. */
   function hit(x, y) { pt.set(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2); ray.setFromCamera(pt, cam); const {room, view} = here(); let best;
-    for (const k in val(view.tap) ?? {}) { const h = ray.intersectObject(room.hot[k], true)[0]; if (h && (!best || h.distance < best.d)) best = {d: h.distance, k}; }
+    if (!glide) for (const k in val(view.tap) ?? {}) { const h = ray.intersectObject(room.hot[k], true)[0]; if (h && (!best || h.distance < best.d)) best = {d: h.distance, k}; }
     if (best) return best.k;
     const deep = {left: x / band(innerWidth), right: (innerWidth - x) / band(innerWidth), up: y / band(innerHeight), down: (innerHeight - y) / band(innerHeight)};
     return Object.keys(val(view.edges) ?? {}).filter(e => deep[e] < 1).sort((a, b) => deep[a] - deep[b])[0]; }
@@ -190,7 +197,7 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
     rt.setSize(x, y); mixed.setSize(x, y); fog.setSize(x >> 1, y >> 1); bloom.setSize(x, y); blend.uniforms.p.value.set(2 / x, 2 / y); px.value = ratio * h / 700; place(); }
 
   let prev = 0, slow = 0, settle = 0;
-  function frame(now) { const dt = Math.min(.1, (now - prev) / 1000 || 0); prev = now; time.value += dt; paint(dt);
+  function frame(now) { const dt = Math.min(.1, (now - prev) / 1000 || 0); prev = now; time.value += dt; alive = performance.now(); if (glide && (glide.t += dt) >= glide.long) glide = null; paint(dt);
     // On weak GPUs, trade sharpness for smoothness.
     slow = slow * .95 + dt * .05; settle += dt; if (settle > 4 && slow > .045 && ratio > .7) { ratio *= .8; slow = settle = 0; size(); }
     requestAnimationFrame(frame); }
