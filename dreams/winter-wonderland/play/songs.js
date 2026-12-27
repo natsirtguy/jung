@@ -1,0 +1,39 @@
+// Four songs, one for each part of the crossing. `beats` is how many there are to a bar; the numbers wanted on the signs, and the lights that keep time, all come from it.
+// play(sound, i, at) plays whatever falls on the i-th half-beat, `at` seconds from now.
+const hz = n => 440 * 2 ** ((n - 69) / 12);
+
+const harp = (S, n, v, at, d = 1.5) => { S.note(hz(n), v, d, {type: 'triangle', attack: .004, at}); S.note(hz(n + 12), v * .22, d * .4, {attack: .004, at}); };
+const oud = (S, n, v, at, d = .55) => { S.note(hz(n), v, d, {type: 'triangle', attack: .003, at}); S.note(hz(n), v * .22, d * .35, {type: 'sawtooth', attack: .003, at}); S.note(hz(n + 19), v * .1, .1, {attack: .003, at}); };
+const pipe = (S, n, v, at, d = .7) => { S.note(hz(n), v, d, {attack: .05, at}); S.note(hz(n + 12), v * .13, d * .7, {attack: .07, at}); S.hiss(v * .22, .16, hz(n) * 2, 2.5, at); };
+const synth = (S, n, v, at, d = .2, type = 'sawtooth') => { S.note(hz(n), v, d, {type, attack: .006, at, pan: .3}); S.note(hz(n) * 1.006, v, d, {type, attack: .006, at, pan: -.3}); };
+const thump = (S, f, v, at) => { S.note(f, v, .24, {attack: .004, at}); S.note(f * 1.9, v * .35, .07, {attack: .003, at}); };
+
+const TRIADS = {Dm: [50, 65, 69], C: [48, 64, 67], Am: [45, 60, 64], F: [53, 65, 69], G: [43, 62, 67]};
+const WALTZ = {bars: ['Dm', 'C', 'Dm', 'Am', 'F', 'C', 'G', 'Dm'], tune: [74, 0, 77, 0, 81, 0, 79, 0, 76, 0, 72, 0, 77, 0, 76, 74, 77, 0, 76, 0, 69, 0, 0, 0, 81, 0, 81, 79, 77, 0, 79, 0, 76, 0, 79, 0, 77, 76, 74, 0, 71, 0, 74, 0, 0, 0, 0, 0]};
+const MARKET = [62, 0, 63, 62, 60, 58, 57, 0, 57, 58, 60, 58, 57, 55, 54, 0, 54, 55, 57, 0, 58, 57, 55, 54, 51, 54, 51, 0, 50, 0, 0, 0, 66, 0, 67, 66, 63, 0, 62, 0, 63, 62, 60, 0, 62, 60, 58, 57, 58, 57, 55, 54, 55, 0, 57, 0, 54, 51, 50, 0, 50, 0, 0, 0];
+const WOODS = [76, 0, 0, 74, 71, 0, 69, 0, 71, 0, 74, 0, 71, 0, 67, 0, 69, 0, 0, 0, 71, 0, 0, 69, 67, 0, 64, 0, 67, 0, 69, 0, 67, 0, 64, 0, 0, 0, 0, 0];
+const LINES = {roots: [45, 41, 48, 43], thirds: [3, 4, 4, 4], order: [0, 2, 3, 4, 3, 2, 1, 2, 3, 4, 3, 2, 4, 3]};
+
+export const SONGS = {
+  castle: {beats: 3, bpm: 98, wind: .7, colour: 0xff7a5c, play(S, i, at) { const k = i % 6, [bass, a, b] = TRIADS[WALTZ.bars[Math.floor(i / 6) % 8]], n = WALTZ.tune[i % 48];
+    if (!k) { harp(S, bass, .16, at, 2); harp(S, bass - 12, .1, at, 2); } else if (k === 2 || k === 4) { harp(S, a, .045, at, .7); harp(S, b, .045, at, .7); } if (n) harp(S, n, .085, at); }},
+  desert: {beats: 4, bpm: 104, wind: 1.15, colour: 0xffb23c, play(S, i, at) { const k = i % 8, n = MARKET[i % 64];
+    if (!k) { oud(S, 38, .15, at, 1.6); thump(S, 78, .3, at); } if (k === 4) thump(S, 92, .15, at); if ([1, 3, 6].includes(k)) S.hiss(.07, .05, 2500, 2, at); if (k === 2) S.hiss(.04, .04, 3400, 3, at); if (n) oud(S, n, .1, at); }},
+  forest: {beats: 5, bpm: 80, wind: .32, colour: 0x9dffb4, play(S, i, at) { const k = i % 10, n = WOODS[i % 40];
+    if (!k) { thump(S, 62, .32, at); S.note(hz(40), .07, 3, {type: 'triangle', attack: .1, at}); S.note(hz(52), .05, 3, {attack: .2, at}); } else if (!(k % 2)) { S.note(820, .022, .05, {type: 'triangle', attack: .002, at}); S.hiss(.02, .03, 1700, 4, at); } if (k === 6) S.note(hz(47), .05, 1.6, {attack: .08, at}); if (n) pipe(S, n, .1, at, n && !WOODS[(i + 1) % 40] ? .95 : .5); }},
+  city: {beats: 7, bpm: 126, wind: 2.5, colour: 0x4fe0ff, play(S, i, at) { const k = i % 14, bar = Math.floor(i / 14) % 4, r = LINES.roots[bar], c = [0, LINES.thirds[bar], 7, 12, 12 + LINES.thirds[bar]];
+    if (!k) { thump(S, 55, .34, at); synth(S, r - 12, .05, at, .9); for (const q of c.slice(1, 4)) S.note(hz(r + 12 + q), .014, 2.6, {type: 'sawtooth', attack: .3, at}); } if (k === 4 || k === 8) { thump(S, 62, .13, at); synth(S, r - 12, .022, at, .3); } if (!(k % 2) && k) S.hiss(.03, .04, 7000, 1, at); synth(S, r + 12 + c[LINES.order[k]], k ? .02 : .035, at, .16, 'square'); }},
+};
+
+/** Keeps the time of whichever song is on. beat() is how far through the bar it is; tick(dt, name) moves it along and sounds what is due. */
+export function player(sound) {
+  let name = '', beat = 0, next = 0, heard = null;
+  return {
+    get beat() { return beat; },
+    /** How bright a light should be that keeps time: full on the first beat of the bar, fainter on the rest. */
+    pulse() { const b = SONGS[name]; if (!b) return 0; const k = beat % b.beats, f = k % 1; return (k < 1 ? 1 : .3) * Math.exp(-f * 3.2) * Math.min(1, f * 14); },
+    tick(dt, want) { if (want !== name) { name = want; beat = -.15; next = 0; heard = null; } const g = SONGS[name]; if (!g) return; const rate = g.bpm / 60, on = sound.on, now = on ? sound.now : null;
+      // While there is sound, follow its clock, so that the lights and the notes agree.
+      const d = on && heard !== null ? now - heard : dt; heard = now; beat += d * rate; if (next / 2 < beat - .3) next = Math.ceil(beat * 2);
+      while (next / 2 < beat + .3 * rate) { if (on) g.play(sound, next, Math.max(0, (next / 2 - beat) / rate)); next++; } }};
+}

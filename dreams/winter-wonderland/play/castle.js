@@ -214,7 +214,8 @@ export default function castle(game) {
 
   // ---------- back: past the last door ----------
   { const g = Z.back, H = (x, z) => -.045 * Math.max(0, -z) * smooth(-z, 0, 12) * 2 + .6 * (noise(x * .14, z * .14) - .5) * smooth(Math.hypot(x, z), 3, 12) + smooth(Math.abs(x + z * .1), 7, 26) * 4.5; ground(g, H, 130, 0, -30); const places = []; for (let i = 0; i < 46; i++) { const q = i % 2 ? 1 : -1, z = -9 - 40 * hash(i, 1), x = q * (5.5 + 17 * hash(i, 2)) - z * .02; places.push([x, H(x, z), z, .7 + .8 * hash(i, 3)]); } firs(g, places);
-    steps('big', 'back', [[-.25, .6], [-.3, -3], [.4, -8], [-.4, -14], [-1.8, -22], [-1, -32]], {height: H}); steps('little', 'back', [[.22, .6], [.2, -3], [.95, -8], [.15, -14], [-1.2, -22], [-.4, -32]], {height: H}); }
+    steps('big', 'back', [[-.25, .6], [-.3, -3], [.4, -8], [-.4, -14], [-1.8, -22], [-1, -32]], {height: H}); steps('little', 'back', [[.22, .6], [.2, -3], [.95, -8], [.15, -14], [-1.2, -22], [-.4, -32]], {height: H});
+    hot.path = group(0, 0, 0, 0, g); pad(3.4, 3, .1, -.3, .6, -9, hot.path); }
 
   // ---------- a cable that goes past ----------
   const lift = new THREE.Group(), cable = add(new THREE.CylinderGeometry(.025, .025, 1, 8), std(0x10131c, .5)); scene.add(lift);
@@ -287,7 +288,7 @@ export default function castle(game) {
       south: from('small', [0, 1.3, -1.2], [0, .85, 1.6], {fov: 66, line: 'The door with the rose on it. From this side it is only a door.', tap: {roseBack: 'turret'}}),
       west: from('small', [1.1, 1.3, 0], [-1.6, .68, 0], {fov: 66, line: 'A low table, two cups, and two roses. Somebody has left a ticket.', tap: {ticket: 'ticket'}})}),
     ticket: from('small', [-.98, 1.27, .15], [-1.15, .63, .15], {tall: 40, wide: 44, sway: .02, line: 'A ticket, written out in violet ink. Nobody has filled in the names.', ...reading('smallWest', 'Whoever it was for has gone already.', 'The other door is open.')}),
-    postern: from('back', [0, 1.6, 1.2], [-.3, .9, -9], {fov: 64, line: 'The back of the castle. Two lines of footprints go down between the trees, side by side, and the snow is filling them in.', edges: {down: 'smallEast', left: 'smallEast', right: 'smallEast'}, tap: {}, hint: {line: 'Somebody has yet to dream where they went.'}}),
+    postern: from('back', [0, 1.6, 1.2], [-.3, .9, -9], {fov: 64, line: 'The back of the castle. Two lines of footprints go down between the trees, side by side, and the snow is filling them in.', edges: {down: 'smallEast', left: 'smallEast', right: 'smallEast'}, tap: {path: 'onward'}, hint: n => ({line: step(n, 'The two lines of footprints keep going, down between the trees.', 'You could follow them.'), toward: 'path'})}),
   };
   views.smallNorth.hint = around('small', 'north');
 
@@ -300,6 +301,6 @@ export default function castle(game) {
     if (sound.on && view && (gusts.t -= dt) < 0) { sound.hiss(ZONES[zone].moon ? .12 : .05, 2.4, 420, .8); if (zone === 'hall' && Math.random() < .5) for (const [i, f] of [294, 349, 440].entries()) sound.note(f, .018, 2.6, {at: i * .5}); gusts.t = 8 + Math.random() * 11; } }
 
   return {scene, update, views, hot, ambience: a => { a.hiss(.055, 330); a.hiss(.012, 900, 'bandpass', .8); a.drone(73.4, .024, .05); a.drone(110, .012, .04); },
-    names: {gate: 'The castle gate', ship: 'The ship, far off', tapestry: 'The hanging with a tree on it', redDoor: 'The red side’s door', whiteDoor: 'The white side’s door', archway: 'The way out to the ice', whiteWay: 'The light at the far end', redWay: 'The light at the far end', squint: 'A slit in the wall', whiteWindow: 'The window', redWindow: 'The window', whiteRoll: 'The white account of the war', redRoll: 'The red account of the war', whiteBars: 'The barred door', redBars: 'The barred door', overWay: 'The gap in the panelling', betweenWay: 'The way you came', overBack: 'The way you came', turretWay: 'The steps behind the cupboard', rug: 'The rug', lowDoor: 'The low door', horse: 'A wooden horse', ticket: 'A ticket', postern: 'The open door', roseBack: 'The door with the rose',
+    names: {gate: 'The castle gate', ship: 'The ship, far off', tapestry: 'The hanging with a tree on it', redDoor: 'The red side’s door', whiteDoor: 'The white side’s door', archway: 'The way out to the ice', whiteWay: 'The light at the far end', redWay: 'The light at the far end', squint: 'A slit in the wall', whiteWindow: 'The window', redWindow: 'The window', whiteRoll: 'The white account of the war', redRoll: 'The red account of the war', whiteBars: 'The barred door', redBars: 'The barred door', overWay: 'The gap in the panelling', betweenWay: 'The way you came', overBack: 'The way you came', turretWay: 'The steps behind the cupboard', rug: 'The rug', lowDoor: 'The low door', horse: 'A wooden horse', ticket: 'A ticket', postern: 'The open door', path: 'The footprints going down between the trees', roseBack: 'The door with the rose',
       ...Object.fromEntries([0, 1, 2, 3].flatMap(i => [['panel ' + i, `Panel ${i + 1}`], ['bracket ' + i, `The candle over panel ${i + 1}`]])), ...Object.fromEntries([0, 1, 2].map(i => ['press ' + i, `Cupboard ${i + 1}`])), ...Object.fromEntries(PETALS.map((p, i) => ['petal ' + i, `The petal with ${SIGN[p.icon]}`]))}};
 }

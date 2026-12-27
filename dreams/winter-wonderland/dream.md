@@ -19,6 +19,7 @@ Folder `winter-wonderland`. Players, in turn order: Will, Kathryn, Laura, Brenne
 | 1 | Will | It's snowing. | The chair is moving. |
 | 2 | Kathryn | The Titanic sank in the North Atlantic in 1912. | One passenger aboard the ship is not listed on the official passenger manifest. The ship's purser is actually the missing passenger, traveling under an assumed identity. |
 | 3 | Laura | War of the Roses. | A previously unknown child heir. |
+| 4 | Brennen | Music is the universal language. | The music of the world changes the pace of time. |
 
 How we read them so far:
 
@@ -28,6 +29,8 @@ How we read them so far:
 - **The missing passenger is the purser:** the puzzle asks for the last passenger's hour, cabin, place and boat, never who they are. Captions must never connect them with the purser.
 - **War of the Roses:** in the castle it never ended. Red and white each hold half, behind barred doors, and nobody has told them it is over. The battles, their winners and their weather are the real ones.
 - **The unknown child heir:** a child of both roses, hidden in a room neither side knows about. Captions and room names must never say child, heir, prince or princess. The purser came to fetch them: that is our reading, and also never said.
+- **Music is the universal language:** the four places of the crossing share nothing except how music is written down. All four have the same sign, an empty place over a 4.
+- **The music changes the pace of time:** in the crossing, time almost stops until a song is played, then goes at that song's own rate: slowest for the wood, then the castle, the desert, and fastest for the city. Captions may say the snow is slow, but never why, and must never connect music with time.
 
 ## Turn 1: Will, the clearing (`clearing.js`)
 
@@ -113,7 +116,40 @@ The petals, both accounts and the lock are drawn from `PETALS` at the top of `ca
 - The red chair passes both chamber windows, farther along each time something is done, and hangs over the trees at the back. Nothing mentions it.
 
 **Loose ends.**
-- `castle/postern`, the back of the castle: big and small footprints go down side by side between the fir trees, under the lift's cable. Brennen's to fill. Add a way on (a `tap` or an edge) to a name linked in `dream.js`, as `liner/aboard` does with `ashore`, and a way back to `castle/postern`.
-- After Brennen's turn, start play in the new room and move `end` on. In `state`, a finished castle is `castle: {tapestry: true, sconce: true, rug: true, press: true, open: true, petals: [1, 2, 2, 1, 2], read: {white: true, red: true}}`.
+- `castle/postern`, the back of the castle: big and small footprints go down side by side between the fir trees, under the lift's cable. Tapping them leads to Brennen's `crossing/arrive` (by `castle/onward`); the way back, `crossing/back`, leads to `castle/postern`.
 - They set off with a ticket for boat 11, but went out by the other door. Why?
 - Where are the two armies? The coats, helmets and beds are all there, and nobody is in them.
+
+## Turn 4: Brennen, the crossing (`crossing.js`, `songs.js`)
+
+In Brennen's words:
+- **Scene:** *A fracture runs through the center of the scene dividing it into four. Each region is distinct - like an intersection of space and time - a trading post in the desert, a snowy forest, a sci-fi city, and the castle we came from. In each area there is a small collection of items establishing a sense of the culture and time, most notably an instrument.*
+- **Puzzle:** *Upon interaction, the instrument will change the music that plays until another is interacted with. The song should reflect the region of the instrument, and the instrument should feel intuitive to the region reflexively. Most critically, the song should be in a different time signature than the other regions - 3/4 for the castle, 4/4 for the desert, 5/4 for the forest, and 7/4 for the future city. (Perhaps some subtle visual cue should highlight the time for each.) The puzzle will entail entering the related number for each region’s time signature in that region, upon completion, the meeting point of the fissure between the regions will tear open at the center into a tunnel to the next area.*
+- **Public fact:** *Music is the universal language.*
+- **Secret:** *The music of the world changes the pace of time.*
+
+**What's there.** The footprints lead to a place where four cracks meet: city to the north, desert east, castle yard south, wood west. The cracks go up through the sky as well. You stand across the middle from the part you face. Each has an instrument (keys of light, oud, harp, pan pipes) and a sign: an empty place, a line and a 4, with arrows to change the number.
+
+**Solution.** Castle 3, desert 4, wood 5, city 7: the top number of each time signature.
+1. Touch an instrument and its song plays, everywhere, until another is touched.
+2. The lamp over that part's sign flashes on every beat, brightest on the first of the bar. The cracks do the same, in the song's colour. So it can be solved with the sound off.
+3. Count from one bright beat to the next and set the sign. The order doesn't matter, nor which song is playing at the end. One right number gets no reply; four numbers that are not all right make the ground shiver.
+4. With all four right, the middle tears open. Tap it to go in.
+
+The songs, the lamps and the check all use `beats` in `songs.js`.
+
+**How the secret shows.** `wind` in `songs.js` is really the rate time goes at.
+- Before any song, the snow hangs almost still, and so does everything else.
+- Each song sets the speed of the snow, the clock and the traffic in the city, the shadow on the sundial by the trading post, the sand in the hourglass on the castle's table, and the candle flames.
+- Nothing mentions any of these. The city's clock is the plainest: about a minute a second for the desert, much quicker for its own song.
+
+**Older secrets.**
+- The last lines in the trader's book are in the purser's violet ink: two, going on, no names given, paid with one rose.
+- Big and small footprints come from the castle and stop at the middle. In the tunnel they go on.
+- The red chair hangs on its cable over the city, a little farther along for each sign that has a number. Nothing mentions it.
+
+**Loose ends.**
+- `crossing/tunnel`, inside the way that opens: snow, all four places turning round you, the footprints, and a light at the far end. Tristan's to fill. Add a way on (a `tap` or an edge) to a name linked in `dream.js`, as `castle/postern` does with `onward`, and a way back to `crossing/tunnel`.
+- After Tristan's turn, start play in the new room and move `end` on. In `state`, a finished crossing is `crossing: {song: 'city', set: {castle: 3, desert: 4, forest: 5, city: 7}, open: true}`.
+- Who set out the four signs, and who had already gone through before the ground opened?
+- Nobody is in the city, though every light is on.

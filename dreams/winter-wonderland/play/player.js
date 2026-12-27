@@ -30,12 +30,14 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
   const sound = {
     /** Whether the player can hear anything. */
     get on() { return ac?.state === 'running'; },
+    /** The sound's own clock, in seconds. For keeping music in time. */
+    get now() { return ac?.currentTime ?? 0; },
     /** A struck note, optionally sliding to another pitch. */
     tone(f, v, d, type = 'sine', to = f) { if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(out); g.connect(wet); o.start(); o.stop(t + d + .05); },
     /** A note for music: starts `at` seconds from now, swells over `attack` and fades by `d`. Silent, not queued, while the sound is off. */
     note(f, v, d, {type = 'sine', at = 0, attack = .015, pan = 0} = {}) { if (ac?.state !== 'running') return; const o = ac.createOscillator(), g = ac.createGain(), p = ac.createStereoPanner(), t = ac.currentTime + at; o.type = type; o.frequency.value = f; p.pan.value = pan; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + attack + d); o.connect(g); g.connect(p); p.connect(out); p.connect(wet); o.start(t); o.stop(t + attack + d + .05); },
-    /** A burst of coloured noise: steps, clicks, rumbles. */
-    hiss(v, d, f, q = 1) { if (!ac) return; const n = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime; n.buffer = noise(d); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); n.connect(b); b.connect(g); g.connect(out); g.connect(wet); n.start(); },
+    /** A burst of coloured noise: steps, clicks, rumbles. Starts `at` seconds from now. */
+    hiss(v, d, f, q = 1, at = 0) { if (!ac) return; const n = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime + at; n.buffer = noise(d); b.type = 'bandpass'; b.frequency.value = f; b.Q.value = q; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); n.connect(b); b.connect(g); g.connect(out); g.connect(wet); n.start(t); },
     /** The hint sound: small clicks from a direction. `pan` is -1 left to 1 right; `height` is 0 low to 1 high. */
     ticks(pan, height) { if (!ac) return; const p = ac.createStereoPanner(); p.pan.value = pan; p.connect(out); p.connect(wet);
       for (const s of [0, .22, .44, .9]) { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + s; o.type = 'triangle'; o.frequency.setValueAtTime(700 + 1500 * height, t); o.frequency.exponentialRampToValueAtTime(300, t + .05); g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.0001, t + .07); o.connect(g); g.connect(p); o.start(t); o.stop(t + .08); } },
