@@ -29,7 +29,7 @@ How we read them so far:
 - **The missing passenger is the purser:** the puzzle asks for the last passenger's hour, cabin, place and boat, never who they are. Captions must never connect them with the purser.
 - **War of the Roses:** in the castle it never ended. Red and white each hold half, behind barred doors, and nobody has told them it is over. The battles, their winners and their weather are the real ones.
 - **The unknown child heir:** a child of both roses, hidden in a room neither side knows about. Captions and room names must never say child, heir, prince or princess. The purser came to fetch them: that is our reading, and also never said.
-- **Music is the universal language:** the four places of the crossing share nothing except how music is written down. All four have the same sign, an empty place over a 4.
+- **Music is the universal language:** the four places of the crossing share nothing except how music is written down. In all four, one strong beat and a count until the next means the same thing. The page in the castle and the score in the city both leave a blank over a 4.
 - **The music changes the pace of time:** in the crossing, time almost stops until a song is played, then goes at that song's own rate: slowest for the wood, then the castle, the desert, and fastest for the city. Captions may say the snow is slow, but never why, and must never connect music with time.
 
 ## Turn 1: Will, the clearing (`clearing.js`)
@@ -128,28 +128,41 @@ In Brennen's words:
 - **Public fact:** *Music is the universal language.*
 - **Secret:** *The music of the world changes the pace of time.*
 
-**What's there.** The footprints lead to a place where four cracks meet: city to the north, desert east, castle yard south, wood west. The cracks go up through the sky as well. You stand across the middle from the part you face. Each has an instrument (keys of light, oud, harp, pan pipes) and a sign: an empty place, a line and a 4, with arrows to change the number.
+**Revised once.** Brennen asked for a desert port, to tie in the boat room; a more synth-ambient song for the city, like Aphex Twin, still in seven with a clear beat; regions that are easier to walk about in and feel lived in; more clues to what to listen and look for; and a way of giving the number that suits each region, with the /4 moved from there into a clue, such as a piece of music or a note in the castle about composition. (The first version had the same sign in all four places: an empty place over a 4, with arrows.)
+
+**What's there.** The footprints lead to a place where four cracks meet: city to the north, a desert port east, castle yard south, wood west. The cracks go up through the sky as well. You stand across the middle from the part you face, and can walk farther into each and look all round from there. Each has an instrument (keys of light, oud, harp, pan pipes), a lamp, and nine of something to count with.
 
 **Solution.** Castle 3, desert 4, wood 5, city 7: the top number of each time signature.
 1. Touch an instrument and its song plays, everywhere, until another is touched.
-2. The lamp over that part's sign flashes on every beat, brightest on the first of the bar. The cracks do the same, in the song's colour. So it can be solved with the sound off.
-3. Count from one bright beat to the next and set the sign. The order doesn't matter, nor which song is playing at the end. One right number gets no reply; four numbers that are not all right make the ground shiver.
-4. With all four right, the middle tears open. Tap it to go in.
+2. The lamp beside it flashes on every beat, brightest on the first of the bar. The cracks do the same, in the song's colour. So it can be solved with the sound off.
+3. Count from one bright beat to the next, and set that many under the lamp: light 3 candles, push up 4 beads, put out 5 apples, light 7 bars. Any candles or apples will do. Beads and bars go as far as the one touched; touching one already counted takes it off again, with those past it. The caption says how many there are.
+4. The order doesn't matter, nor which song is playing at the end. One right count gets no reply; four that are not all right make the ground shiver.
+5. With all four right, the middle tears open. Tap it to go in.
+
+**The clues.** Each part has one, a little farther in. All show one strong beat and then others fading out, so none gives the count away.
+- Castle, left of the gate: a page on the writing table about setting down a song. The lower number is a 4, everywhere; the upper is a blank to be counted, and the writer lights a candle for each.
+- Desert, left of the jetty: a notice to the crews. Lift when the drum is low and the lamp is bright, count until it comes round, move that many beads.
+- Wood, right of the cabin: a picture with no words: a dancer, a heavy print and lighter ones, a row of apples.
+- City, right side of the street: a score lit up in a shop window, with a blank over a 4.
 
 The songs, the lamps and the check all use `beats` in `songs.js`.
 
 **How the secret shows.** `wind` in `songs.js` is really the rate time goes at.
 - Before any song, the snow hangs almost still, and so does everything else.
 - Each song sets the speed of the snow, the clock and the traffic in the city, the shadow on the sundial by the trading post, the sand in the hourglass on the castle's table, and the candle flames.
-- Nothing mentions any of these. The city's clock is the plainest: about a minute a second for the desert, much quicker for its own song.
+- Nothing mentions any of these. The city's clock is the plainest: about a minute a second for the desert, much quicker for its own song. The sea, the boats and the fires keep the same rate.
 
 **Older secrets.**
 - The last lines in the trader's book are in the purser's violet ink: two, going on, no names given, paid with one rose.
+- Kathryn's liner lies out at sea beyond the port, and boat 11 is tied up at the jetty. That may be why the ticket said boat 11 though they left by the castle's back door: our reading, and never said.
+- Red coats and white ones hang on one washing line in the castle yard, and a small wooden sword leans by a stump.
+- One pair of boots stands on the cabin's step.
 - Big and small footprints come from the castle and stop at the middle. In the tunnel they go on.
-- The red chair hangs on its cable over the city, a little farther along for each sign that has a number. Nothing mentions it.
+- The red chair hangs on its cable over the city, a little farther along for each part that has been given a count. Nothing mentions it.
 
 **Loose ends.**
 - `crossing/tunnel`, inside the way that opens: snow, all four places turning round you, the footprints, and a light at the far end. Tristan's to fill. Add a way on (a `tap` or an edge) to a name linked in `dream.js`, as `castle/postern` does with `onward`, and a way back to `crossing/tunnel`.
-- After Tristan's turn, start play in the new room and move `end` on. In `state`, a finished crossing is `crossing: {song: 'city', set: {castle: 3, desert: 4, forest: 5, city: 7}, open: true}`.
-- Who set out the four signs, and who had already gone through before the ground opened?
+- After Tristan's turn, start play in the new room and move `end` on. In `state`, a finished crossing is `crossing: {song: 'city', set: {castle: 3, desert: 4, forest: 5, city: 7}, open: true}` (`lit` fills itself in).
+- Who lives in the cabin? Who poured the tea, set out the two bowls, and wrote the page in the yard?
+- Who had already gone through before the ground opened?
 - Nobody is in the city, though every light is on.
