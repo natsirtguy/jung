@@ -23,6 +23,9 @@
 - Public: we are looking for the location of our house, which is lost in time.
 - Secret: the ten doors have a second order, which leads to a piano that can be played.
 
+- Public: home is also more than a time; it's a story.
+- Secret: these books open to new stories and worlds.
+
 ## Turn 1: Tristan
 
 In their words:
@@ -185,7 +188,51 @@ The record bears 1962 out: it is the last of the four crossed-out sightings on t
 
 **Loose ends:**
 
-- `bookshop/home`: the house, whole, in the summer of 1962. The front door opens a hand's width; inside, someone turns a page and says, "You're early."
+- ~~`bookshop/home`: the house, whole, in the summer of 1962. The front door opens a hand's width; inside, someone turns a page and says, "You're early."~~ A second tap now goes in, to turn 5.
 - Five stockings on the washing line, mended, and one of them new.
 - The jetty and the red boat, and door M standing by itself in the grass.
 - Whoever left two cups on the table in the shop, and whoever wrote the letter on the piano.
+
+## Turn 5: Tristan
+
+In their words:
+
+- **Scene and puzzle:** "okay I'm ready for rain on the lake turn. here is the idea: we'll go inside the house and the house will be a library. It will serve as launch point for other dreams through books. That way we can bring this part of dream to partial conclusion: we've found the house and the reason we wanted to be get back was to be able to adventure into other stories. I want to bring the space theme into the puzzle. Maybe planetarium projector that makes the symbols from the stories out of the stars. But the symbols that show up books that need to be removed from the shelves. Then we need to relate this back to the dates and characters from the original lake house scene. Probably we should use a public event or fact from real life history for the things that happen in each year. Then you should have to touch a word in the book that is lit up by the given symbol; the word should somehow relate to the year from the original list. And, I guess, ideally we need to light up the words in the correct order to unlock the secret library full of books that you can actually go into, with one open so that dream can end as you enter the book."
+- **Public fact:** "home is also more than a time; it's a story."
+- **Secret:** "these books open to new stories and worlds"
+
+**Built:** one room, `library`, through the front door of the house of 1962. Projector and tablet (north), nine blank books (east), front door (south), desk, lamp and almanac (west). Beyond the bookcase are the hall of large books (`vault`, `west_`, `east_`, `open`) and the inside of the open one (`story`), both in `play/vault.js`. Everything printed, and the solution, comes from `play/almanac.js` and `play/readers.js`.
+
+**Puzzle:**
+
+1. Put out the lamp on the desk. The curtains close, and the projector fills the dome with stars.
+2. Set the projector's four wheels to a reader's year, from turn 1's notebook. The stars slide into that reader's symbol, and starlight falls on one of the nine blank books. Within two years of a right one, the stars nearly make something.
+3. Open that book. Four of its words are in starlight, each from a real event; touch the one from the reader's own year. The almanac on the desk says what happened when.
+4. Do it for all five readers, earliest year first. The words fill the tablet on the bookcase, which begins "Long ago" and ends "and not yet". In the right order, the bookcase opens.
+
+| Order | Reader | Year | Event | Word |
+|---|---|---|---|---|
+| 1 | Digory (rings) | 1954 | first mile in under four minutes | mile |
+| 2 | Jill (chair) | 1962 | John Glenn circles the Earth three times | round |
+| 3 | Caspian (crown) | 1971 | first car driven on the Moon, Apollo 15 | drive |
+| 4 | Shasta (horse) | 1987 | supernova 1987A | star |
+| 5 | Lucy (lamp-post) | 2031 | solar eclipse over India, 21 May | Moon |
+
+The other almanac entries, which are decoys: Everest 1953, first Moon walk 1969, the Voyagers 1977, Halley's Comet 1986, the Hubble telescope 1990.
+
+- A wrong word goes dark and comes back. A gold word touched again goes out. Five right words in the wrong order all go out, and the caption says that it was the order. A duster by the tablet wipes it sooner.
+- Five little lamps over the wheels remember the years found, so a second try needs no setting of wheels.
+- The years are only in the notebook in the lake room. The hints send the player there by the rooms menu, then give the year, then the wheels one at a time.
+
+**Choices made where the player left it open:** the "maybe" of the projector was taken up, and it is set by year, which ties the stars to the notebook. "The correct order" is by year. 2031 has not happened yet, so its event is an eclipse, which can be known in advance. The books in the hall answer when touched, but only the open one can be entered.
+
+**How the secret shows:** the blank books sound, smell and feel of other places when they have no stars on them. In the hall, one book is wet with salt water, snow lies at the foot of another, and sand runs out of a third.
+
+**Older secrets:** the stars move with the year. Each figure hums the notes it was steered by in turn 3. Now and then a small green light crosses the dome. The almanac's last entry is early.
+
+**Loose ends:**
+
+- `library/story`: inside the open book, a country cut out of paper. Beyond the second hill the paper is blank, and there is the scratch of a pen.
+- Six more books in the hall, each with its own place: sea, snow, desert, town, deep water, mountains.
+- Whoever was reading aloud. The chair is still warm.
+- The paper bird, which has part of a sentence on one wing.
