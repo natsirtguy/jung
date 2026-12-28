@@ -1,10 +1,11 @@
 import {five} from '../readers.js';
-import {seat, STOPS, told, events, choices, wordOf} from '../almanac.js';
+import {seat, STOPS, guide, told, events, choices, wordOf} from '../almanac.js';
 export const start = 'entry', goal = 'story', steps = 420;
 export async function check({page, state, click, assert, go}) {
   const now = async () => (await state()).state.library, wait = s => page.evaluate(s => { for (let i = 0; i < s * 10; i++) step(.1); }, s), year = Object.fromEntries(five.map(p => [p.key, p.year])), right = k => `w_${k}_${choices[k].findIndex(c => c.right)}`, wrong = k => `w_${k}_${choices[k].findIndex(c => !c.right)}`;
   // the notebook's five years are all in the almanac; every page has one word from its own year, and no word belongs to two years
   assert.deepEqual(told.map(k => year[k]), five.map(p => p.year).sort()); for (const k of told) { assert(events[year[k]]); assert.equal(choices[k].filter(c => c.right).length, 1); assert.equal(new Set(choices[k].map(c => c.year)).size, 4); } assert.equal(new Set(Object.keys(events).map(wordOf)).size, Object.keys(events).length);
+  for (const k of told) assert(Number.isInteger(guide[k]));
   // in and out by the front door, both ways
   await go('south'); assert.equal((await click('door')).at, 'bookshop/home'); await page.evaluate(() => { dream.S.state.bookshop.early = false; }); assert.equal((await click('front')).at, 'bookshop/home'); assert.equal((await click('front')).at, 'library/entry');
   // no stars until the lamp is out, and then only for a reader's year
@@ -15,7 +16,10 @@ export async function check({page, state, click, assert, go}) {
   // every way round from one stop to the next comes back to the start
   { const was = (await now()).stop; for (let i = 0; i < STOPS; i++) { await click('pushR'); await wait(.3); } assert.equal((await now()).stop, was); await click('rungs'); await click('left'); await wait(4); assert.equal((await state()).at, 'library/dial', 'whoever walks off is not carried up'); }
   await go('desk'); await click('lamp'); assert((await now()).dark); await set(1953); assert.deepEqual((await now()).found, []);
-  const light = async k => { await set(year[k]); assert((await now()).found.includes(k)); assert.equal((await click('right')).at, 'library/ladder'); await mount(seat[k]); assert.equal((await click('b' + seat[k])).at, 'library/page-' + k); await click(right(k)); };
+  const light = async k => { await set(year[k]); assert((await now()).found.includes(k)); assert.equal((await click('right')).at, 'library/ladder'); await mount(seat[k]);
+    // the brightest star is right on the book, and the books beside it are no use
+    const off = await page.evaluate(b => { const {room} = dream.here(), at = v => { v.project(dream.cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; }, book = room.hot[b], V = book.position.constructor, s = at(new V(...room.hot.star.geometry.attributes.position.array)), c = at(book.getWorldPosition(new V())); return Math.hypot(s[0] - c[0], s[1] - c[1]); }, 'b' + seat[k]); assert(off < 26, `${k}: the star is ${off} px from its book`);
+    assert.equal((await click('near' + seat[k])).at, 'library/aloft'); assert.equal((await click('b' + seat[k])).at, 'library/page-' + k); await click(right(k)); };
   // the wrong word does nothing, the right one can be put out again, and a book opens only by its own stars
   await set(1971); await mount(seat.jill); assert.equal((await click('b' + seat.jill)).at, 'library/aloft'); await mount(seat.caspian); await click('b' + seat.caspian); await click(wrong('caspian')); assert.deepEqual((await now()).words, []); await click(right('caspian')); assert.deepEqual((await now()).words, ['caspian']); await click(right('caspian')); assert.deepEqual((await now()).words, []);
   // five words in the wrong order go out by themselves; the duster wipes them sooner; the little lamps bring a year back

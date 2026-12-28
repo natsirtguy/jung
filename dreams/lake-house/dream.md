@@ -236,6 +236,13 @@ The other almanac entries, which are decoys: Everest 1953, first Moon walk 1969,
 - `player.js` lets a view say which way is `up`.
 - With reduced motion, the climb is a fade and the ladder moves at once.
 
+**Second revision:** "not quite, it needs to look like book shelves going all the way up; there should be a particularly bright star in constellation that points to correct book"
+
+- The painted dome with eight books on it is gone. The shelves now carry on from the walls right over the ceiling, fourteen rows to a round window at the top (`play/dome.js`).
+- The readers' five books are ordinary spines among the thousands. One star in each figure is far brighter than the rest and rests on the right book (`guide` in `play/almanac.js`): a jewel of the rings, the top of the chair, the middle point of the crown, the horse's eye, the light in the lamp-post. The figure is laid out from that star, so star and book cannot disagree. The projector's beam points at it too.
+- At the top of the ladder the player has to tap the book under that star. The ones round it are blank, and say so.
+- The first revision's eight stops, ladder and climb are unchanged.
+
 **How the secret shows:** the blank books sound, smell and feel of other places when they have no stars on them. In the hall, one book is wet with salt water, snow lies at the foot of another, and sand runs out of a third.
 
 **Older secrets:** the stars move with the year. Each figure hums the notes it was steered by in turn 3. Now and then a small green light crosses the dome. The almanac's last entry is early.
