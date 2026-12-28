@@ -5,7 +5,7 @@ import assert from 'assert'; import fs from 'fs'; import {open} from './stage.mj
 const name = process.argv[2], spec = await import(`../tests/${name}.mjs`);
 const {page, errors, close} = await open(`${name}/${spec.start}`);
 // Clicking about advances the room without drawing it, because software drawing is slow. Each viewpoint is drawn once, below.
-await page.evaluate(() => { window.step = dt => { const {room, v} = dream.here(); dream.time.value += dt; room.update(dt, dream.time.value, v); room.scene.updateMatrixWorld(); }; });
+await page.evaluate(() => { window.step = dt => { const {room, v} = dream.here(); dream.time.value += dt; room.update(dt, dream.time.value, v); room.scene.updateMatrixWorld(); dream.place(); }; });
 const state = () => page.evaluate(() => { step(.1); return JSON.parse(JSON.stringify(dream.S)); });
 /** Click where an object or screen edge is, with a real touch. */
 const click = async key => { const p = await page.evaluate(k => { step(0); return dream.spot(k); }, key); assert(p, `${key} cannot be clicked from ${(await state()).at}`); await page.touchscreen.tap(...p); return state(); };

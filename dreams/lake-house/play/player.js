@@ -86,10 +86,11 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
   const aim = new THREE.Vector2(), ease = new THREE.Vector2();
   function place() { const v = here().view, a = cam.aspect, rad = Math.PI / 180;
     // `fov` is horizontal; portrait screens keep most of the width by opening the lens vertically.
+    // `up`, if given, is the direction of the top of the picture, for places where that is not the usual one.
     // Close-ups can instead give `tall` and `wide`, the angles that must stay in frame.
     cam.fov = v.tall ? Math.max(v.tall, 2 * Math.atan(Math.tan(v.wide / 2 * rad) / a) / rad) : Math.min(88, 2 * Math.atan(Math.tan(v.fov / 2 * rad) / Math.max(a, .62) * (a < 1 ? 1 : Math.min(1, a / 1.5))) / rad);
     const k = v.sway ?? .09, x = v.look[0] - v.at[0], z = v.look[2] - v.at[2], n = Math.hypot(x, z) || 1;
-    cam.position.set(v.at[0] - z / n * ease.x * k, v.at[1] + ease.y * k * .5, v.at[2] + x / n * ease.x * k); cam.lookAt(...v.look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
+    cam.position.set(v.at[0] - z / n * ease.x * k, v.at[1] + ease.y * k * .5, v.at[2] + x / n * ease.x * k); cam.up.set(...v.up ?? [0, 1, 0]); cam.lookAt(...v.look); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
 
   // ---------- input ----------
   const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
@@ -214,5 +215,5 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
   function boot(d) { if (d?.started && d.state && rooms[d.at?.split('/')[0]]) { Object.assign(saved, d.state); S.at = d.at; S.reached = d.reached ?? reached; begin(); }
     arrive(S.at); size(); addEventListener('resize', size); paint(0); $('enter').disabled = false; $('enter').textContent = 'Enter the Dream'; requestAnimationFrame(frame); }
   hotReload?.ready ? hotReload.ready(boot) : boot(hotReload?.data);
-  return {S, go, paint, room, cam, time, here, hit, spot, links, end, about, facts, rooms: Object.keys(rooms)}; // handles for the tools
+  return {S, go, paint, place, room, cam, time, here, hit, spot, links, end, about, facts, rooms: Object.keys(rooms)}; // handles for the tools
 }

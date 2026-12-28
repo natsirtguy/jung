@@ -3,6 +3,8 @@ import {canvas, srgb, fbm} from './kit.js';
 import {print} from './theme.js';
 import {five, byKey} from './readers.js';
 import {figures} from './courses.js';
+/** Eight books on the ceiling, one over each place where the ladder stops, numbered clockwise from just right of north. These are the readers' own; the rest are blank. */
+export const seat = {digory: 6, jill: 3, caspian: 0, shasta: 5, lucy: 2}, STOPS = 8;
 /** The readers, earliest first: the order in which the tablet wants their words. */
 export const told = [...five].sort((a, b) => a.year - b.year).map(p => p.key);
 export const readerOf = year => five.find(p => p.year === year)?.key;

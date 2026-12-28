@@ -201,13 +201,13 @@ In their words:
 - **Public fact:** "home is also more than a time; it's a story."
 - **Secret:** "these books open to new stories and worlds"
 
-**Built:** one room, `library`, through the front door of the house of 1962. Projector and tablet (north), nine blank books (east), front door (south), desk, lamp and almanac (west). Beyond the bookcase are the hall of large books (`vault`, `west_`, `east_`, `open`) and the inside of the open one (`story`), both in `play/vault.js`. Everything printed, and the solution, comes from `play/almanac.js` and `play/readers.js`.
+**Built:** one room, `library`, through the front door of the house of 1962. Projector and tablet (north), shelves (east), front door (south), desk, lamp and almanac (west). Beyond the bookcase are the hall of large books (`vault`, `west_`, `east_`, `open`) and the inside of the open one (`story`), both in `play/vault.js`. Everything printed, and the solution, comes from `play/almanac.js` and `play/readers.js`.
 
 **Puzzle:**
 
 1. Put out the lamp on the desk. The curtains close, and the projector fills the dome with stars.
-2. Set the projector's four wheels to a reader's year, from turn 1's notebook. The stars slide into that reader's symbol, and starlight falls on one of the nine blank books. Within two years of a right one, the stars nearly make something.
-3. Open that book. Four of its words are in starlight, each from a real event; touch the one from the reader's own year. The almanac on the desk says what happened when.
+2. Set the projector's four wheels to a reader's year, from turn 1's notebook. The stars slide into that reader's symbol, round one of the eight books on the ceiling (see the revision). Within two years of a right one, the stars nearly make something.
+3. Push the ladder round to that book, climb it, and open the book. Four of its words are in starlight, each from a real event; touch the one from the reader's own year. The almanac on the desk says what happened when.
 4. Do it for all five readers, earliest year first. The words fill the tablet on the bookcase, which begins "Long ago" and ends "and not yet". In the right order, the bookcase opens.
 
 | Order | Reader | Year | Event | Word |
@@ -225,6 +225,16 @@ The other almanac entries, which are decoys: Everest 1953, first Moon walk 1969,
 - The years are only in the notebook in the lake room. The hints send the player there by the rooms menu, then give the year, then the wheels one at a time.
 
 **Choices made where the player left it open:** the "maybe" of the projector was taken up, and it is set by year, which ties the stars to the notebook. "The correct order" is by year. 2031 has not happened yet, so its event is an eclipse, which can be known in advance. The books in the hall answer when touched, but only the open one can be entered.
+
+**Revision:** "the books need to actually be up on the ceiling where the stars are projected. then the constellations need to fall into place to show the location of the appropriate book. then you need to use a ladder to get up to it, pushed around the room. ladder should curve; gravity doesn't need to make sense in a dream."
+
+- The nine books on the east shelf are now eight on the dome, five of them the readers'. Their places are `seat` in `play/almanac.js`.
+- At a reader's year, sixteen stars from all over the dome fall into that reader's symbol round the right book, and the projector's beam points at it. The view from the projector now takes in the whole dome.
+- The ladder (`ladder`) hangs from a brass rail and bends over with the ceiling. A handle at each side pushes it round to the next of eight stops, one under each book. The player goes round with it.
+- Climbing turns the picture over. At the top (`aloft`) the player stands on the ceiling, with the book at their feet and stars all round. Looking up from there (`overhead`) shows the library hanging by its floor.
+- The ladder can be climbed at any stop, but a book opens only when its own stars are round it.
+- `player.js` lets a view say which way is `up`.
+- With reduced motion, the climb is a fade and the ladder moves at once.
 
 **How the secret shows:** the blank books sound, smell and feel of other places when they have no stars on them. In the hall, one book is wet with salt water, snow lies at the foot of another, and sand runs out of a third.
 
