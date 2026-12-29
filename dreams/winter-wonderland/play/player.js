@@ -70,7 +70,7 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
     const was = {name: here().name, at: cam.position.clone(), turn: cam.quaternion.clone(), fov: cam.fov};
     const g = $('ghost'), src = renderer.domElement; g.width = src.width; g.height = src.height; g.getContext('2d').drawImage(src, 0, 0); // dissolve, as Myst did
     glide = null; arrive(where(to, here().name)); const h = here(), far = cam.position.distanceTo(was.at);
-    if (h.room.walks && !calm && h.name === was.name && far < (h.room.far ?? 16) && performance.now() - alive < 600) { glide = {...was, t: 0, long: far < .4 ? .65 : Math.min(1.6, .7 + far * .1)}; g.style.transition = 'none'; g.style.opacity = 0; }
+    if (h.room.walks && !calm && h.name === was.name && far < (h.room.far ?? 16) && performance.now() - alive < 600) { glide = {...was, t: 0, long: (far < .4 ? .65 : Math.min(1.6, .7 + far * .1)) * (h.room.swims && far > 5 ? 1.5 : 1), strokes: h.room.swims && far > 5}; g.style.transition = 'none'; g.style.opacity = 0; }
     else { g.style.transition = 'none'; g.style.opacity = 1; requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transition = `opacity ${calm ? .15 : .9}s ease`; g.style.opacity = 0; })); }
     say(val(h.view.line)); sound.hiss(.12, .18, 240); ending();
   }
@@ -96,7 +96,7 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
     cam.fov = v.tall ? Math.max(v.tall, 2 * Math.atan(Math.tan(v.wide / 2 * rad) / a) / rad) : Math.min(88, 2 * Math.atan(Math.tan(v.fov / 2 * rad) / Math.max(a, .62) * (a < 1 ? 1 : Math.min(1, a / 1.5))) / rad);
     const k = v.sway ?? .09, x = v.look[0] - v.at[0], z = v.look[2] - v.at[2], n = Math.hypot(x, z) || 1;
     cam.position.set(v.at[0] - z / n * ease.x * k, v.at[1] + ease.y * k * .5, v.at[2] + x / n * ease.x * k); cam.lookAt(...v.look);
-    if (glide) { const x = Math.min(1, glide.t / glide.long), k = x * x * (3 - 2 * x); cam.position.lerpVectors(glide.at, cam.position.clone(), k); cam.quaternion.slerpQuaternions(glide.turn, cam.quaternion.clone(), k); cam.fov = glide.fov + (cam.fov - glide.fov) * k; }
+    if (glide) { const x = Math.min(1, glide.t / glide.long), s = x * x * (3 - 2 * x), k = glide.strokes ? s - .05 * Math.sin(s * Math.PI * 4) : s; cam.position.lerpVectors(glide.at, cam.position.clone(), k); cam.quaternion.slerpQuaternions(glide.turn, cam.quaternion.clone(), k); cam.fov = glide.fov + (cam.fov - glide.fov) * k; }
     cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
 
   // ---------- input ----------

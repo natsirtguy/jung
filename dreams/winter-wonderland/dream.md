@@ -34,7 +34,7 @@ How we read them so far:
 - **Music is the universal language:** the four places of the crossing share nothing except how music is written down. In all four, one strong beat and a count until the next means the same thing. The page in the castle and the score in the city both leave a blank over a 4.
 - **The music changes the pace of time:** in the crossing, time almost stops until a song is played, then goes at that song's own rate: slowest for the wood, then the castle, the desert, and fastest for the city. Captions may say the snow is slow, but never why, and must never connect music with time.
 - **There are secrets in the deep:** what was dropped or left behind on the way up to the ship says where it went, for anyone who puts it together.
-- **They've continued to Antarctica:** the two whose footprints we follow climbed a rope ladder to Kathryn's liner, which has turned south with them. Captions must never name the place, nor say south, pole or penguin.
+- **They've continued to Antarctica:** the two whose footprints we follow swam up to Kathryn's liner, which has turned south with them. Captions must never name the place, nor say south, pole or penguin.
 
 ## Turn 1: Will, the clearing (`clearing.js`)
 
@@ -187,11 +187,13 @@ In Tristan's words:
 - **Public fact:** *There are secrets in the deep.*
 - **Secret:** *they've continued to Antarctica*
 
-**Getting about.** On the bottom there is one place to stand, facing the station (north), the bell (east), the vent we came out of (south) and the trunk (west). Brennen's three rules hold: the sides turn on the spot, tapping goes closer, the bottom steps back. In the bell, the top and bottom of the screen raise and lower it, facing the same way, between four stops and the top of the mast.
+**Revised once.** Tristan: *shouldn't need to climb ladder you should swim.* So the bell that went up a mast is gone, and the ship's rope ladder is now a plain line with a weight on it. You take the lamp in your hand and swim.
+
+**Getting about.** On the bottom there is one place to stand, facing the station (north), the lamp (east), the vent we came out of (south) and the trunk (west). Brennen's three rules hold: the sides turn on the spot, tapping goes closer, the bottom steps back. The top of the screen swims up and the bottom swims down, facing the same way, from the sea floor through four heights to the open water above them. You can swim from the start; without the lamp the fish stay dark. `swims` on the room gives longer glides with two strokes in them (`player.js`).
 
 **Solution.**
-1. **The station.** Find the parts: the small wheel and the strap at the trunk, the middle wheel by the compass, the large wheel by the bell. Let the hood down over the chimney with the winch. At the machine, put the wheels on the shaft by size, narrow end to wide as the steam spreads out, and the trunk's strap round the two drums. Open the red valve. Any order will do; the valve springs shut, and says why, until everything is there.
-2. **The fish.** Ride up in the bell. Each school is at its own height and on its own side, nine fish to a school. Tap a fish to turn the lamp on it and leave it glowing; tap again to put it out. Any of the nine will do. Light the count of the place they look like:
+1. **The station.** Find the parts: the small wheel and the strap at the trunk, the middle wheel by the compass, the large wheel by the lamp stand. Let the hood down over the chimney with the winch. At the machine, put the wheels on the shaft by size, narrow end to wide as the steam spreads out, and the trunk's strap round the two drums. Open the red valve. Any order will do; the valve springs shut, and says why, until everything is there.
+2. **The fish.** Once the station runs, lift the lamp off its stand and swim up. Each school is at its own height and on its own side, nine fish to a school. Tap a fish to turn the lamp on it and leave it glowing; tap again to put it out. Any of the nine will do. Light the count of the place they look like:
 
 | Height | Side | Fish | Count |
 |---|---|---|---|
@@ -208,16 +210,16 @@ The counts all come from `beats` in `songs.js`, by `COUNTS` in `chorus.js`.
 **How the secret shows.** Nothing says where they went.
 - The trunk: a straw hat and sandals left behind, and two empty hangers, large and small, where coats were.
 - The compass: a red thread tied round the S.
-- On the ladder, one to a stop: a small mitten; a chart with a red line that runs down and off its torn lower edge; two pairs of snow goggles; an almanac page for December, on which the sun does not set.
+- Tied to the ship's line, one at each height: a small mitten; a chart with a red line that runs down and off its torn lower edge; two pairs of snow goggles; an almanac page for December, on which the sun does not set.
 - At the end the ship is under way, heading south (+z), and a small swimmer, black above and white below, goes after it. It is a penguin, and nothing mentions it.
 
 **Older secrets.**
 - "Two, going on" on the trunk's label, "going on" on the chart and the lines under the almanac are in the purser's violet ink.
-- Big and small footprints leave the vent and stop at the foot of the ladder.
+- Big and small footprints leave the vent and stop beside the ship's line, where they swam.
 - The snow, and the threads and rugs that move in the water, go at each song's own rate, as in the crossing. Nothing mentions it.
 - The red chair hangs on its cable to the west, farther along the more has been done. Nothing mentions it.
 
 **Loose ends.**
-- `deep/surface`: just under the surface, with the ship's screws turning and the ladder beside it. Erin's to fill. Add a way on (a `tap` or an edge) to a name linked in `dream.js`, and a way back to `deep/surface`. A finished deep, for `state`, is `deep: {looked: true, wheels: {small: 2, medium: 2, large: 2}, strap: 2, hood: true, power: true, done: true, lit: {castle: [2, 4, 8], desert: [0, 1, 5, 6], forest: [1, 2, 3, 7, 8], city: [0, 1, 2, 4, 5, 7, 8]}}`.
+- `deep/surface`: just under the surface, with the ship's screws turning and its line beside you. Erin's to fill. Add a way on (a `tap` or an edge) to a name linked in `dream.js`, and a way back to `deep/surface`. A finished deep, for `state`, is `deep: {looked: true, wheels: {small: 2, medium: 2, large: 2}, strap: 2, hood: true, power: true, lamp: true, done: true, lit: {castle: [2, 4, 8], desert: [0, 1, 5, 6], forest: [1, 2, 3, 7, 8], city: [0, 1, 2, 4, 5, 7, 8]}}`.
 - Who built the station, and what else was it for?
-- The ladder goes up to the liner. Is anybody else aboard now?
+- The line goes up to the liner. Is anybody else aboard now?
