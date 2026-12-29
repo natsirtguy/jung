@@ -70,7 +70,7 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
     const was = {name: here().name, at: cam.position.clone(), turn: cam.quaternion.clone(), fov: cam.fov};
     const g = $('ghost'), src = renderer.domElement; g.width = src.width; g.height = src.height; g.getContext('2d').drawImage(src, 0, 0); // dissolve, as Myst did
     glide = null; arrive(where(to, here().name)); const h = here(), far = cam.position.distanceTo(was.at);
-    if (h.room.walks && !calm && h.name === was.name && far < 16 && performance.now() - alive < 600) { glide = {...was, t: 0, long: far < .4 ? .65 : Math.min(1.6, .7 + far * .1)}; g.style.transition = 'none'; g.style.opacity = 0; }
+    if (h.room.walks && !calm && h.name === was.name && far < (h.room.far ?? 16) && performance.now() - alive < 600) { glide = {...was, t: 0, long: far < .4 ? .65 : Math.min(1.6, .7 + far * .1)}; g.style.transition = 'none'; g.style.opacity = 0; }
     else { g.style.transition = 'none'; g.style.opacity = 1; requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transition = `opacity ${calm ? .15 : .9}s ease`; g.style.opacity = 0; })); }
     say(val(h.view.line)); sound.hiss(.12, .18, 240); ending();
   }

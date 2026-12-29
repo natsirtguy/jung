@@ -9,6 +9,7 @@ Folder `winter-wonderland`. Players, in turn order: Will, Kathryn, Laura, Brenne
 - `theme.js`: font (Alegreya), colours, exposure, eye height. Every warm light uses `theme.lamp`.
 - `winter.js`: dusk sky, falling snow, settled snow, firs, string lights, limbs, and prints (`PRINTS`, `trail`).
 - `creatures.js`: fox, robin, rabbit, snowman, nest.
+- `songs.js`: the four songs of the crossing. `chorus.js`: all four at once. `shoal.js`: the fish of the deep.
 - Captions are present tense, plain and quiet. They notice; they never explain.
 - The title page tells new players how to tap, look around and get a hint.
 
@@ -20,6 +21,7 @@ Folder `winter-wonderland`. Players, in turn order: Will, Kathryn, Laura, Brenne
 | 2 | Kathryn | The Titanic sank in the North Atlantic in 1912. | One passenger aboard the ship is not listed on the official passenger manifest. The ship's purser is actually the missing passenger, traveling under an assumed identity. |
 | 3 | Laura | War of the Roses. | A previously unknown child heir. |
 | 4 | Brennen | Music is the universal language. | The music of the world changes the pace of time. |
+| 5 | Tristan | There are secrets in the deep. | They've continued to Antarctica. |
 
 How we read them so far:
 
@@ -31,6 +33,8 @@ How we read them so far:
 - **The unknown child heir:** a child of both roses, hidden in a room neither side knows about. Captions and room names must never say child, heir, prince or princess. The purser came to fetch them: that is our reading, and also never said.
 - **Music is the universal language:** the four places of the crossing share nothing except how music is written down. In all four, one strong beat and a count until the next means the same thing. The page in the castle and the score in the city both leave a blank over a 4.
 - **The music changes the pace of time:** in the crossing, time almost stops until a song is played, then goes at that song's own rate: slowest for the wood, then the castle, the desert, and fastest for the city. Captions may say the snow is slow, but never why, and must never connect music with time.
+- **There are secrets in the deep:** what was dropped or left behind on the way up to the ship says where it went, for anyone who puts it together.
+- **They've continued to Antarctica:** the two whose footprints we follow climbed a rope ladder to Kathryn's liner, which has turned south with them. Captions must never name the place, nor say south, pole or penguin.
 
 ## Turn 1: Will, the clearing (`clearing.js`)
 
@@ -170,8 +174,50 @@ The songs, the lamps and the check all use `beats` in `songs.js`.
 - The red chair hangs on its cable over the city, a little farther along for each part that has been given a count. Nothing mentions it.
 
 **Loose ends.**
-- `crossing/tunnel`, inside the way that opens: snow, all four places turning round you, the footprints, and a light at the far end. Tristan's to fill. Add a way on (a `tap` or an edge) to a name linked in `dream.js`, as `castle/postern` does with `onward`, and a way back to `crossing/tunnel`.
-- After Tristan's turn, start play in the new room and move `end` on. In `state`, a finished crossing is `crossing: {song: 'city', set: {castle: 3, desert: 4, forest: 5, city: 7}, open: true}` (`lit` fills itself in).
+- `crossing/tunnel`, inside the way that opens: snow, all four places turning round you, the footprints, and a light at the far end. The light leads to Tristan's `deep/arrive` (by `crossing/onward`); the way back, `deep/back`, leads to `crossing/tunnel`.
 - Who lives in the cabin? Who poured the tea, set out the two bowls, and wrote the page in the yard?
 - Who had already gone through before the ground opened?
 - Nobody is in the city, though every light is on.
+
+## Turn 5: Tristan, the deep (`deep.js`, `shoal.js`, `chorus.js`)
+
+In Tristan's words:
+- **Scene:** *we're going to emerge from a hydrothermal vent into an area deep in the ocean.* *The surroundings should have clues about where the people that we're following went (like, maybe things that dropped off the side of the liner that they used to escape from the tower).*
+- **Puzzle:** *puzzle should involve setting up a hydrothermal power generation station (maybe assembling like a steam turbine somehow), then using that to power a light which you use to energize fluorescent animals in pattern to match the musical time signature from last level. the different fluorescent fish should be reminiscent of the different environments of the last level so that it's clear which one needs which number. When complete, the fish should swim in a pattern with polyrhythmic music that has all the meters.* *Have some 3d navigation to get up to different fish levels to light them up.*
+- **Public fact:** *There are secrets in the deep.*
+- **Secret:** *they've continued to Antarctica*
+
+**Getting about.** On the bottom there is one place to stand, facing the station (north), the bell (east), the vent we came out of (south) and the trunk (west). Brennen's three rules hold: the sides turn on the spot, tapping goes closer, the bottom steps back. In the bell, the top and bottom of the screen raise and lower it, facing the same way, between four stops and the top of the mast.
+
+**Solution.**
+1. **The station.** Find the parts: the small wheel and the strap at the trunk, the middle wheel by the compass, the large wheel by the bell. Let the hood down over the chimney with the winch. At the machine, put the wheels on the shaft by size, narrow end to wide as the steam spreads out, and the trunk's strap round the two drums. Open the red valve. Any order will do; the valve springs shut, and says why, until everything is there.
+2. **The fish.** Ride up in the bell. Each school is at its own height and on its own side, nine fish to a school. Tap a fish to turn the lamp on it and leave it glowing; tap again to put it out. Any of the nine will do. Light the count of the place they look like:
+
+| Height | Side | Fish | Count |
+|---|---|---|---|
+| 1 | East | Stone, battlements, roses | 3 |
+| 2 | South | Rugs with fringes | 4 |
+| 3 | North | Firs with snow and lights | 5 |
+| 4 | East | Towers of lit windows | 7 |
+
+3. **If the counts are forgotten,** the song of that place plays at that height, and the beat goes round the glowing fish, brightest on the first of the bar. With the right number the bright beat always comes back to the same fish. The crossing also still shows its own counts.
+4. Four that are not all right get a word that one count is wrong. With all four right they swim up into four rings, 3, 4, 5 and 7 fish, each ring turning once in the same six seconds. Every fish sounds and flares as it crosses the beam, so it is a true 3:4:5:7 polyrhythm, and all four meet once a turn. The way on is up through the middle.
+
+The counts all come from `beats` in `songs.js`, by `COUNTS` in `chorus.js`.
+
+**How the secret shows.** Nothing says where they went.
+- The trunk: a straw hat and sandals left behind, and two empty hangers, large and small, where coats were.
+- The compass: a red thread tied round the S.
+- On the ladder, one to a stop: a small mitten; a chart with a red line that runs down and off its torn lower edge; two pairs of snow goggles; an almanac page for December, on which the sun does not set.
+- At the end the ship is under way, heading south (+z), and a small swimmer, black above and white below, goes after it. It is a penguin, and nothing mentions it.
+
+**Older secrets.**
+- "Two, going on" on the trunk's label, "going on" on the chart and the lines under the almanac are in the purser's violet ink.
+- Big and small footprints leave the vent and stop at the foot of the ladder.
+- The snow, and the threads and rugs that move in the water, go at each song's own rate, as in the crossing. Nothing mentions it.
+- The red chair hangs on its cable to the west, farther along the more has been done. Nothing mentions it.
+
+**Loose ends.**
+- `deep/surface`: just under the surface, with the ship's screws turning and the ladder beside it. Erin's to fill. Add a way on (a `tap` or an edge) to a name linked in `dream.js`, and a way back to `deep/surface`. A finished deep, for `state`, is `deep: {looked: true, wheels: {small: 2, medium: 2, large: 2}, strap: 2, hood: true, power: true, done: true, lit: {castle: [2, 4, 8], desert: [0, 1, 5, 6], forest: [1, 2, 3, 7, 8], city: [0, 1, 2, 4, 5, 7, 8]}}`.
+- Who built the station, and what else was it for?
+- The ladder goes up to the liner. Is anybody else aboard now?

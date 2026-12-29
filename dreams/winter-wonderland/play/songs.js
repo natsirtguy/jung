@@ -1,14 +1,14 @@
 // Four songs, one for each part of the crossing. `beats` is how many there are to a bar; the counts wanted, and the lights that keep time, all come from it.
 // play(sound, i, at) plays whatever falls on the i-th half-beat, `at` seconds from now.
-const hz = n => 440 * 2 ** ((n - 69) / 12);
+export const hz = n => 440 * 2 ** ((n - 69) / 12);
 
-const harp = (S, n, v, at, d = 1.5) => { S.note(hz(n), v, d, {type: 'triangle', attack: .004, at}); S.note(hz(n + 12), v * .22, d * .4, {attack: .004, at}); };
-const oud = (S, n, v, at, d = .55) => { S.note(hz(n), v, d, {type: 'triangle', attack: .003, at}); S.note(hz(n), v * .22, d * .35, {type: 'sawtooth', attack: .003, at}); S.note(hz(n + 19), v * .1, .1, {attack: .003, at}); };
-const pipe = (S, n, v, at, d = .7) => { S.note(hz(n), v, d, {attack: .05, at}); S.note(hz(n + 12), v * .13, d * .7, {attack: .07, at}); S.hiss(v * .22, .16, hz(n) * 2, 2.5, at); };
+export const harp = (S, n, v, at, d = 1.5) => { S.note(hz(n), v, d, {type: 'triangle', attack: .004, at}); S.note(hz(n + 12), v * .22, d * .4, {attack: .004, at}); };
+export const oud = (S, n, v, at, d = .55) => { S.note(hz(n), v, d, {type: 'triangle', attack: .003, at}); S.note(hz(n), v * .22, d * .35, {type: 'sawtooth', attack: .003, at}); S.note(hz(n + 19), v * .1, .1, {attack: .003, at}); };
+export const pipe = (S, n, v, at, d = .7) => { S.note(hz(n), v, d, {attack: .05, at}); S.note(hz(n + 12), v * .13, d * .7, {attack: .07, at}); S.hiss(v * .22, .16, hz(n) * 2, 2.5, at); };
 // Two slightly different pitches at once, so that it swims.
-const swim = (S, n, v, at, d, attack = 1.1, type = 'triangle') => { S.note(hz(n) * .9965, v, d, {type, attack, at, pan: -.5}); S.note(hz(n) * 1.0035, v, d, {type, attack, at, pan: .5}); };
+export const swim = (S, n, v, at, d, attack = 1.1, type = 'triangle') => { S.note(hz(n) * .9965, v, d, {type, attack, at, pan: -.5}); S.note(hz(n) * 1.0035, v, d, {type, attack, at, pan: .5}); };
 const bell = (S, n, v, at) => { for (const [k, q, pan] of [[0, 1, -.15], [.36, .42, .5], [.72, .2, -.5]]) { S.note(hz(n), v * q, 1.1, {attack: .008, at: at + k, pan}); S.note(hz(n) * 2.01, v * q * .16, .3, {attack: .005, at: at + k, pan}); } };
-const thump = (S, f, v, at) => { S.note(f, v, .24, {attack: .004, at}); S.note(f * 1.9, v * .35, .07, {attack: .003, at}); };
+export const thump = (S, f, v, at) => { S.note(f, v, .24, {attack: .004, at}); S.note(f * 1.9, v * .35, .07, {attack: .003, at}); };
 
 const TRIADS = {Dm: [50, 65, 69], C: [48, 64, 67], Am: [45, 60, 64], F: [53, 65, 69], G: [43, 62, 67]};
 const WALTZ = {bars: ['Dm', 'C', 'Dm', 'Am', 'F', 'C', 'G', 'Dm'], tune: [74, 0, 77, 0, 81, 0, 79, 0, 76, 0, 72, 0, 77, 0, 76, 74, 77, 0, 76, 0, 69, 0, 0, 0, 81, 0, 81, 79, 77, 0, 79, 0, 76, 0, 79, 0, 77, 76, 74, 0, 71, 0, 74, 0, 0, 0, 0, 0]};
