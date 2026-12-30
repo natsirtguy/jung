@@ -201,6 +201,8 @@ In their words:
 - **Public fact:** "home is also more than a time; it's a story."
 - **Secret:** "these books open to new stories and worlds"
 
+*The puzzle below was changed by three revisions. The third, further down, has the current solution.*
+
 **Built:** one room, `library`, through the front door of the house of 1962. Projector and tablet (north), shelves (east), front door (south), desk, lamp and almanac (west). Beyond the bookcase are the hall of large books (`vault`, `west_`, `east_`, `open`) and the inside of the open one (`story`), both in `play/vault.js`. Everything printed, and the solution, comes from `play/almanac.js` and `play/readers.js`.
 
 **Puzzle:**
@@ -242,6 +244,32 @@ The other almanac entries, which are decoys: Everest 1953, first Moon walk 1969,
 - The readers' five books are ordinary spines among the thousands. One star in each figure is far brighter than the rest and rests on the right book (`guide` in `play/almanac.js`): a jewel of the rings, the top of the chair, the middle point of the crown, the horse's eye, the light in the lamp-post. The figure is laid out from that star, so star and book cannot disagree. The projector's beam points at it too.
 - At the top of the ladder the player has to tap the book under that star. The ones round it are blank, and say so.
 - The first revision's eight stops, ladder and climb are unchanged.
+
+**Third revision:** "I want to change the mechanism to enter the dates. I want to build "molecules" created with prime factorization of the dates. Each atom should be a shape corresponding to a prime. There should be shape and/or color coding to create the shape for the prime atoms. Molecules should be built be selecting primes and then game sticks them together. Placing them in the machine makes it spin and then that causes the stars to show up (as they are now). Maybe make powers of ten show up as different sub shapes, something like that. Display the number on the machine; make sure that the number will show even for things besides the years to make the mechanism clear. In fact, don't show the animation at all; the user will understand the mechanism by playing."; and "improving the word in book part of the puzzle: the word should not be obvious. Instead, there should be a place to enter the words found from the books, in the order given by the list of years from the first lakehouse (2031, 1987, etc), filling in sentence like madlibs. The word should still correspond to some event from the year; 2031 should be deorbiting of ISS. The place to enter the words should be second page of a book, with lines to write in the words from each year. The first page should say "Our stories are built from the events of past and future years." With events in bold."
+
+The puzzle now:
+
+1. Put out the lamp.
+2. In the cabinet on the east wall (`bench`) are sixteen atoms, each a prime. An atom is drawn from its number: yellow balls for ones, blue diamonds for tens, red triangles for hundreds, a green square for a thousand. Tapped atoms stick together in the ring; the mallet takes the last one off; tapping the ring carries the molecule to the machine.
+3. The machine spins it and shows the product, whatever it is, up to eight digits. At a reader's year the stars gather as before. Tapping the cage takes the molecule back.
+4. Ladder, bright star and book as before. The book is now a few lines of story, with nothing marked. One word in it has to do with the reader's year, and the almanac says how, in other words.
+5. The tablet is now an open book. Its second page is a sentence with five gaps, "In the order they were read aloud at Christmas", which is the heading and the order of turn 1's notebook. The words are typed. When all five are filled, a caption says how many are true. Five true ones open the bookcase.
+
+| Line | Reader | Year | Atoms | Event | Word |
+|---|---|---|---|---|---|
+| 1 | Lucy | 2031 | 3, 677 | the ISS is brought down | station |
+| 2 | Shasta | 1987 | 1987 | supernova 1987A | star |
+| 3 | Digory | 1954 | 2, 977 | first four-minute mile | mile |
+| 4 | Caspian | 1971 | 3, 3, 3, 73 | first car driven on the Moon | car |
+| 5 | Jill | 1962 | 2, 3, 3, 109 | John Glenn circles the Earth | orbit |
+
+"We met at the station and steered by a star. It was only a mile to where we left the car, and after one last orbit of the lake, we were home."
+
+- "Don't show the animation at all" was taken to mean: nothing explains how the molecules work. The machine still spins and the stars still move.
+- Nothing in the game says that the atoms are primes or that they multiply. The hints suggest trying two atoms singly and then together. After that they give the year, then the atoms, and at the page, in the end, the words.
+- The planned end of the ISS is an event that has not happened yet; NASA's plan is for early 2031.
+- The engine can now ask a player to type a word (`game.ask` in `play/player.js`).
+- The four wheels, the glowing words, the tablet and the duster are gone. The five little lamps now bring back molecules.
 
 **How the secret shows:** the blank books sound, smell and feel of other places when they have no stars on them. In the hall, one book is wet with salt water, snow lies at the foot of another, and sand runs out of a third.
 

@@ -50,6 +50,12 @@
   <textarea id="notes-text" aria-label="Your notes" placeholder="Anything worth remembering" spellcheck="false"></textarea>
   <button id="notes-close" aria-label="Close notes" title="Close notes">×</button>
 </section>
+<form id="ask" autocomplete="off" hidden>
+  <label id="ask-label" for="ask-text"></label>
+  <input id="ask-text" type="text" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
+  <button id="ask-done">Write</button>
+  <button id="ask-close" type="button" aria-label="Put the pen down" title="Put the pen down">×</button>
+</form>
 <button id="sound" class="corner" aria-label="Sound" title="Sound" aria-pressed="true" hidden>♪</button>
 <section id="title">
   <h1>Rain on the Lake</h1>

@@ -8,6 +8,8 @@ export const five = [
   {key: 'digory', name: 'Digory', title: ['The Magician’s', 'Nephew'], cloth: '#5c2f58', emblem: 'rings', of: 'two rings', year: 1954, note: ['his uncle had the rings. He had', 'the sense to be frightened.']},
   {key: 'caspian', name: 'Caspian', title: ['Prince', 'Caspian'], cloth: '#30626a', emblem: 'crown', of: 'a crown', year: 1971, note: ['heir to a throne his uncle', 'was sitting on.']},
 ];
+/** The order they come in, in the notebook. */
+export const aloud = [2, 0, 3, 4, 1];
 export const byKey = Object.fromEntries(five.map(p => [p.key, p]));
 
 /** Draws an emblem centred at (x, y), `r` pixels from middle to edge. */
@@ -36,4 +38,4 @@ export const cuff = p => srgb(canvas(384, 160, (g, w, h) => { g.fillStyle = '#e6
 /** The notebook page. */
 export const page = () => srgb(canvas(768, 1040, (g, w, h) => { g.fillStyle = '#efe5cb'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8fa3b055'; g.lineWidth = 2; for (let y = 150; y < h; y += 56) { g.beginPath(); g.moveTo(0, y + 12); g.lineTo(w, y + 12); g.stroke(); }
   g.fillStyle = '#26304a'; g.font = `italic 50px ${print}`; g.textAlign = 'center'; g.fillText('Read aloud at Christmas', w / 2, 92); g.textAlign = 'left';
-  [2, 0, 3, 4, 1].forEach((i, k) => { const p = five[i], y = 172 + k * 172; g.font = `bold italic 46px ${print}`; g.fillText(p.name, 46, y); g.textAlign = 'right'; g.font = `italic 38px ${print}`; g.fillText(p.year, w - 46, y); g.textAlign = 'left'; p.note.forEach((t, j) => g.fillText(t, 46, y + 50 + j * 46, w - 92)); }); }));
+  aloud.forEach((i, k) => { const p = five[i], y = 172 + k * 172; g.font = `bold italic 46px ${print}`; g.fillText(p.name, 46, y); g.textAlign = 'right'; g.font = `italic 38px ${print}`; g.fillText(p.year, w - 46, y); g.textAlign = 'left'; p.note.forEach((t, j) => g.fillText(t, 46, y + 50 + j * 46, w - 92)); }); }));

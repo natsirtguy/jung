@@ -58,12 +58,16 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
   /** Photograph a scene from a viewpoint {at, look, fov}. The result can be used as a texture anywhere. */
   function snapshot(scene, v, w, h) { const c = new THREE.PerspectiveCamera(v.fov, w / h, .02, 200), t = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType, samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 8});
     c.position.set(...v.at); c.lookAt(...v.look); c.updateMatrixWorld(); const was = renderer.getRenderTarget(); renderer.setRenderTarget(t); renderer.render(scene, c); renderer.setRenderTarget(was); return t.texture; }
-  const game = {renderer, sound, say, snapshot, state: (k, first) => saved[k] ??= {...first, ...state[k]}, go: to => go(to), calm};
+  const game = {renderer, sound, say, snapshot, state: (k, first) => saved[k] ??= {...first, ...state[k]}, go: to => go(to), calm, ask: o => ask(o)};
+  /** Asks the player to write a word: {label, value, done(text)}. Must be called straight from a tap, or phones will not bring up a keyboard. It goes away if they move. */
+  let asking; function ask(o) { close.notes(); close.rooms(); close.facts(); asking = o; $('ask-label').textContent = o.label; $('ask-text').value = o.value ?? ''; $('ask').hidden = false; $('ask-text').focus(); $('ask-text').select(); }
+  const unask = () => { asking = null; $('ask').hidden = true; $('ask-text').blur(); };
+  $('ask').onsubmit = e => { e.preventDefault(); const o = asking, text = $('ask-text').value.trim(); unask(); o?.done(text); menu(); }; $('ask-close').onclick = unask; $('ask').onkeydown = e => { if (e.key === 'Escape') unask(); };
   const room = name => built[name] ??= rooms[name](game);
   /** Names are 'view' within the current room or 'room/view'. dream.js may link either to somewhere else. */
   const where = (to, from) => { const id = to.includes('/') ? to : from + '/' + to; return links[id] ?? id; };
   const here = () => { const [r, v] = S.at.split('/'); return {name: r, room: room(r), view: room(r).views[v], v}; };
-  function go(to) {
+  function go(to) { unask();
     const g = $('ghost'), src = renderer.domElement; g.width = src.width; g.height = src.height; g.getContext('2d').drawImage(src, 0, 0); // dissolve, as Myst did
     g.style.transition = 'none'; g.style.opacity = 1; requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transition = `opacity ${calm ? .15 : .9}s ease`; g.style.opacity = 0; }));
     arrive(where(to, here().name)); const h = here(); say(val(h.view.line)); sound.hiss(.12, .18, 240); ending();
@@ -128,7 +132,7 @@ export function play({rooms, start, theme, about = {}, facts = [], links = {}, s
   $('view').addEventListener('pointerdown', e => { if (e.button) return; const k = pressed(e); if (!k) return; fingers.set(e.pointerId, k); eaten = true; tap = null; act(k); });
   $('view').addEventListener('pointermove', e => { if (!fingers.has(e.pointerId)) return; const k = pressed(e); if (k && k !== fingers.get(e.pointerId)) act(k); fingers.set(e.pointerId, k); });
   for (const k of ['pointerup', 'pointercancel']) $('view').addEventListener(k, e => fingers.delete(e.pointerId));
-  addEventListener('keydown', e => { if (e.target.closest?.('#notes') || !$('rooms').hidden || !$('facts').hidden) return; const side = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'}[e.key]; if (S.started && side && val(here().view.edges)?.[side]) act(side); });
+  addEventListener('keydown', e => { if (e.target.closest?.('#notes,#ask') || !$('rooms').hidden || !$('facts').hidden) return; const side = {ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down'}[e.key]; if (S.started && side && val(here().view.edges)?.[side]) act(side); });
 
   // ---------- hints ----------
   function glimmer(p) { if (!p) return; const g = $('glimmer'); g.style.left = p[0] + 'px'; g.style.top = p[1] + 'px'; g.classList.remove('on'); void g.offsetWidth; g.classList.add('on'); }
