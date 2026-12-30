@@ -180,7 +180,7 @@ The record bears 1962 out: it is the last of the four crossed-out sightings on t
 
 - The foot of the pattern is now: "Knit is a hiccup. / Purl is the yawn after lunch. / Listen: who said what?" A hiccup is short (dot) and a yawn is long (dash). The line about leaving a gap after each row is gone, and the hint that said which stitch was quick now points to the riddle.
 
-**The second solution:** by the player's wish, the game says that there is one, but not what it leads to. It is said on the closing card at the house, in the caption and hints at the doors, and, if the piano is found first, in the letter on the piano. Afterwards hints lead on to the order not yet found.
+**The second solution:** by the player's wish, the game says that there is one, but not what it leads to. It is said in the shop: in the caption and hints at the doors, in the hint at the house, and, if the piano is found first, in the letter on the piano. Afterwards hints lead on to the order not yet found. (It used to be on the closing card too. Turn 5's fifth revision took it off, since the card now comes up at the end of another room.)
 
 **How the secret shows before then:** now and then, very quietly, a single piano note sounds somewhere in the shop, until the piano is found.
 
@@ -201,7 +201,7 @@ In their words:
 - **Public fact:** "home is also more than a time; it's a story."
 - **Secret:** "these books open to new stories and worlds"
 
-*The puzzle below was changed by four revisions. The third, further down, has the current solution, and the fourth what has changed since.*
+*The puzzle below was changed by five revisions. The fifth, further down, has the current solution; the third and fourth say how it works.*
 
 **Built:** one room, `library`, through the front door of the house of 1962. Projector and tablet (north), shelves (east), front door (south), desk and lamp (west). Beyond the bookcase are the hall of large books (`vault`, `west_`, `east_`, `open`) and the inside of the open one (`story`), both in `play/vault.js`. Everything printed, and the solution, comes from `play/readings.js` and `play/readers.js`.
 
@@ -251,7 +251,7 @@ The puzzle now:
 2. In the cabinet on the east wall (`bench`) are sixteen atoms, each a prime. An atom is drawn from its number: yellow balls for ones, blue diamonds for tens, red triangles for hundreds, a green square for a thousand. Tapped atoms stick together in the ring; the mallet takes the last one off; tapping the ring carries the molecule to the machine.
 3. The machine spins it and shows the product, whatever it is, up to eight digits. At a reader's year the stars gather as before. Tapping the cage takes the molecule back.
 4. Ladder, bright star and book as before. The book is now a few lines of story, with nothing marked. One word in it has to do with the reader's year (the list on the desk that said how is gone; see the fourth revision).
-5. The tablet is now an open book. Its second page is a sentence with five gaps, "In the order they were read aloud at Christmas", which is the heading and the order of turn 1's notebook. The words are typed. When all five are filled, a caption says how many are true. Five true ones open the bookcase.
+5. The tablet is now an open book. Its second page is a sentence with five gaps, "In the order they were read aloud at Christmas", which is the heading and the order of turn 1's notebook. The words are typed, and each is judged as it is written (see the fifth revision). Five right ones open the bookcase.
 
 | Line | Reader | Year | Atoms | Event | Word |
 |---|---|---|---|---|---|
@@ -278,13 +278,37 @@ The puzzle now:
 - The list's other job was to hint that time slips. A calendar on the desk does that now.
 - Hints at the lines go: the order; one word for each year, consult a reference; four of the five happened a long way up; then each line's reader and year; then the word.
 
+**Fifth revision:** "1971 should use Nixon shock and 1987 should use tear down this wall speech *or* black Monday, tell it to rework with that. separate fixes: Bug: says "You've finished the newest room [...] The ten doors have a second solution too [...]" At completion. Also let's make it so you can click on any of the books at the end and they lead to the next turn."; then "let's just try to make the initial page message more of a hint, like saying the important events of each part and future year, but maybe more poetic, before we spoon feed too much"; and, of the same page, "something with writing metaphor"; and "let's make book reject wrong words by letting them fade away"
+
+The solution now:
+
+| Line | Reader | Year | Atoms | Event | Word |
+|---|---|---|---|---|---|
+| 1 | Lucy | 2031 | 3, 677 | the ISS is brought down (planned) | station |
+| 2 | Shasta | 1987 | 1987 | "Tear down this wall", Berlin, 12 June | wall |
+| 3 | Digory | 1954 | 2, 977 | first four-minute mile, 6 May | mile |
+| 4 | Caspian | 1971 | 3, 3, 3, 73 | the Nixon shock, 15 August: the dollar leaves gold | gold |
+| 5 | Jill | 1962 | 2, 3, 3, 109 | John Glenn circles the Earth, 20 February | orbit |
+
+"We met at the station and climbed over the wall. It was only a mile to where we left the gold, and after one last orbit of the lake, we were home."
+
+- Of the two events offered for 1987, the speech was chosen: "wall" sits easily in a story, and "Monday" would stand out.
+- Shasta's and Caspian's stories were rewritten round the new words. Shasta's no longer has a star in it, nor Caspian's a car, since those fit other events of the same years.
+- The first page now reads: "Every year, past or yet to come, writes its great **events** in ink. Our stories only borrow the **words**." The second page's heading and the readers' pages do not explain any further, by the player's wish.
+- A right word stays in ink and cannot be written over. A wrong one, or a right one on the wrong line, stands for about a second, then fades and leaves the line empty. With reduced motion it only dissolves. There is no count of right words any more.
+- The hint about where the events happened now says: two a long way up, one of them only planned, and two that were things a president said.
+- The closing card names only the next player. The ten doors' second order is mentioned in the bookshop.
+- All seven large books in the hall can be entered. Each has its own country cut out of paper (`lands` in `play/vault.js`).
+
+**For the next builder: linking the books.** All seven lead to one viewpoint, `library/story`, which is `end.at`. `library`'s state says which was entered, as `book`: `big`, `sea`, `snow`, `sand`, `town`, `deep` or `peaks`. To lead on from all of them, keep the paper countries and give `story` a way onward to a new name, such as `onward: 'onward'` in its `tap`, with `'library/onward': 'newroom/entry'` in `links`. Linking `library/story` itself also works, but then nobody sees the countries. The new room's way back should link to `library/story`, which remembers the book. To send different books to different rooms, make that way a function of `state.book`. Move `end.at` on as usual.
+
 **How the secret shows:** the blank books sound, smell and feel of other places when they have no stars on them. In the hall, one book is wet with salt water, snow lies at the foot of another, and sand runs out of a third.
 
 **Older secrets:** the stars move with the year. Each figure hums the notes it was steered by in turn 3. Now and then a small green light crosses the dome. The calendar on the desk says the thirtieth of February.
 
 **Loose ends:**
 
-- `library/story`: inside the open book, a country cut out of paper. Beyond the second hill the paper is blank, and there is the scratch of a pen.
-- Six more books in the hall, each with its own place: sea, snow, desert, town, deep water, mountains.
+- `library/story`: inside the open book, a country cut out of paper, a different one in each book. Beyond the second ridge the paper is blank, and there is the scratch of a pen.
+- Seven books in the hall, each with its own country: hills, sea, snow, desert, town, deep water, mountains.
 - Whoever was reading aloud. The chair is still warm.
 - The paper bird, which has part of a sentence on one wing.
