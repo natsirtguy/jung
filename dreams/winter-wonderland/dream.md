@@ -174,12 +174,12 @@ The songs, the lamps and the check all use `beats` in `songs.js`.
 - The red chair hangs on its cable over the city, a little farther along for each part that has been given a count. Nothing mentions it.
 
 **Loose ends.**
-- `crossing/tunnel`, inside the way that opens: snow, all four places turning round you, the footprints, and a light at the far end. The light leads to Tristan's `deep/arrive` (by `crossing/onward`); the way back, `deep/back`, leads to `crossing/tunnel`.
+- `crossing/tunnel`, inside the way that opens: snow, all four places turning round you, the footprints, and a light at the far end. The light leads to Tristan's `deep/out` (by `crossing/onward`); the way back, `deep/back`, leads to `crossing/tunnel`.
 - Who lives in the cabin? Who poured the tea, set out the two bowls, and wrote the page in the yard?
 - Who had already gone through before the ground opened?
 - Nobody is in the city, though every light is on.
 
-## Turn 5: Tristan, the deep (`deep.js`, `shoal.js`, `chorus.js`)
+## Turn 5: Tristan, the deep (`deep.js`, `shoal.js`, `chorus.js`, `rugs.js`)
 
 In Tristan's words:
 - **Scene:** *we're going to emerge from a hydrothermal vent into an area deep in the ocean.* *The surroundings should have clues about where the people that we're following went (like, maybe things that dropped off the side of the liner that they used to escape from the tower).*
@@ -188,6 +188,13 @@ In Tristan's words:
 - **Secret:** *they've continued to Antarctica*
 
 **Revised once.** Tristan: *shouldn't need to climb ladder you should swim.* So the bell that went up a mast is gone, and the ship's rope ladder is now a plain line with a weight on it. You take the lamp in your hand and swim.
+
+**Revised again.** Tristan: *good but should start inside tunnel emerge from hydrothermal vent in animation coming out, with more black smoke coming out of vents around to make it more visually clear. Also the sound of the flying carpets should sound better, it's a bit flat/not pleasant right now. Also make them more fish like. I like the shapes now just make them a bit more like fish. Also if you could make the swimming pattern a bit cooler than a circle that would be nice.* So:
+- Play opens at `deep/out`, inside the tunnel, which turns to hot rock. In about ten seconds you are carried up and out of the vent in a rush of black smoke, look back at it, and turn to face the station (`arrive`). Tapping the top of the screen skips it; the rooms menu goes straight to `arrive`. With reduced motion it is a slow drift towards the mouth, then a dissolve.
+- Every vent pours black smoke, there are five more of them, and the mouth you leave by smokes too.
+- All four kinds have gills, mouths, fins at their sides and tails that drive them. The rugs swim like rays.
+- The rug fish have a new arrangement of their song, on real-sounding strings (`rugs.js`, `sound.pluck`), here only; the crossing keeps Brennen's. Tapping a fish sounds in its own place's voice.
+- In the finale each school swims a knot instead of a circle.
 
 **Getting about.** On the bottom there is one place to stand, facing the station (north), the lamp (east), the vent we came out of (south) and the trunk (west). Brennen's three rules hold: the sides turn on the spot, tapping goes closer, the bottom steps back. The top of the screen swims up and the bottom swims down, facing the same way, from the sea floor through four heights to the open water above them. You can swim from the start; without the lamp the fish stay dark. `swims` on the room gives longer glides with two strokes in them (`player.js`).
 
@@ -203,7 +210,7 @@ In Tristan's words:
 | 4 | East | Towers of lit windows | 7 |
 
 3. **If the counts are forgotten,** the song of that place plays at that height, and the beat goes round the glowing fish, brightest on the first of the bar. With the right number the bright beat always comes back to the same fish. The crossing also still shows its own counts.
-4. Four that are not all right get a word that one count is wrong. With all four right they swim up into four rings, 3, 4, 5 and 7 fish, each ring turning once in the same six seconds. Every fish sounds and flares as it crosses the beam, so it is a true 3:4:5:7 polyrhythm, and all four meet once a turn. The way on is up through the middle.
+4. Four that are not all right get a word that one count is wrong. With all four right they swim up into four knots, 3, 4, 5 and 7 fish, woven through one another. Each knot swells and shrinks once for each of its fish (`weave` in `deep.js`), so a whole school reaches out together on each of its beats, and each beat brings the next fish to the top, into the beam, where it sounds and flares. All four take the same six seconds to go round, so it is a true 3:4:5:7 polyrhythm, and all four meet once a turn. The way on is up through the middle.
 
 The counts all come from `beats` in `songs.js`, by `COUNTS` in `chorus.js`.
 

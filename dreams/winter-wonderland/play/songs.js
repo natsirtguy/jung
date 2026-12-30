@@ -29,13 +29,13 @@ export const SONGS = {
 };
 
 /** Keeps the time of whichever song is on. beat() is how far through the bar it is; tick(dt, name) moves it along and sounds what is due. */
-export function player(sound) {
+export function player(sound, songs = SONGS) {
   let name = '', beat = 0, next = 0, heard = null;
   return {
     get beat() { return beat; },
     /** How bright a light should be that keeps time: full on the first beat of the bar, fainter on the rest. */
-    pulse() { const b = SONGS[name]; if (!b) return 0; const k = beat % b.beats, f = k % 1; return (k < 1 ? 1 : .3) * Math.exp(-f * 3.2) * Math.min(1, f * 14); },
-    tick(dt, want) { if (want !== name) { name = want; beat = -.15; next = 0; heard = null; } const g = SONGS[name]; if (!g) return; const rate = g.bpm / 60, on = sound.on, now = on ? sound.now : null;
+    pulse() { const b = songs[name]; if (!b) return 0; const k = beat % b.beats, f = k % 1; return (k < 1 ? 1 : .3) * Math.exp(-f * 3.2) * Math.min(1, f * 14); },
+    tick(dt, want) { if (want !== name) { name = want; beat = -.15; next = 0; heard = null; } const g = songs[name]; if (!g) return; const rate = g.bpm / 60, on = sound.on, now = on ? sound.now : null;
       // While there is sound, follow its clock, so that the lights and the notes agree.
       const d = on && heard !== null ? now - heard : dt; heard = now; beat += d * rate; if (next / 2 < beat - .3) next = Math.ceil(beat * 2);
       while (next / 2 < beat + .3 * rate) { if (on) g.play(sound, next, Math.max(0, (next / 2 - beat) / rate)); next++; } }};

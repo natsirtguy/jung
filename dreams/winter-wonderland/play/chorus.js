@@ -1,6 +1,6 @@
 // The four songs of the crossing at once, one bar of each to a cycle: 3, 4, 5 and 7 strokes in the same time, meeting on the first.
 // Harp, oud, pipes and bells keep the sounds and turns of phrase they had there. The oud is a tone higher, which brings all four into one key.
-import {SONGS, hz, harp, oud, pipe, swim, thump} from './songs.js';
+import {SONGS, hz, harp, pipe, swim, thump} from './songs.js';
 
 export const COUNTS = Object.fromEntries(Object.entries(SONGS).map(([k, song]) => [k, song.beats]));
 export const PERIOD = 6;
@@ -37,11 +37,11 @@ const force = r => r < INTRO || r === SCORE.length - 1 ? .87 : .8 + .35 * (r - I
 // The first stroke of each voice is a little stronger, being the one they share. Bells here ring once, without the echo they had in the city, so that seven sounds like seven.
 const VOICES = {
   castle: [.45, (S, n, at, k) => harp(S, n, k ? .1 : .13, at, 2.6)],
-  desert: [-.6, (S, n, at, k) => { oud(S, n, k ? .13 : .16, at, .9); S.note(hz(n), .035, .4, {type: 'sawtooth', attack: .003, at}); }],
+  desert: [-.6, (S, n, at, k) => S.pluck(hz(n), k ? .075 : .1, 1.4, {at, cut: 2200})],
   forest: [-.2, (S, n, at, k) => pipe(S, n, k ? .08 : .1, at, 1.5)],
   city: [.7, (S, n, at, k) => { S.note(hz(n), k ? .05 : .065, 1.9, {attack: .008, at}); S.note(hz(n) * 2.01, k ? .008 : .011, .5, {attack: .005, at}); }],
 };
-const from = (S, pan, q) => ({note: (f, v, d, o) => S.note(f, v * q, d, {pan, ...o}), hiss: (v, ...a) => S.hiss(v * q, ...a)});
+const from = (S, pan, q) => ({note: (f, v, d, o) => S.note(f, v * q, d, {pan, ...o}), pluck: (f, v, d, o) => S.pluck(f, v * q, d, {pan, ...o}), hiss: (v, ...a) => S.hiss(v * q, ...a)});
 
 /** What lies under them, once a cycle: a deep note where they meet, and a chord that swells and sinks over it like a wave.
  *  Then a note of the next chord gathers towards the next meeting: the first that does not rub against this one. */
