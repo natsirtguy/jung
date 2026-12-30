@@ -201,15 +201,15 @@ In their words:
 - **Public fact:** "home is also more than a time; it's a story."
 - **Secret:** "these books open to new stories and worlds"
 
-*The puzzle below was changed by three revisions. The third, further down, has the current solution.*
+*The puzzle below was changed by four revisions. The third, further down, has the current solution, and the fourth what has changed since.*
 
-**Built:** one room, `library`, through the front door of the house of 1962. Projector and tablet (north), shelves (east), front door (south), desk, lamp and almanac (west). Beyond the bookcase are the hall of large books (`vault`, `west_`, `east_`, `open`) and the inside of the open one (`story`), both in `play/vault.js`. Everything printed, and the solution, comes from `play/almanac.js` and `play/readers.js`.
+**Built:** one room, `library`, through the front door of the house of 1962. Projector and tablet (north), shelves (east), front door (south), desk and lamp (west). Beyond the bookcase are the hall of large books (`vault`, `west_`, `east_`, `open`) and the inside of the open one (`story`), both in `play/vault.js`. Everything printed, and the solution, comes from `play/readings.js` and `play/readers.js`.
 
 **Puzzle:**
 
 1. Put out the lamp on the desk. The curtains close, and the projector fills the dome with stars.
 2. Set the projector's four wheels to a reader's year, from turn 1's notebook. The stars slide into that reader's symbol, round one of the eight books on the ceiling (see the revision). Within two years of a right one, the stars nearly make something.
-3. Push the ladder round to that book, climb it, and open the book. Four of its words are in starlight, each from a real event; touch the one from the reader's own year. The almanac on the desk says what happened when.
+3. Push the ladder round to that book, climb it, and open the book. Four of its words are in starlight, each from a real event; touch the one from the reader's own year.
 4. Do it for all five readers, earliest year first. The words fill the tablet on the bookcase, which begins "Long ago" and ends "and not yet". In the right order, the bookcase opens.
 
 | Order | Reader | Year | Event | Word |
@@ -220,8 +220,6 @@ In their words:
 | 4 | Shasta (horse) | 1987 | supernova 1987A | star |
 | 5 | Lucy (lamp-post) | 2031 | solar eclipse over India, 21 May | Moon |
 
-The other almanac entries, which are decoys: Everest 1953, first Moon walk 1969, the Voyagers 1977, Halley's Comet 1986, the Hubble telescope 1990.
-
 - A wrong word goes dark and comes back. A gold word touched again goes out. Five right words in the wrong order all go out, and the caption says that it was the order. A duster by the tablet wipes it sooner.
 - Five little lamps over the wheels remember the years found, so a second try needs no setting of wheels.
 - The years are only in the notebook in the lake room. The hints send the player there by the rooms menu, then give the year, then the wheels one at a time.
@@ -230,7 +228,7 @@ The other almanac entries, which are decoys: Everest 1953, first Moon walk 1969,
 
 **Revision:** "the books need to actually be up on the ceiling where the stars are projected. then the constellations need to fall into place to show the location of the appropriate book. then you need to use a ladder to get up to it, pushed around the room. ladder should curve; gravity doesn't need to make sense in a dream."
 
-- The nine books on the east shelf are now eight on the dome, five of them the readers'. Their places are `seat` in `play/almanac.js`.
+- The nine books on the east shelf are now eight on the dome, five of them the readers'. Their places are `seat` in `play/readings.js`.
 - At a reader's year, sixteen stars from all over the dome fall into that reader's symbol round the right book, and the projector's beam points at it. The view from the projector now takes in the whole dome.
 - The ladder (`ladder`) hangs from a brass rail and bends over with the ceiling. A handle at each side pushes it round to the next of eight stops, one under each book. The player goes round with it.
 - Climbing turns the picture over. At the top (`aloft`) the player stands on the ceiling, with the book at their feet and stars all round. Looking up from there (`overhead`) shows the library hanging by its floor.
@@ -241,7 +239,7 @@ The other almanac entries, which are decoys: Everest 1953, first Moon walk 1969,
 **Second revision:** "not quite, it needs to look like book shelves going all the way up; there should be a particularly bright star in constellation that points to correct book"
 
 - The painted dome with eight books on it is gone. The shelves now carry on from the walls right over the ceiling, fourteen rows to a round window at the top (`play/dome.js`).
-- The readers' five books are ordinary spines among the thousands. One star in each figure is far brighter than the rest and rests on the right book (`guide` in `play/almanac.js`): a jewel of the rings, the top of the chair, the middle point of the crown, the horse's eye, the light in the lamp-post. The figure is laid out from that star, so star and book cannot disagree. The projector's beam points at it too.
+- The readers' five books are ordinary spines among the thousands. One star in each figure is far brighter than the rest and rests on the right book (`guide` in `play/readings.js`): a jewel of the rings, the top of the chair, the middle point of the crown, the horse's eye, the light in the lamp-post. The figure is laid out from that star, so star and book cannot disagree. The projector's beam points at it too.
 - At the top of the ladder the player has to tap the book under that star. The ones round it are blank, and say so.
 - The first revision's eight stops, ladder and climb are unchanged.
 
@@ -252,7 +250,7 @@ The puzzle now:
 1. Put out the lamp.
 2. In the cabinet on the east wall (`bench`) are sixteen atoms, each a prime. An atom is drawn from its number: yellow balls for ones, blue diamonds for tens, red triangles for hundreds, a green square for a thousand. Tapped atoms stick together in the ring; the mallet takes the last one off; tapping the ring carries the molecule to the machine.
 3. The machine spins it and shows the product, whatever it is, up to eight digits. At a reader's year the stars gather as before. Tapping the cage takes the molecule back.
-4. Ladder, bright star and book as before. The book is now a few lines of story, with nothing marked. One word in it has to do with the reader's year, and the almanac says how, in other words.
+4. Ladder, bright star and book as before. The book is now a few lines of story, with nothing marked. One word in it has to do with the reader's year (the list on the desk that said how is gone; see the fourth revision).
 5. The tablet is now an open book. Its second page is a sentence with five gaps, "In the order they were read aloud at Christmas", which is the heading and the order of turn 1's notebook. The words are typed. When all five are filled, a caption says how many are true. Five true ones open the bookcase.
 
 | Line | Reader | Year | Atoms | Event | Word |
@@ -271,9 +269,18 @@ The puzzle now:
 - The engine can now ask a player to type a word (`game.ask` in `play/player.js`).
 - The four wheels, the glowing words, the tablet and the duster are gone. The five little lamps now bring back molecules.
 
+**Fourth revision:** "don't give the page with list of events at all (the what happened and when page, remove that). make the page with ad libs more obvious not hidden behind machine. it's okay if it's hard, can just use hints that say to consult reference materials for events for each year if needed."
+
+- The list of events is gone from the desk. Players look the years up for themselves, outside the game, and the hints say so. Solution, words and order are as in the third revision.
+- The book with the gaps now lies open on a stand just inside the front door, in front of the machine, and the first caption mentions it. Tapping either page opens that page. It can be written in from the start. The bookcase behind the machine still opens when the words are right.
+- Checked against outside references: Bannister's mile on 6 May 1954, Glenn's three orbits on 20 February 1962, the first drive on the Moon on 31 July 1971 (Apollo 15), supernova 1987A in February 1987, and NASA's plan to bring the ISS down in early 2031. That last date has moved before and may again.
+- Plurals, "the" and "a", capitals and a few longer forms ("space station", "motor car") are accepted.
+- The list's other job was to hint that time slips. A calendar on the desk does that now.
+- Hints at the lines go: the order; one word for each year, consult a reference; four of the five happened a long way up; then each line's reader and year; then the word.
+
 **How the secret shows:** the blank books sound, smell and feel of other places when they have no stars on them. In the hall, one book is wet with salt water, snow lies at the foot of another, and sand runs out of a third.
 
-**Older secrets:** the stars move with the year. Each figure hums the notes it was steered by in turn 3. Now and then a small green light crosses the dome. The almanac's last entry is early.
+**Older secrets:** the stars move with the year. Each figure hums the notes it was steered by in turn 3. Now and then a small green light crosses the dome. The calendar on the desk says the thirtieth of February.
 
 **Loose ends:**
 
