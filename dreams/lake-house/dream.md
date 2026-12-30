@@ -201,7 +201,7 @@ In their words:
 - **Public fact:** "home is also more than a time; it's a story."
 - **Secret:** "these books open to new stories and worlds"
 
-*The puzzle below was changed by five revisions. The fifth, further down, has the current solution; the third and fourth say how it works.*
+*The puzzle below was changed by six revisions. The fifth, further down, has the current solution; the third and fourth say how it works.*
 
 **Built:** one room, `library`, through the front door of the house of 1962. Projector and tablet (north), shelves (east), front door (south), desk and lamp (west). Beyond the bookcase are the hall of large books (`vault`, `west_`, `east_`, `open`) and the inside of the open one (`story`), both in `play/vault.js`. Everything printed, and the solution, comes from `play/readings.js` and `play/readers.js`.
 
@@ -301,6 +301,11 @@ The solution now:
 - All seven large books in the hall can be entered. Each has its own country cut out of paper (`lands` in `play/vault.js`).
 
 **For the next builder: linking the books.** All seven lead to one viewpoint, `library/story`, which is `end.at`. `library`'s state says which was entered, as `book`: `big`, `sea`, `snow`, `sand`, `town`, `deep` or `peaks`. To lead on from all of them, keep the paper countries and give `story` a way onward to a new name, such as `onward: 'onward'` in its `tap`, with `'library/onward': 'newroom/entry'` in `links`. Linking `library/story` itself also works, but then nobody sees the countries. The new room's way back should link to `library/story`, which remembers the book. To send different books to different rooms, make that way a function of `state.book`. Move `end.at` on as usual.
+
+**Sixth revision:** "one tiny fix: let's reset the ladder after entering a new constellation/molecule, because sometimes it's hard to click"
+
+- Whenever something new goes into the machine, the ladder rolls back to its first stop, just left of north, which shows well from the door and from the machine.
+- From the machine and from the rug the ladder was in plain sight but could not be tapped. It can now, and from across the room its touch area is wider than the ladder. `sees` in `play/library.js` lists where it can be tapped from.
 
 **How the secret shows:** the blank books sound, smell and feel of other places when they have no stars on them. In the hall, one book is wet with salt water, snow lies at the foot of another, and sand runs out of a third.
 
